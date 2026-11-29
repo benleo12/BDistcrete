@@ -120,8 +120,13 @@ def main():
                             color=F.GEN, alpha=.22, linewidth=0)
             ratio_ax.stairs(ratio, e, baseline=None, color=color, linewidth=1.35)
             ratio_ax.axhline(1, color=gray, linewidth=.75, linestyle="--", zorder=0)
-            ratio_ax.set_ylim(*ratio_ranges[key][0])
-            ratio_ax.set_yticks([0, 1, 2])
+            if key == "thrust":
+                ratio_ax.set_ylim(.8, 1.2)
+                ratio_ax.set_yticks([.9, 1, 1.1])
+                ratio_ax.set_yticklabels(["0.9", "1", "1.1"])
+            else:
+                ratio_ax.set_ylim(*ratio_ranges[key][0])
+                ratio_ax.set_yticks([0, 1, 2])
             ratio_ax.set_ylabel("Ratio", fontsize=10)
             ax.tick_params(axis="x", labelbottom=False)
             if row == 1:

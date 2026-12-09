@@ -1,34 +1,40 @@
 #!/usr/bin/env python3
 """The paper's predictions and bands, from the deposited reference sample.
 
-    python examples/reproduce_paper.py --reference reference_MIX17.npz --targets targets_thrust_rate_shape.npz --points 0
-    python examples/reproduce_paper.py --reference reference_MIX17.npz --targets targets_thrust_rate_shape.npz
+    python examples/reproduce_paper.py --reference reference_MIX26.npz --targets targets_thrust_rate_shape.npz --points 0
+    python examples/reproduce_paper.py --reference reference_MIX26.npz --targets targets_thrust_rate_shape.npz
+    python examples/reproduce_paper.py --stage MIX17 --reference reference_MIX17.npz --targets targets_thrust_rate_shape.npz
 
 The first command checks the central point alone. The second adds the generator band, the paper's
-2000 points. Both need numpy alone, and the reference and targets files in the deposit (REFERENCE.md says where they
-are).
+2000 points. Both need numpy alone, and the reference and targets files in the deposit (REFERENCE.md
+says where they are). They reproduce the application of the paper, Sherpa, Herwig and Pythia mixed
+(MIX26). The third does the same for the mixture of Sherpa and Herwig alone (MIX17), on its own
+reference sample.
 
-This is the end-to-end check of the release. It reweights the events of reference_MIX17.npz with
-the MIX17 head, imposes the NNLL+NLO thrust moments and window rate of targets_thrust_rate_shape.npz,
-and compares every prediction and band with the paper's, stored in analysis/output/rate_shape/.
+This is the end-to-end check of the release. It reweights the events of the reference sample with
+the head of the stage, imposes the NNLL+NLO thrust moments and window rate of
+targets_thrust_rate_shape.npz, and compares every prediction and band with the paper's.
 
-A prediction at a point theta = (theta_S, theta_H, xi) is the paper's mixture of the generators,
-(1 - xi) <O>_S + xi <O>_H. Sherpa's weights come from the head at xi = 0 and theta_S, Herwig's
-from the head at xi = 1 and theta_H, and each is normalized over all events. The calculation is
-imposed on each generator alone, and the two predictions are then mixed (gentune.mixture).
+A prediction at a point theta = (theta_S, theta_H, theta_P, x_H, x_P) is the paper's mixture of
+the generators, sum_g xi_g <O>_g with the shares xi = (1 - x_H - x_P, x_H, x_P) (MIX26), or
+(1 - xi) <O>_S + xi <O>_H (MIX17). Each generator's weights come from the head at its own corner
+of the shares and its own parameters, and each is normalized over all events. The calculation is
+imposed on each generator alone, and the predictions are then mixed (gentune.mixture).
 
-  central point    the default tunes of both generators and xi = 1/2, gentune.axes.default('MIX17').
+  central point    the default tunes of the generators and equal shares, gentune.axes.default(stage).
                    Seven means before and after the calculation is imposed, and DELPHI's thrust
                    distribution in its twenty bins, each the fraction of all events in it over its
                    width. For each of them: the statistical error from the finite sample, the
-                   learning band (models/MIX17_wifi.npz, averaged over xi flat on [0, 1]), and,
-                   with the calculation imposed, the theory band: the paper's rule for combining
-                   the variations of the calculation (gentune.bands.theory_band) applied at each
-                   xi to (1 - xi) d_S + xi d_H, its square averaged over xi flat on [0, 1]. d_g is
-                   how generator g moves when a variation of the calculation is imposed on it alone.
+                   learning band (models/<stage>_wifi.npz, averaged over the paper's prior on the
+                   shares), and, with the calculation imposed, the theory band: the paper's rule for
+                   combining the variations of the calculation (gentune.bands.theory_band) applied
+                   at each xi to sum_g xi_g d_g, its square averaged over the prior on the shares
+                   (gentune.bands.theory_band_mix). d_g is how generator g moves when a variation of
+                   the calculation is imposed on it alone.
   generator band   the standard deviation of every prediction over 2000 points of a Latin hypercube
-                   over the whole box, seed 11, xi uniform on [0, 1] (gentune.bands.lhs_nodes),
-                   before and after the calculation is imposed at every point.
+                   over the whole box, seed 11, with the shares from the paper's prior
+                   (gentune.bands.lhs_nodes), before and after the calculation is imposed at every
+                   point.
 
 The seven means are 1 - T inside the window of the calculation (each generator's own mean there,
 mixed), the fraction of events in that window, and the full means of 1 - T, B_T, rho_H, n_ch and
@@ -38,18 +44,19 @@ A measurement counts its particles in its own way. DELPHI decays K0S, Lambda and
 hyperons (Sigma, Xi, Omega), which live less than 1 ns but long enough (c tau above 10 mm) that
 our samples keep them, and OPAL also counts the neutrinos, which our samples leave out. When the
 paper compares with a measurement, it multiplies each generator's prediction by a factor for that
-measurement, after the calculation is imposed and before the two generators are mixed: a factor
+measurement, after the calculation is imposed and before the generators are mixed: a factor
 per bin for DELPHI's distribution (c_over_a in the file), one for OPAL's <1-T> (cnu_over_a), and
 none for L3's <n_ch>. The factors were measured with each generator at its default tune.
-examples/data/convention_factors.json is a copy of the file the paper's code reads,
-analysis/conventions/factors.json, which analysis/conventions/make_factors.py wrote. This script
+examples/data/convention_factors_MIX26.json (all three generators) and convention_factors.json
+(Sherpa and Herwig) are copies of the files the paper's code reads, written by
+analysis/conventions/make_factors.py and, for Pythia, its copy for three generators. This script
 gives <1-T> and DELPHI's distribution with these factors too, with all their bands, and compares
 them with the paper's.
 
-The paper's numbers are in examples/paper_numbers.json, generated from the rate-and-shape outputs.
---paper <three_bands_MIXGEOV3S9_lin.npz> compares with that output instead (it reads the .json next
-to it too), which adds the prediction at each point, the percentiles of each band, and each
-generator alone at the central point. It refuses an output made with another factors file. The
+The paper's numbers are in examples/paper_numbers_MIX26.json (and paper_numbers.json for MIX17),
+generated from the rate-and-shape outputs. --paper <three_bands_<tag>_lin.npz> compares with that
+output instead (it reads the .json next to it too), which adds the prediction at each point, the
+percentiles of each band, and each generator alone at the central point. It refuses an output made with another factors file. The
 paper's numbers with the factors hold for the shipped file alone, so when --factors gives other
 factors and --paper is not used, the predictions with those factors are printed and not compared.
 
@@ -60,7 +67,10 @@ so small differences from float64 head evaluation remain possible. The script
 prints the largest difference of each comparison and its own run time.
 
 --points N evaluates only the first N of the 2000 points. With --paper their predictions are
-compared point by point; the band itself needs all 2000. --out writes every prediction to an npz.
+compared point by point; the band itself needs all 2000. For MIX26 the points themselves agree
+with the paper's to 1e-15 in the shares, the agreement of the two inverse beta functions that draw
+them (gentune.bands.shares_from_unit), and that comparison takes that tolerance. --out writes every
+prediction to an npz.
 """
 import argparse, json, os, sys, time
 import numpy as np
@@ -72,8 +82,14 @@ sys.path.insert(0, ROOT)
 from gentune import load_head, axes, bands, mixture
 from gentune.maxent import load_targets
 
-NUMBERS = os.path.join(ROOT, 'examples', 'paper_numbers.json')
-FACTORS = os.path.join(ROOT, 'examples', 'data', 'convention_factors.json')
+STAGES = ('MIX26', 'MIX17')
+NUMBERS = {'MIX26': os.path.join(ROOT, 'examples', 'paper_numbers_MIX26.json'),
+           'MIX17': os.path.join(ROOT, 'examples', 'paper_numbers.json')}
+FACTORS = {'MIX26': os.path.join(ROOT, 'examples', 'data', 'convention_factors_MIX26.json'),
+           'MIX17': os.path.join(ROOT, 'examples', 'data', 'convention_factors.json')}
+# the largest difference of the points from the paper's: exact for MIX17, the inverse beta
+# functions of the shares for MIX26
+NODE_TOL = {'MIX17': 0.0, 'MIX26': 1e-12}
 OBS = ('tau_win', 'pwin', 'thrust', 'B_total', 'rho_heavy', 'nch', 'nbaryon')
 NM = len(OBS)
 LABEL = {'tau_win': '<1-T> in window', 'pwin': 'window fraction', 'thrust': '<1-T>',
@@ -161,11 +177,12 @@ def labels(kind):
     return [k.lower() for k in names(kind)]
 
 
-def factor_vectors(src=FACTORS):
-    """The factors of the comparisons with measurements, from src, convention_factors.json or the
-    dict it holds: ({generator: one factor per prediction}, the file's meta). The factors are laid
-    out as Reference.predictions(): the seven means of OBS, then the twenty DELPHI bins. A mean of
-    MEAN_FACTOR takes the factor of its measurement, every other mean 1."""
+def factor_vectors(src, gens=mixture.GENERATORS):
+    """The factors of the comparisons with measurements, from src, a convention_factors file or the
+    dict it holds, for the generators gens: ({generator: one factor per prediction}, the file's
+    meta). The factors are laid out as Reference.predictions(): the seven means of OBS, then the
+    twenty DELPHI bins. A mean of MEAN_FACTOR takes the factor of its measurement, every other
+    mean 1."""
     if isinstance(src, dict):
         d, where = src, 'the factors'
     else:
@@ -177,7 +194,7 @@ def factor_vectors(src=FACTORS):
         where = src
     lo, hi = bands.PAPER_THRUST_BINS
     out = {}
-    for g in mixture.GENERATORS:
+    for g in gens:
         if not isinstance(d, dict) or not isinstance(d.get(g), dict):
             raise ValueError(f'{where}: no factors of {g}, so it is not a factors file of '
                              f'analysis/conventions')
@@ -203,14 +220,14 @@ def factor_vectors(src=FACTORS):
     return out, d.get('meta', {})
 
 
-def shipped_factors(V):
-    """True if V, from factor_vectors(), are the factors of the shipped convention_factors.json,
-    for which the paper's numbers with the factors hold."""
+def shipped_factors(V, stage):
+    """True if V, from factor_vectors(), are the factors of the shipped file of the stage, for
+    which the paper's numbers with the factors hold."""
     try:
-        S = factor_vectors(FACTORS)[0]
+        S = factor_vectors(FACTORS[stage], tuple(V))[0]
     except (OSError, ValueError):
         return False
-    return all(np.array_equal(V[g], S[g]) for g in mixture.GENERATORS)
+    return all(np.array_equal(V[g], S[g]) for g in V)
 
 
 class Reference:
@@ -258,8 +275,8 @@ class Reference:
         return np.r_[win, rest, hist]
 
     def learning(self, head, theta, wifi, imposed=None, factors=None):
-        """The learning band of every prediction of the mixture, averaged over xi flat on [0, 1],
-        with imposed and factors as for errors()."""
+        """The learning band of every prediction of the mixture, averaged over the paper's prior on
+        the shares, with imposed and factors as for errors()."""
         f = (lambda s: None) if factors is None else (lambda s: {g: v[s] for g, v in factors.items()})
         win = mixture.learning_band(head, self.A, theta, self.tau, wifi, mask=self.inwin,
                                     imposed=imposed, factors=f(0))
@@ -279,7 +296,7 @@ def rel(mine, paper):
     return float(np.max(np.abs(m - p)/scale))
 
 
-def read_numbers(path=NUMBERS):
+def read_numbers(path):
     """The paper's numbers of paper_numbers.json in the layout of LAYOUT. Each is a number, or a
     marker {{fill:KEY}} until the file is filled from the paper's output; a marker stops here."""
     with open(path) as f:
@@ -300,16 +317,17 @@ def read_numbers(path=NUMBERS):
     if missing:
         raise ValueError(f'{path} does not hold the paper\'s numbers yet: {len(missing)} of them are '
                          f'still markers, such as {missing[0]}. They are copied from the output of '
-                         f'analysis/three_bands.py when the release is built. Compare with that '
-                         f'output instead: --paper <its three_bands_MIXGEOV3S9_lin.npz>.')
+                         f'the rate-and-shape output when the release is built. Compare with that '
+                         f'output instead: --paper <its three_bands_<tag>_lin.npz>.')
     P['points'] = P['hypercube'] = POINTS
     return P
 
 
-def read_paper(path, factors=FACTORS):
-    """The paper's numbers from the output of three_bands.py (its .npz and the .json next to it),
-    in the layout of LAYOUT, plus the points and the predictions at each. The output's predictions
-    with the factors of the measurements must come from the file factors."""
+def read_paper(path, factors, gens=mixture.GENERATORS):
+    """The paper's numbers from a rate-and-shape output in the format of three_bands.py (its .npz
+    and the .json next to it), in the layout of LAYOUT, plus the points and the predictions at
+    each. The output's predictions with the factors of the measurements must come from the file
+    factors; gens are the generators of the stage."""
     base = path[:-4] if path.endswith(('.npz', '.json')) else path
     z = np.load(base + '.npz')
     with open(base + '.json') as f:
@@ -330,16 +348,35 @@ def read_paper(path, factors=FACTORS):
     if 'conv' not in j or 'h_central_conv' not in z.files or not rec:
         raise ValueError(f'{base}: holds no predictions with the factors of the measurements, which '
                          f'the paper compares with the data (made with CONVENTIONS=none?)')
-    meta = factor_vectors(factors)[1]
-    if rec.get('meta') != meta:
-        raise ValueError(f'{base}: its predictions with the factors of the measurements were made with '
-                         f'another factors file than {factors} (made '
-                         f'{(rec.get("meta") or {}).get("made")}, against {meta.get("made")})')
-    applied = {k: v for k, v in (rec.get('means') or {}).items() if v != 'none'}
-    if rec.get('delphi') != f'delphi_y02 {DELPHI_FACTOR}' or \
-            applied != {k: kind for k, (_, kind) in MEAN_FACTOR.items()}:
-        raise ValueError(f'{base}: the paper\'s run applied the factors {rec.get("delphi")} and '
-                         f'{rec.get("means")}, not those of this script')
+    meta = factor_vectors(factors, gens)[1]
+    if 'factors' in rec:
+        # the record of the three-generator code (analysis/g3/app/rate_shape_g.py): the path of the
+        # factors file it read, which finish_g3.sh copies to inputs/ next to rate_shape/
+        used = [q for q in (rec['factors'], os.path.join(os.path.dirname(base), '..', 'inputs',
+                                                          os.path.basename(rec['factors'])))
+                if os.path.isfile(q)]
+        if not used:
+            raise ValueError(f'{base}: its predictions with the factors of the measurements were made '
+                             f'with {rec["factors"]}, which is not there to compare with {factors}')
+        with open(used[0]) as f1, open(factors) as f2:
+            if json.load(f1) != json.load(f2):
+                raise ValueError(f'{base}: its predictions with the factors of the measurements were '
+                                 f'made with another factors file ({used[0]}) than {factors}')
+        if rec.get('DELPHI') != DELPHI_FACTOR or \
+                rec.get('OPAL_mean_one_minus_thrust') != MEAN_FACTOR['thrust'][1] or \
+                rec.get('L3_nch') != 'no factor':
+            raise ValueError(f'{base}: the paper\'s run applied the factors {rec.get("DELPHI")} and '
+                             f'{rec.get("OPAL_mean_one_minus_thrust")}, not those of this script')
+    else:
+        if rec.get('meta') != meta:
+            raise ValueError(f'{base}: its predictions with the factors of the measurements were made '
+                             f'with another factors file than {factors} (made '
+                             f'{(rec.get("meta") or {}).get("made")}, against {meta.get("made")})')
+        applied = {k: v for k, v in (rec.get('means') or {}).items() if v != 'none'}
+        if rec.get('delphi') != f'delphi_y02 {DELPHI_FACTOR}' or \
+                applied != {k: kind for k, (_, kind) in MEAN_FACTOR.items()}:
+            raise ValueError(f'{base}: the paper\'s run applied the factors {rec.get("delphi")} and '
+                             f'{rec.get("means")}, not those of this script')
     P = {}
     for key, (kind, where, *field) in LAYOUT.items():
         if where == 'npz':
@@ -354,18 +391,18 @@ def read_paper(path, factors=FACTORS):
         for s in ('before', 'after'):
             for q in ('p16', 'p84'):
                 P[f'{pre}{q}_{s}'] = np.array([g[s][k][q] for k in ks])
-    gens = j['central'].get('generators', {})
-    if all(g in gens and f'h_central_{g}' in z.files for g in mixture.GENERATORS):
+    alone_in = j['central'].get('generators', {})
+    if all(g in alone_in and f'h_central_{g}' in z.files for g in gens):
         # each generator alone at the central point, as three_bands.py also writes it
         hb = lambda key: np.r_[z[key + '_low'], z[key]]
-        P['alone'] = {g: dict(before=np.r_[[gens[g]['generator_only'][k] for k in OBS],
+        P['alone'] = {g: dict(before=np.r_[[alone_in[g]['generator_only'][k] for k in OBS],
                                            hb(f'h_central_before_{g}')],
-                              after=np.r_[[gens[g]['imposed'][k] for k in OBS], hb(f'h_central_{g}')],
-                              theory_up=np.r_[[gens[g]['theory_up'][k] for k in OBS],
+                              after=np.r_[[alone_in[g]['imposed'][k] for k in OBS], hb(f'h_central_{g}')],
+                              theory_up=np.r_[[alone_in[g]['theory_up'][k] for k in OBS],
                                               hb(f'theory_hist_up_{g}')],
-                              theory_down=np.r_[[gens[g]['theory_down'][k] for k in OBS],
+                              theory_down=np.r_[[alone_in[g]['theory_down'][k] for k in OBS],
                                                 hb(f'theory_hist_down_{g}')])
-                      for g in mixture.GENERATORS}
+                      for g in gens}
     ic = [OBS.index(k) for k in CONV_OBS]
     P.update(theta=np.array(j['central']['theta']), nodes=z['nodes'],
              rows_before=z['rows_before'], rows_after=z['rows_after'],
@@ -390,19 +427,20 @@ def main():
     head_line, rest = __doc__.split('\n', 1)
     ap = argparse.ArgumentParser(description=head_line, epilog=rest,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--reference', required=True, help='reference_MIX17.npz, the deposit')
+    ap.add_argument('--stage', choices=STAGES, default='MIX26',
+                    help='MIX26, the three generators of the paper\'s application (default), or '
+                         'MIX17, Sherpa and Herwig alone')
+    ap.add_argument('--reference', required=True, help='reference_<stage>.npz, the deposit')
     ap.add_argument('--targets', required=True, help='targets_thrust_rate_shape.npz, the deposit')
-    ap.add_argument('--head', default=os.path.join(ROOT, 'models', 'MIX17_head.npz'),
-                    help='the MIX17 head (default models/MIX17_head.npz)')
-    ap.add_argument('--wifi', default=os.path.join(ROOT, 'models', 'MIX17_wifi.npz'),
-                    help='the WiFi fit of the learning band')
-    ap.add_argument('--factors', default=FACTORS,
-                    help='the factors of the measurements (default examples/data/convention_factors.json). '
-                         'The paper\'s numbers with the factors hold for that file alone: with other '
-                         'factors and without --paper, the predictions with them are printed and not '
-                         'compared')
-    ap.add_argument('--paper', help="the paper's output three_bands_MIXGEOV3S9_lin.npz, to compare "
-                                    "with instead of examples/paper_numbers.json")
+    ap.add_argument('--head', help='the head (default models/<stage>_head.npz)')
+    ap.add_argument('--wifi', help='the WiFi fit of the learning band (default models/<stage>_wifi.npz)')
+    ap.add_argument('--factors',
+                    help='the factors of the measurements (default examples/data/convention_factors_MIX26.json, '
+                         'or convention_factors.json for MIX17). The paper\'s numbers with the factors '
+                         'hold for that file alone: with other factors and without --paper, the '
+                         'predictions with them are printed and not compared')
+    ap.add_argument('--paper', help="the paper's rate-and-shape output three_bands_<tag>_lin.npz, to "
+                                    "compare with instead of examples/paper_numbers_<stage>.json")
     ap.add_argument('--points', type=int, default=POINTS,
                     help=f'evaluate the first N of the paper\'s {POINTS} points, 0 for none '
                          f'(default {POINTS})')
@@ -410,41 +448,54 @@ def main():
                     help='largest relative difference passed (default 1e-6)')
     ap.add_argument('--out', help='npz for every prediction this run makes')
     a = ap.parse_args()
+    a.head = a.head or os.path.join(ROOT, 'models', f'{a.stage}_head.npz')
+    a.wifi = a.wifi or os.path.join(ROOT, 'models', f'{a.stage}_wifi.npz')
+    a.factors = a.factors or FACTORS[a.stage]
     t0 = time.time()
     if not 0 <= a.points <= POINTS:
         print(f'ERROR: --points takes 0 to {POINTS}, not {a.points}')
         return 2
+    gens = mixture.GENERATORS3 if a.stage == 'MIX26' else mixture.GENERATORS
     try:
-        V, fmeta = factor_vectors(a.factors)
-        P = read_paper(a.paper, a.factors) if a.paper else read_numbers()
+        V, fmeta = factor_vectors(a.factors, gens)
+        P = read_paper(a.paper, a.factors, gens) if a.paper else read_numbers(NUMBERS[a.stage])
     except (OSError, ValueError, KeyError) as e:
         print(f'ERROR: {e}')
         return 2
-    src = a.paper or os.path.relpath(NUMBERS)
+    src = a.paper or os.path.relpath(NUMBERS[a.stage])
     # the paper's numbers with the factors hold for the factors they were made with: with --paper,
     # the file its output records, which read_paper matched with --factors by its meta; without it,
     # the shipped file alone, so that other factors are printed and not compared
-    conv_paper = bool(a.paper) or shipped_factors(V)
+    conv_paper = bool(a.paper) or shipped_factors(V, a.stage)
 
     head = load_head(a.head)
+    if tuple(getattr(head, 'generators', ())) != gens:
+        print(f'ERROR: {a.head} is not the head of {a.stage}, whose generators are {", ".join(gens)}')
+        return 2
     calc = load_targets(a.targets)
     ref = Reference(a.reference, head, calc)
     print(f'{ref.N:,} reference events, {len(ref.iw):,} in the window [{calc.window[0]:.4g}, '
-          f'{calc.window[1]:.4g}) of {len(calc.names)} moments, the MIX17 head at T = {head.T:g} '
+          f'{calc.window[1]:.4g}) of {len(calc.names)} moments, the {a.stage} head at T = {head.T:g} '
           f'[{time.time() - t0:.0f} s]')
     print(f'the factors of the measurements from {os.path.relpath(a.factors)} (made '
           f'{fmeta.get("made", "?")}): DELPHI ' +
           ', '.join(f'{g} {V[g][NM:].min():.4f} to {V[g][NM:].max():.4f}' for g in V) + '; OPAL <1-T> ' +
           ', '.join(f'{g} {V[g][OBS.index("thrust")]:.5f}' for g in V))
     if not conv_paper:
-        print(f'NOTE: these are not the factors of {os.path.relpath(FACTORS)}, for which the paper\'s '
-              f'numbers hold, so the predictions with them are printed and not compared')
+        print(f'NOTE: these are not the factors of {os.path.relpath(FACTORS[a.stage])}, for which the '
+              f'paper\'s numbers hold, so the predictions with them are printed and not compared')
     nm = NM
     ic = [OBS.index(k) for k in CONV_OBS]
     checks = []
 
     # -- the central point -----------------------------------------------------------------------
-    theta = axes.default('MIX17')
+    theta = axes.default(a.stage)
+
+    def thband(d, up):
+        """The theory band of the mixture from the displacements of each generator."""
+        if 'pythia' in d:
+            return bands.theory_band_mix(d['sherpa'], d['herwig'], up=up, dP=d['pythia'])
+        return bands.theory_band_mix(d['sherpa'], d['herwig'], up=up)
     w = mixture.weights(head, ref.A, theta)
     wc, info = mixture.impose(w, ref.inwin, ref.F, calc)
     imp = (ref.inwin, ref.F, info)
@@ -452,9 +503,9 @@ def main():
     base = {g: ref.predictions(v) for g, v in wc.items()}
     y0, y1 = mixture.combine(alone0, theta), mixture.combine(base, theta)
     neff = mixture.n_eff(w)
-    print('\ncentral point, the default tunes and xi = 1/2: ' + ', '.join(
+    print('\ncentral point, the default tunes and equal shares: ' + ', '.join(
         f'{g} N_eff {neff[g]:,.0f}, Newton {info[g]["iterations"]} steps'
-        f'{"" if info[g]["converged"] else " NOT converged"}' for g in mixture.GENERATORS) +
+        f'{"" if info[g]["converged"] else " NOT converged"}' for g in gens) +
         f' [{time.time() - t0:.0f} s]')
     s0, s1 = ref.errors(w, theta), ref.errors(wc, theta, imp)
     l0, l1 = ref.learning(head, theta, a.wifi), ref.learning(head, theta, a.wifi, imp)
@@ -463,8 +514,7 @@ def main():
         wv, _ = mixture.impose(w, ref.inwin, ref.F, calc, which=lab)
         for g in wv:
             d[g][lab] = ref.predictions(wv[g]) - base[g]
-    up = bands.theory_band_mix(d['sherpa'], d['herwig'], up=True)
-    down = bands.theory_band_mix(d['sherpa'], d['herwig'], up=False)
+    up, down = thband(d, True), thband(d, False)
     mine = {'central_before': y0, 'central_after': y1, 'stat_before': s0, 'stat_after': s1,
             'learning_before': l0, 'learning_after': l1, 'theory_up': up, 'theory_down': down}
     # the same with the factors of the measurements: each generator times its own factor, after the
@@ -477,8 +527,7 @@ def main():
             'stat_after': ref.errors(wc, theta, imp, factors=V),
             'learning_before': ref.learning(head, theta, a.wifi, factors=V),
             'learning_after': ref.learning(head, theta, a.wifi, imp, factors=V),
-            'theory_up': bands.theory_band_mix(dV['sherpa'], dV['herwig'], up=True),
-            'theory_down': bands.theory_band_mix(dV['sherpa'], dV['herwig'], up=False)}
+            'theory_up': thband(dV, True), 'theory_down': thband(dV, False)}
     print(f'statistical errors, learning and theory bands done, also with the factors of the '
           f'measurements [{time.time() - t0:.0f} s]')
 
@@ -528,7 +577,7 @@ def main():
         alone = {g: dict(before=alone0[g], after=base[g],
                          theory_up=bands.theory_band(d[g], up=True),
                          theory_down=bands.theory_band(d[g], up=False)) for g in w}
-        for g in mixture.GENERATORS:
+        for g in gens:
             for q in ('before', 'after', 'theory_up', 'theory_down'):
                 checks.append((f'central point, {g} alone, {q.replace("_", " ")}',
                                rel(alone[g][q], P['alone'][g][q]), a.tol))
@@ -555,7 +604,7 @@ def main():
         if 'nodes' in P:
             n = min(len(nodes), P['points'])
             checks.append((f'the first {n} points', float(np.max(np.abs(nodes[:n] - P['nodes'][:n]))),
-                           0.0))
+                           NODE_TOL[a.stage]))
             for s in ('before', 'after'):
                 checks.append((f'{n} points {s}, means at every point',
                                rel(Y[s, False][:n, :nm], P['rows_' + s][:n]), a.tol))
@@ -632,8 +681,8 @@ def main():
                  **{f'theory_displacement_{g}': np.array([d[g][lab] for lab in VARIATIONS])
                     for g in d}, theory_labels=np.array(VARIATIONS))
         print(f'wrote {a.out}')
-    print(f'{"PASS" if ok else "FAIL"}: the paper reproduced with numpy from the two deposited '
-          f'files' + ('' if conv_paper else ', except the predictions with the factors, which use '
+    print(f'{"PASS" if ok else "FAIL"}: the paper ({a.stage}) reproduced with numpy from the two '
+          f'deposited files' + ('' if conv_paper else ', except the predictions with the factors, which use '
                       'other factors than the paper\'s and were not compared') +
           f' [{time.time() - t0:.0f} s]')
     return 0 if ok else 1

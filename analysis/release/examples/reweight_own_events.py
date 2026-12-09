@@ -18,10 +18,11 @@ followed by any parameters you want to change, by name. The command above is the
     python examples/reweight_own_events.py --stage E --hepmc examples/data/sherpa_default.hepmc.gz \
         --from sherpa-default --to sherpa-default alphas=0.120
 
-sherpa-default and herwig-default are the generator's own defaults, the values a card that sets
-nothing gets, and default is the paper's central point, which is the same thing for a single
-generator. For MIX17 a sample made by one generator sits at an edge of the fraction xi, 0 for
-Sherpa and 1 for Herwig, and --from must be such a point. The presets put the other generator's
+sherpa-default, herwig-default and pythia-default are the generator's own defaults, the values a
+card that sets nothing gets, and default is the paper's central point, which is the same thing for
+a single generator. For MIX17 a sample made by one generator sits at an edge of the fraction xi, 0
+for Sherpa and 1 for Herwig, and for MIX26 at a corner of the shares (x_H, x_P), (0, 0) for
+Sherpa, (1, 0) for Herwig and (0, 1) for Pythia, and --from must be such a point. The presets put the other generator's
 parameters at the centre of their box, where the training runs had them; they do not enter the
 weights of the sample. At --to = (theta_S, theta_H, xi) the prediction is the paper's mixture,
 (1 - xi) <O>_S + xi <O>_H: Sherpa at theta_S and Herwig at theta_H each get their own weights
@@ -33,7 +34,10 @@ weight with
         --from herwig-default --to herwig-default H:pwtdiquark=0.40
 
 and --to default takes the same sample to the paper's central point, where half of the
-prediction is Sherpa's, made from Herwig's events.
+prediction is Sherpa's, made from Herwig's events. With --stage MIX26 the same works for Pythia:
+
+    python examples/reweight_own_events.py --stage MIX26 --hepmc examples/data/pythia_default.hepmc.gz \
+        --from pythia-default --to pythia-default P:prob_qq_q=0.095
 
 --out writes an npz with the weights, weights[i] for the i-th event of the file, summing to one,
 the event number each of those events carries in the file (event_number), both points, the
@@ -41,7 +45,7 @@ parameter names, and the per-event observables of gentune.bands.observables (per
 column per name in observables), with the photons radiated by the beams left out of 1 - T and
 the total multiplicity, as in the paper. Nothing here is specific to an observable: the weights
 are per event, so any distribution, moment or histogram made from the sample can be remade with
-them. For MIX17, weights is (1 - xi) w_S + xi w_H, whose weighted mean of any observable over all
+them. For MIX17, weights is (1 - xi) w_S + xi w_H (for MIX26 sum_g xi_g w_g), whose weighted mean of any observable over all
 events is the paper's mixed mean, and weights_sherpa and weights_herwig hold each generator's own,
 each summing to one (a generator whose coefficient is zero is left out). A mean over part of the
 events, such as that of 1 - T inside the window of a calculation, is each generator's own mean
@@ -61,12 +65,12 @@ def outside(t, head, nm, tol=1e-9):
             for i, (lo, hi) in enumerate(head.box) if not lo - tol <= t[i] <= hi + tol]
 
 
-def shown_value(t, i, nm):
+def shown_value(t, i, nm, head=None):
     """Parameter i of t as printed, or 'unused' for a mixture block that drops out of the weights
-    because the fraction sits at the other generator's edge."""
-    if nm[-1] == 'fraction':
-        g = axes.generator_of(nm[i])
-        if (g == 'sherpa' and t[-1] == 1.0) or (g == 'herwig' and t[-1] == 0.0):
+    because the shares sit at another generator's corner."""
+    if head is not None and hasattr(head, 'corner'):
+        g, c = axes.generator_of(nm[i]), head.corner(t)
+        if g is not None and c is not None and g != c:
             return 'unused'
     return f'{t[i]:.6g}'
 
@@ -84,8 +88,9 @@ class Formatter(argparse.RawDescriptionHelpFormatter):
 def main():
     head_line, rest = __doc__.split('\n', 1)
     ap = argparse.ArgumentParser(description=head_line, epilog=rest, formatter_class=Formatter)
-    ap.add_argument('--stage', default='E', help='the released stage: E (Sherpa), F (Herwig) or '
-                                                 'MIX17 (both generators and the fraction)')
+    ap.add_argument('--stage', default='E', help='the released stage: E (Sherpa), F (Herwig), '
+                                                 'MIX17 (Sherpa, Herwig and the fraction) or MIX26 '
+                                                 '(Sherpa, Herwig, Pythia and the two shares)')
     ap.add_argument('--models', default=os.path.relpath(
         os.path.join(os.path.dirname(__file__), '..', 'models')),
         help='the folder with <stage>_head.npz and <stage>_trunk.npz')
@@ -99,7 +104,8 @@ def main():
     ap.add_argument('--max-events', type=int, default=None, help='read at most this many events')
     ap.add_argument('--from', dest='src', nargs='+', metavar='VALUE',
                     help='the point your sample was generated at: one number per parameter, or '
-                         'sherpa-default, herwig-default or default followed by name=value changes')
+                         'sherpa-default, herwig-default, pythia-default or default followed by '
+                         'name=value changes')
     ap.add_argument('--to', dest='dst', nargs='+', metavar='VALUE',
                     help='the point to reweight to, in the same form as --from')
     ap.add_argument('--out', help='npz to write the weights, the event numbers and the per-event '
@@ -113,7 +119,9 @@ def main():
     kind = str(np.load(hp).get('head_kind', 'cond'))
     head = load_head(hp)
     mix = kind in MIXTURE_KINDS
-    print(f'{a.stage}: ' + ('the mixture of Sherpa and Herwig, ' if mix else f'{kind} head, ') +
+    what = ('the mixture of Sherpa, Herwig and Pythia, ' if kind == 'geometric3' else
+            'the mixture of Sherpa and Herwig, ' if mix else f'{kind} head, ')
+    print(f'{a.stage}: ' + what +
           f'{head.nt} parameters, {head.ENS} ensemble members, T={head.T}')
     nm = axes.names(a.stage, head.nt)
     axes.verify(a.stage, head, os.path.join(os.path.dirname(__file__), '..', 'generators'))
@@ -143,14 +151,17 @@ def main():
                   f'training design). The weights are an extrapolation and the closure numbers '
                   f'quoted for this stage do not cover it.')
         pts[name] = t
-    if 'from' in pts and mix and pts['from'][-1] not in (0.0, 1.0):
-        print(f'ERROR: --from puts the fraction at {pts["from"][-1]:g}. A sample made by one '
-              f'generator sits at 0 (Sherpa) or 1 (Herwig): use sherpa-default or herwig-default. '
-              f'The head at an interior fraction is its own interpolation between the generators, '
-              f'which no generator makes.')
+    if 'from' in pts and mix and head.corner(pts['from']) is None:
+        corners = ('at 0 (Sherpa) or 1 (Herwig): use sherpa-default or herwig-default' if head.G == 2 else
+                   'at the shares (0, 0) (Sherpa), (1, 0) (Herwig) or (0, 1) (Pythia): use '
+                   'sherpa-default, herwig-default or pythia-default')
+        print(f'ERROR: --from puts the fractions at '
+              f'{" ".join(f"{v:g}" for v in pts["from"][head.nt - head.nfrac:])}. A sample made by '
+              f'one generator sits {corners}. The head away from a corner is its own interpolation '
+              f'between the generators, which no generator makes.')
         return 2
     if len(pts) == 2:
-        shown = {k: [shown_value(t, i, nm) for i in range(head.nt)] for k, t in pts.items()}
+        shown = {k: [shown_value(t, i, nm, head) for i in range(head.nt)] for k, t in pts.items()}
         moved = [i for i in range(head.nt) if shown['from'][i] != shown['to'][i]]
         print('\nfrom --from to --to, the parameters that change:' if moved else
               '\n--from and --to are the same point, so every weight will be the same')
@@ -190,7 +201,7 @@ def main():
     else:
         w = head.ratio_weights(A, dst, src)
     neff = min([head.n_eff(w)] + [head.n_eff(v) for v in parts.values()])
-    print(f'\nweights' + (', (1 - xi) w_S + xi w_H' if mix else '') +
+    print(f'\nweights' + ((', sum_g xi_g w_g' if head.G == 3 else ', (1 - xi) w_S + xi w_H') if mix else '') +
           f': N_eff = {head.n_eff(w):.0f} of {len(w)} events, N_eff/N = {head.n_eff(w)/len(w):.3f}')
     print(f'         max/mean weight ratio = {w.max()*len(w):.2f}')
     if neff/len(w) < 0.2:

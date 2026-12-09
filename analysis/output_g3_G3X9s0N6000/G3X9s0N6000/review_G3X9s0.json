@@ -1,0 +1,73 @@
+{
+ "generators": [
+  "sherpa",
+  "herwig",
+  "pythia"
+ ],
+ "theta": [
+  0.118,
+  0.68,
+  3.9,
+  0.48,
+  0.46,
+  0.17,
+  0.97,
+  0.18,
+  0.102337,
+  0.654714,
+  3.528693,
+  1.849375,
+  0.914156,
+  0.374094,
+  0.33107,
+  0.78,
+  0.1365,
+  0.5,
+  0.68,
+  0.98,
+  0.335,
+  0.217,
+  0.081,
+  0.5,
+  0.3333333333333333,
+  0.3333333333333333
+ ],
+ "pulls14_before": {
+  "sherpa": 0.7466118849885853,
+  "herwig": 2.172961502333496,
+  "pythia": 0.3735290089010614
+ },
+ "pulls14_after": {
+  "sherpa": 0.00014725092589323204,
+  "herwig": 0.0013456458702399106,
+  "pythia": 9.124425814768958e-05
+ },
+ "moment_sets": {
+  "le2": {
+   "moments": 5,
+   "window_change_pct": 0.31233799784625704
+  },
+  "le3": {
+   "moments": 9,
+   "window_change_pct": 0.3084073252950459
+  },
+  "le5": {
+   "moments": 20,
+   "window_change_pct": 0.17577291031798392
+  },
+  "le6": {
+   "moments": 27,
+   "window_change_pct": 0.16315767289472038
+  }
+ },
+ "export": "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/run/output/models/MIXG3X9s0_cond.npz",
+ "targets": "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/app/inputs/targets_thrust_rate_shape.npz",
+ "factors": "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/app/inputs/factors_g3.json",
+ "macros": {
+  "MomResidSherpaBefore": "0.7",
+  "MomResidHerwigBefore": "2.2",
+  "MomResidPythiaBefore": "0.4",
+  "MomResidAfter": "0.002",
+  "MomSetChangeMax": "0.3"
+ }
+}

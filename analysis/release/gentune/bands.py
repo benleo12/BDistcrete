@@ -11,10 +11,12 @@
     band = means.std(0, ddof=1)                      # the generator band of every observable
 
 The generator band of an observable is the standard deviation of its prediction over the points of
-lhs_nodes(), a flat prior on the whole box, with the fraction xi of MIX17 uniform on [0, 1]. For
-MIX17 the prediction at a point is the paper's mixture of the two generators, (1 - xi) <O>_S +
-xi <O>_H (gentune.mixture), and with a calculation imposed, it is imposed on each generator alone
-before the mixing (mixture.impose). For a single-generator head, E or F, it is head.weights(A, t) @ O.
+lhs_nodes(), a flat prior on every generator's parameters over the whole box, with the fractions
+from the paper's prior: xi of MIX17 uniform on [0, 1], and the three shares of MIX26 from the
+Dirichlet distribution of total concentration two (shares_from_unit). For a mixture the prediction
+at a point is the paper's mixture of the generators, sum_g xi_g <O>_g (gentune.mixture), and with a
+calculation imposed, it is imposed on each generator alone before the mixing (mixture.impose). For
+a single-generator head, E or F, it is head.weights(A, t) @ O.
 
 The statistical error of a weighted mean is mean_and_error(), and mixture.mean_and_error() for
 the mixture, as in the paper: the standard deviation of the prediction over resamples of the
@@ -29,8 +31,8 @@ band is the statistics of the sample.
 The theory band of a prediction with the calculation imposed comes from its displacements under
 the variations of the calculation: theory_band() for one generator, by the paper's rule, which its
 docstring states, and theory_band_mix() for the mixture, the same rule applied at each xi to the
-displacement (1 - xi) d_S + xi d_H of the mixed prediction, its square averaged over xi flat on
-[0, 1].
+displacement sum_g xi_g d_g of the mixed prediction, its square averaged over the prior on the
+fractions.
 
 Two sets of per-event observables, under the same names:
 
@@ -52,6 +54,7 @@ distribution of the paper is the fraction of all events in each bin over its wid
 renormalization over a range of bins, and histogram() bins any observable this way.
 """
 import hashlib
+import math
 import warnings
 import numpy as np
 
@@ -91,10 +94,120 @@ def lhs_nodes(head, n=2000, seed=11):
     """The paper's points: a Latin hypercube on [-1, 1] in every parameter, mapped onto the whole
     box of the head, so for MIX17 the fraction is uniform on [0, 1]. It is written as in
     analysis/three_bands.py with BOX=full, so n=2000 and seed=11 give the paper's 2000 points to
-    the last digit."""
+    the last digit.
+
+    For MIX26 the hypercube is drawn the same way, on [0, 1], and its two fraction coordinates are
+    mapped to shares drawn from the paper's prior by shares_from_unit(), which keeps the strata of
+    the hypercube. It is written as the paper's code for three generators (envelope_g.node_draws
+    with the box 'full'), so n=2000 and seed=11 give its 2000 points, the parameters to the last
+    digit and the shares to 1e-15, the agreement of the two inverse beta functions."""
     rng = np.random.default_rng(seed)
+    if getattr(head, 'G', 1) == 3:
+        U = (np.argsort(rng.random((n, head.nt)), axis=0) + rng.random((n, head.nt)))/n
+        cen, hw = head.norm[:, 0], head.norm[:, 1]
+        h = np.maximum(np.minimum(hw, np.minimum(cen - (cen - hw), (cen + hw) - cen)), 0.0)
+        P = cen.copy()
+        P[-2:], h[-2:] = 0.5, 0.5
+        lo, hi = P - h, P + h
+        TH = lo + (hi - lo)*U
+        TH[:, -2:] = shares_from_unit(TH[:, -2:])
+        return TH
     U = (np.argsort(rng.random((n, head.nt)), axis=0) + rng.random((n, head.nt)))/n*2 - 1
     return head.centre + head.norm[:, 1]*U
+
+
+# -- the prior on the shares of three generators --------------------------------------------------
+# The paper's prior on the shares (eq. dirichlet): Dirichlet with parameters SHARE_CONCENTRATION/G
+# each. For two generators it is the flat prior on xi.
+SHARE_CONCENTRATION = 2.0
+
+
+def _betacf(a, b, x, eps=4e-16, maxit=1000):
+    """The continued fraction of the incomplete beta function (modified Lentz), elementwise. Each
+    element stops when its own last factor is one to eps, so the converged ones gather no more
+    rounding while the slow ones, near x = (a + 1)/(a + b + 2), go on."""
+    tiny = 1e-300
+    fix = lambda v: np.where(np.abs(v) < tiny, tiny, v)
+    c = np.ones_like(x)
+    d = 1.0/fix(1.0 - (a + b)*x/(a + 1.0))
+    h = d.copy()
+    live = np.ones(x.shape, bool)
+    for m in range(1, maxit + 1):
+        aa = m*(b - m)*x/((a - 1.0 + 2*m)*(a + 2*m))
+        d = 1.0/fix(1.0 + aa*d)
+        c = fix(1.0 + aa/c)
+        f = d*c
+        aa = -(a + m)*(a + b + m)*x/((a + 2*m)*(a + 1.0 + 2*m))
+        d = 1.0/fix(1.0 + aa*d)
+        c = fix(1.0 + aa/c)
+        de = d*c
+        h = np.where(live, h*f*de, h)
+        live &= np.abs(de - 1.0) >= eps
+        if not live.any():
+            break
+    return h
+
+
+def _betainc(a, b, x):
+    """The regularized incomplete beta function I_x(a, b), elementwise, x in [0, 1]: the continued
+    fraction on the side of x where it converges fast, I_x(a, b) = 1 - I_(1-x)(b, a) on the other."""
+    x = np.asarray(x, np.float64)
+    lnb = math.lgamma(a) + math.lgamma(b) - math.lgamma(a + b)
+    with np.errstate(divide='ignore'):
+        front = np.exp(a*np.log(x) + b*np.log1p(-x) - lnb)
+    out = np.empty_like(x)
+    lo = x <= (a + 1.0)/(a + b + 2.0)
+    out[lo] = front[lo]*_betacf(a, b, x[lo])/a
+    out[~lo] = 1.0 - front[~lo]*_betacf(b, a, 1.0 - x[~lo])/b
+    return out
+
+
+def _betaincinv(a, b, u):
+    """x with I_x(a, b) = u, elementwise: bisection on [0, 1] to 2^-64, then two Newton steps kept
+    inside the bracket. It agrees with scipy.special.betaincinv, which the paper's code uses, to
+    about 1e-15, and to 1e-13 within 1e-12 of u = 1."""
+    u = np.asarray(u, np.float64)
+    lo, hi = np.zeros_like(u), np.ones_like(u)
+    for _ in range(64):
+        mid = 0.5*(lo + hi)
+        below = _betainc(a, b, mid) < u
+        lo, hi = np.where(below, mid, lo), np.where(below, hi, mid)
+    x = 0.5*(lo + hi)
+    lnb = math.lgamma(a) + math.lgamma(b) - math.lgamma(a + b)
+    for _ in range(2):
+        with np.errstate(divide='ignore', invalid='ignore'):
+            pdf = np.exp((a - 1.0)*np.log(x) + (b - 1.0)*np.log1p(-x) - lnb)
+            step = (_betainc(a, b, x) - u)/pdf
+        xn = x - np.where(np.isfinite(step), step, 0.0)
+        x = np.where((xn >= lo) & (xn <= hi), xn, x)
+    return np.where(u <= 0.0, 0.0, np.where(u >= 1.0, 1.0, x))
+
+
+def shares_from_unit(u, concentration=SHARE_CONCENTRATION):
+    """(x_H, x_P), the shares of Herwig and Pythia, from points u of the unit square, (n, 2), by
+    stick breaking: x_H = I^-1(u_1; a, 2a) and x_P = (1 - x_H) I^-1(u_2; a, a), with a the third of
+    the concentration. Uniform u gives (1 - x_H - x_P, x_H, x_P) from Dirichlet(a, a, a), the
+    paper's prior for three generators, and the corners of the square go to the corners of the
+    triangle, so a corner of the box is one generator alone."""
+    u = np.asarray(u, np.float64)
+    a = concentration/3.0
+    # each inversion on the distinct values only: a grid repeats every coordinate many times
+    v1, i1 = np.unique(u[:, 0], return_inverse=True)
+    v2, i2 = np.unique(u[:, 1], return_inverse=True)
+    xh = _betaincinv(a, 2.0*a, v1)[i1.ravel()]
+    xp = (1.0 - xh)*_betaincinv(a, a, v2)[i2.ravel()]
+    return np.column_stack([xh, xp])
+
+
+def prior_grid(G, n=300):
+    """Points of the shares (n_points, G) with equal weights whose average is the average over the
+    paper's prior: for G = 2 the midpoints of n intervals of [0, 1], xi flat, and for G = 3 the n^2
+    midpoints of the unit square mapped by shares_from_unit()."""
+    u = (np.arange(n) + 0.5)/n
+    if G == 2:
+        return np.stack([1 - u, u], 1)
+    x = shares_from_unit(np.stack(np.meshgrid(u, u, indexing='ij'), -1).reshape(-1, 2))
+    return np.column_stack([1 - x.sum(1), x])
 
 
 def _thrust_axis(P3, iters=20):
@@ -344,15 +457,34 @@ def theory_band(d, up=True, pairs=SCALE_PAIRS, scheme=SCHEME, dispersive=DISPERS
 
 
 def theory_band_mix(dS, dH, up=True, pairs=SCALE_PAIRS, scheme=SCHEME, dispersive=DISPERSIVE,
-                    lo=0.0, hi=1.0):
+                    lo=0.0, hi=1.0, dP=None, n=300):
     """The theory band of the mixture: theory_band() applied at each xi to the displacement
     (1 - xi) d_S + xi d_H of the mixed prediction, and its square averaged over xi flat on
     [lo, hi], as the paper does. dS and dH are the displacements of theory_band() for Sherpa and
     Herwig, each with the calculation imposed on that generator alone. The square is a sum of
     squares of functions linear in xi between the points where a displacement changes sign or
     the two of a scale pair cross, so Simpson's rule between those points gives the average
-    exactly. Returns sigma_+ (up) or sigma_-, in the shape of the displacements."""
+    exactly. Returns sigma_+ (up) or sigma_-, in the shape of the displacements.
+
+    With dP, the displacements of Pythia, the band of MIX26: the displacement
+    (1 - x_H - x_P) d_S + x_H d_H + x_P d_P, its square averaged over the paper's prior on the
+    shares at the n^2 points of prior_grid(3, n), as the paper's code does (n = 300)."""
     labs = list(dict.fromkeys([l for p in pairs for l in p] + [scheme] + list(dispersive)))
+    if dP is not None:
+        if (lo, hi) != (0.0, 1.0):
+            raise ValueError('lo and hi restrict the fraction of two generators; for three the '
+                             'average is over the prior on the shares')
+        shape = np.shape(np.asarray(dS[scheme], np.float64))
+        D = np.stack([np.stack([np.asarray(d[l], np.float64).ravel() for l in labs])
+                      for d in (dS, dH, dP)])                                   # (3, labels, values)
+        X = prior_grid(3, n)
+        acc = 0.0
+        for i in range(0, len(X), 2000):
+            Dx = np.einsum('pg,gli->lpi', X[i:i + 2000], D)                     # (labels, points, values)
+            s = theory_band({l: Dx[k] for k, l in enumerate(labs)}, up, pairs, scheme, dispersive)
+            acc = acc + (s**2).sum(0)
+        band = np.sqrt(acc/len(X)).reshape(shape)
+        return float(band) if band.ndim == 0 else band
     shape = np.shape(np.asarray(dS[scheme], np.float64))
     S = {l: np.asarray(dS[l], np.float64).ravel() for l in labs}
     H = {l: np.asarray(dH[l], np.float64).ravel() for l in labs}

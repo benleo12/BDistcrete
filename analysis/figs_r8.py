@@ -428,7 +428,7 @@ def cost():
         assert (d.get('device'), d.get('threads')) == (dev, thr), f'{f} records device {d.get("device")!r} with {d.get("threads")!r} threads'
     nc, ng, rest = c['n_network_step_seconds'], g['n_network_step_seconds'], c['b_tilt_and_chi2_seconds']
     gpu = g.get('gpu', 'GPU').replace('NVIDIA ', '')
-    ROWS = [('factorized', 'Factorized', METHOD), ('late', 'After particle sum', BASE),
+    ROWS = [('factorized', 'Factorized', METHOD), ('late', 'Late fusion', BASE),
             ('concatenation', 'DCTR', BASE_DARK)]
 
     def human(s):

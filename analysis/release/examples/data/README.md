@@ -1,6 +1,6 @@
 # Example HepMC files
 
-Two small event files from the generators the heads were trained on, at their default tunes, and
+Three small event files from the generators the heads were trained on, at their default tunes, and
 the outputs gentune must give for them. The second stage of `python -m gentune.selftest models`
 reads them, so the self-test now covers the HepMC parsing and the thrust frame too, which the
 first stage, working from stored features, does not.
@@ -9,39 +9,45 @@ first stage, working from stored features, does not.
 |---|---|---|---|---|---|---|
 | `herwig_default.hepmc.gz` | Herwig 7.3.0, ThePEG 2.3.0 | HepMC2 (IO_GenEvent, written by HepMC 3.03.01) | 30 | 37.7 | 189,511 | `fa39f82a5c554054b2785f6660e3aeda` |
 | `sherpa_default.hepmc.gz` | Sherpa 3.0.4 | HepMC3 (Asciiv3, HepMC 3.03.01) | 40 | 43.6 | 180,255 | `c2459666a960d360e2b1277ec16e6ec1` |
+| `pythia_default.hepmc.gz` | Pythia 8.317 | HepMC3 (Asciiv3, HepMC 3.03.01) | 100 | 42.1 | 188,703 | `a8a9da755f23cefd59271fc6a882388e` |
 
-`expected.npz` holds the outputs, and `make_expected.py --write` wrote it. Without a flag,
-`make_expected.py` computes them again, says how they compare with `expected.npz`, exits 1 when one
+`expected.npz` holds the outputs for MIX17 and `expected_MIX26.npz` those for MIX26, and
+`make_expected.py --write` (with `--stage MIX26` for the second) wrote them. Without `--write`,
+`make_expected.py` computes them again, says how they compare with the file, exits 1 when one
 does not agree, and writes nothing.
 
 `convention_factors.json` is not an example output. It is a copy of the paper's
 `analysis/conventions/factors.json`: the factors that take a prediction to the hadron level of a
-measurement (the README, Comparing with a measurement).
+measurement (the README, Comparing with a measurement). `convention_factors_MIX26.json` is the
+same for the three generators, with the Pythia factors added.
 
-Both are e+e- -> gamma*/Z -> hadrons at sqrt(s) = 91.2 GeV, in GeV and mm (`U GEV MM`), with
-every hadron of c*tau above 10 mm left undecayed, exactly as in the training samples. Both are
-unweighted. Herwig writes a weight of 1 on every event, and Sherpa the same weight on every
-event, 6.6066e4 to fifteen digits, so `parse_hepmc` has nothing to warn about.
+All three are e+e- -> gamma*/Z -> hadrons at sqrt(s) = 91.2 GeV, in GeV and mm (`U GEV MM`), with
+every hadron of c*tau above 10 mm left undecayed, exactly as in the training samples. All three are
+unweighted. Herwig and Pythia write a weight of 1 on every event, and Sherpa the same weight on
+every event, 6.6066e4 to fifteen digits, so `parse_hepmc` has nothing to warn about.
 
 ## How they were made
 
-With the published generator scripts, `generators/gen_stageF.sh` and `generators/gen_stageE.sh`,
-changed in one line each: the published scripts delete the HepMC once the training arrays are
-extracted, and these copies keep it.
+With the published generator scripts, `generators/gen_stageF.sh`, `generators/gen_stageE.sh` and
+`generators/gen_stageP.sh`, changed in one line each: the published scripts delete the HepMC once
+the training arrays are extracted, and these copies keep it.
 
 ```
-gen_stageF.sh:  rm -f events.hepmc r$rid.run   ->   rm -f r$rid.run
-gen_stageE.sh:  rm -f events.hepmc             ->   (removed)
+gen_stageF.sh:  rm -f events.hepmc r$rid.run                   ->   rm -f r$rid.run
+gen_stageE.sh:  rm -f events.hepmc                             ->   (removed)
+gen_stageP.sh:  rm -f events.hepmc events_nb.hepmc partons.txt ->   rm -f events_nb.hepmc partons.txt
 ```
 
 They ran on 2026-10-27 on the Symmetry cluster, inside the EL9 container of
 `generators/README.md` (almalinux 9 under apptainer, CVMFS mounted with cvmfsexec), with the
 builds `cvmfs_env.sh` pins: the LCG_109 view, Herwig `7.3.0p1-c7a43` and Sherpa `3.0.4-22c71`.
-The run id is the seed.
+The run id is the seed. The Pythia file ran on 2026-12-08 in the same container, with the
+Pythia 8.317 build `pythia_env.sh` pins (`317-bd2a2`, from the same LCG_109 view).
 
 ```
 STAGEF_BASE=$PWD/herwig ./gen_stageF.sh 9730 0.102337 0.654714 3.528693 1.849375 0.914156 0.374094 0.33107 0.78 100
 STAGEE_BASE=$PWD/sherpa ./gen_stageE.sh 9304 0.118 0.68 3.9 0.48 0.46 0.17 0.97 0.18 100
+STAGEP_BASE=$PWD/pythia ./gen_stageP.sh 9750 0.1365 0.5 0.68 0.98 0.335 0.217 0.081 0.5 100
 ```
 
 The cards these write, with the shell variables filled in:
@@ -97,6 +103,32 @@ PROCESSES:
     Order: {QCD: 0, EW: 2}
 ```
 
+```
+# Pythia, card.cmnd, run by generators/pythia_ee.py
+Beams:idA = 11
+Beams:idB = -11
+Beams:eCM = 91.2
+WeakSingleBoson:ffbar2gmZ = on
+23:onMode = off
+23:onIfAny = 1 2 3 4 5
+PDF:lepton = on
+SpaceShower:QEDshowerByL = off
+ParticleDecays:limitTau0 = on
+ParticleDecays:tau0Max = 10.
+Random:setSeed = on
+Random:seed = 9750
+Tune:ee = 7
+TimeShower:alphaSvalue = 0.1365
+TimeShower:pTmin = 0.5
+StringZ:aLund = 0.68
+StringZ:bLund = 0.98
+StringPT:sigma = 0.335
+StringFlav:probStoUD = 0.217
+StringFlav:probQQtoQ = 0.081
+StringFlav:mesonUDvector = 0.5
+```
+(and four `Next:` and one `Init:` line that only quiet the printout).
+
 **The parameter values are the generators' own defaults**, which was checked rather than
 assumed. The eight Herwig values are the `newdef` lines of Herwig 7.3.0's
 `defaults/Shower.in` and `defaults/Hadronization.in`, digit for digit, and a `get` of each
@@ -106,44 +138,48 @@ cards set them anyway, because the training cards set every parameter. Two setti
 are not defaults, as in training: Sherpa's `ORDER_ALPHAS: 1` (default 2), and Herwig's
 `MaxLifeTime 10*mm` (default -1, no cut, so Herwig would decay K0S, Lambda and the rest), which
 gives both generators the same stable particles. `LifeTimeOption 0` is Herwig's default and is
-set only to be explicit.
+set only to be explicit. Pythia's eight values are those of its default tune, Monash 2013
+(`Tune:ee = 7`), and its own list of the settings a run changed leaves all eight out.
 
-**The scripts refuse fewer than 100 events, and 100 events are 640 and 430 kB once gzipped**, so
-each file is the head of its run, cut after the last whole event that keeps it under 200 kB, with
-the closing line of the listing kept:
+**The scripts refuse fewer than 100 events, and 100 events are 640 and 430 kB once gzipped** for
+Herwig and Sherpa, so each of those files is the head of its run, cut after the last whole event
+that keeps it under 200 kB, with the closing line of the listing kept. Pythia's 100 events are
+189 kB, so its file is the whole run:
 
 ```
 awk -v n=30 '/^E /{k++} k<=n || /END_EVENT_LISTING/ || !NF' herwig/runs/run_9730/events.hepmc | gzip -9 -n > herwig_default.hepmc.gz
 awk -v n=40 '/^E /{k++} k<=n || /END_EVENT_LISTING/ || !NF' sherpa/runs/run_9304/events.hepmc | gzip -9 -n > sherpa_default.hepmc.gz
+gzip -9 -n -c pythia/runs/run_9750_s9750/events.hepmc > pythia_default.hepmc.gz
 ```
 
 **The recipe reproduces the files byte for byte.** Both runs were made twice, in two jobs, and the
-100-event files have the same md5 both times, `527901b8c4b78f444df10b1b4e1762ba` for Herwig and
-`0b8fab219cbee5921c984d93656a1c90` for Sherpa.
+100-event files have the same md5 both times, `527901b8c4b78f444df10b1b4e1762ba` for Herwig,
+`0b8fab219cbee5921c984d93656a1c90` for Sherpa and `a8a9da755f23cefd59271fc6a882388e` for Pythia.
 
 **gentune reads them exactly as the training pipeline did.** The generator scripts also ran
 `extract_particles_full_flavor.py` on the full 100-event files, on the cluster and with the
-LCG view's numpy. The features `gentune.features` builds from the same files on a Mac with numpy
-2.2.4 are bit-identical to that extraction for every one of the 100 events of each run, masks and
-baryon counts included.
+LCG view's numpy. The features `gentune.features` builds from the same files on a Mac (numpy
+2.2.4 for Herwig and Sherpa, 1.26.4 for Pythia) are bit-identical to that extraction for every one
+of the 100 events of each run, masks and baryon counts included.
 
-## expected.npz
+## expected.npz and expected_MIX26.npz
 
 What `gentune` makes of each file, written by `make_expected.py --write` and read by the
-self-test. For `s` in `samples` (`herwig`, `sherpa`):
+self-test. For `s` in `samples` (`herwig`, `sherpa`, and `pythia` in `expected_MIX26.npz`):
 
 | key | what it is |
 |---|---|
 | `s_file`, `s_generator` | the file and a label |
 | `s_particles`, `s_mask`, `s_nbaryon` | `features.features_from_events(features.parse_hepmc(file))` |
 | `s_sha256` | one sha256 of those three arrays, float32, bool and int32 in that order |
-| `s_theta_from`, `s_theta_to` | the MIX17 parameter pair, 17 numbers each in the order of `axes.names('MIX17')` |
+| `s_theta_from`, `s_theta_to` | the parameter pair, 17 numbers each in the order of `axes.names('MIX17')`, or 26 in that of `axes.names('MIX26')` |
 | `s_logw` | `(head.logit(A, to) - head.logit(A, from))/head.T` per event, the unnormalized log weight |
 | `s_weights` | `head.ratio_weights(A, to, from)`, normalized to sum to one |
 
-and `stage` (`MIX17`) and `numpy_version` (2.2.4, the one that wrote it).
+and `stage` (`MIX17` or `MIX26`) and `numpy_version` (the one that wrote it: 2.2.4 for
+`expected.npz`, 1.26.4 for `expected_MIX26.npz`).
 
-Each pair starts at the tune its file was generated at and moves one shower coupling:
+Each pair starts at the tune its file was generated at and moves one shower coupling. For MIX17:
 
 | file | from | to | N_eff/N |
 |---|---|---|---|
@@ -155,12 +191,25 @@ other generator's block drops out of the logit, so it has no effect on either pa
 points where the paper evaluates the head (the README, Two generators at once). All four points
 pass `head.check`.
 
+MIX26 takes the same two pairs at its own corners, and a third for Pythia:
+
+| file | from | to | N_eff/N |
+|---|---|---|---|
+| Herwig | the three defaults, shares (Herwig, Pythia) = (1, 0) | Herwig `alpha_fsr` 0.102337 -> 0.110 | 0.973 |
+| Sherpa | the three defaults, shares (0, 0) | Sherpa `alphas` 0.118 -> 0.122 | 0.982 |
+| Pythia | the three defaults, shares (0, 1) | Pythia `alphas_fsr` 0.1365 -> 0.140 | 0.990 |
+
+At each corner the head is that generator alone, exactly, as for MIX17. All six points pass
+`head.check`.
+
 The same weights from the command line, as `weights` (and `weights_herwig`) of its output:
 
 ```
 python examples/reweight_own_events.py --stage MIX17 --hepmc examples/data/herwig_default.hepmc.gz \
   --from 0.118 0.68 3.9 0.48 0.46 0.17 0.97 0.18  0.102337 0.654714 3.528693 1.849375 0.914156 0.374094 0.33107 0.78  1 \
   --to   0.118 0.68 3.9 0.48 0.46 0.17 0.97 0.18  0.110    0.654714 3.528693 1.849375 0.914156 0.374094 0.33107 0.78  1
+python examples/reweight_own_events.py --stage MIX26 --hepmc examples/data/pythia_default.hepmc.gz \
+  --from pythia-default --to pythia-default P:alphas_fsr=0.140
 ```
 
 ## What the self-test allows
@@ -176,8 +225,9 @@ not depend on the axis (z, mass, baryon number, charge) to agree in every event 
 most 5 percent of a file's events move their axis, and requires every other event to reproduce
 its log weight to 1e-2, once the normalization, which a moved event shifts, is taken out. Noise
 of a few float32 units in the features moves a log weight here by at most 4e-4, because MIX17
-rounds its inputs to float16 and such noise can cross a rounding boundary.
+and MIX26 round their inputs to float16 and such noise can cross a rounding boundary.
 
-Write `expected.npz` again, with `make_expected.py --write`, only when the example files or the
-MIX17 files (`models/MIX17_head.npz` and `models/MIX17_trunk.npz`) change. Writing it again to
-make a failing self-test pass defeats the self-test.
+Write `expected.npz` or `expected_MIX26.npz` again, with `make_expected.py --write` (and
+`--stage MIX26` for the second), only when the example files or that stage's files
+(`models/<stage>_head.npz` and `models/<stage>_trunk.npz`) change. Writing one again to make a
+failing self-test pass defeats the self-test.

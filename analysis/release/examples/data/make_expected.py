@@ -1,22 +1,26 @@
 #!/usr/bin/env python3
-"""Make expected.npz, the outputs the second stage of gentune.selftest compares against.
+"""Make expected.npz and expected_MIX26.npz, the outputs the second stage of gentune.selftest compares against.
 
     cd analysis/release
-    python examples/data/make_expected.py               # compares with expected.npz, writes nothing
-    python examples/data/make_expected.py --write       # writes expected.npz
-    python examples/data/make_expected.py --out x.npz   # writes x.npz instead
+    python examples/data/make_expected.py                    # compares with expected.npz, writes nothing
+    python examples/data/make_expected.py --write            # writes expected.npz
+    python examples/data/make_expected.py --stage MIX26 --write   # writes expected_MIX26.npz
+    python examples/data/make_expected.py --out x.npz        # writes x.npz instead
 
 For each example HepMC file this stores what gentune makes of it: the per-particle features with
 their mask and baryon count, a sha256 of those three arrays, and the per-event weights of the
-MIX17 head for one from/to pair. The pairs move one shower coupling and nothing else:
+head of the stage, MIX17 (Sherpa and Herwig) or MIX26 (Sherpa, Herwig and Pythia), for one
+from/to pair. The pairs move one shower coupling and nothing else:
 
-    herwig   from the Herwig default tune at fraction 1 (pure Herwig), alpha_fsr 0.102337 -> 0.110
-    sherpa   from the Sherpa default tune at fraction 0 (pure Sherpa), alphas    0.118    -> 0.122
+    herwig   from the Herwig default tune, pure Herwig, alpha_fsr  0.102337 -> 0.110
+    sherpa   from the Sherpa default tune, pure Sherpa, alphas     0.118    -> 0.122
+    pythia   from the Pythia default tune, pure Pythia, alphas_fsr 0.1365   -> 0.140   (MIX26)
 
-At fraction 1 the MIX17 head is Herwig alone and the Sherpa block drops out of the logit exactly,
-and at fraction 0 the Herwig block does, so the other generator's block is set to its own default
-tune and has no effect. These are the only fractions at which the paper evaluates the head
-(gentune.mixture). Both points of both pairs pass head.check.
+Pure Herwig is the fraction 1 of MIX17 and the shares (1, 0) of MIX26, pure Sherpa the fraction 0
+and the shares (0, 0), pure Pythia the shares (0, 1). There the head is that generator alone and
+the other generators' blocks drop out of the logit exactly, so they are set to their own default
+tunes and have no effect. These are the only points at which the paper evaluates the head
+(gentune.mixture). Both points of every pair pass head.check.
 
 Without --write or --out it computes everything, compares it with the expected.npz next to it,
 array by array, and writes nothing. An array of numbers agrees when it differs by at most TOL,
@@ -29,7 +33,7 @@ On another machine the thrust axis of an event close to a tie can land elsewhere
 allows that, but it shows here as a difference. So this is a check for the authors' machine, and
 the self-test is the check of an install.
 
-Write expected.npz only when the example files or the MIX17 files (head or trunk) change.
+Write an expected file only when the example files or the files of its stage (head or trunk) change.
 Rewriting it to make a failing self-test pass defeats the self-test.
 """
 import argparse, hashlib, os, sys
@@ -39,19 +43,31 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', '..'))
 from gentune import load_head, Trunk, features
 
-EXPECTED = os.path.join(HERE, 'expected.npz')
+EXPECTED = {'MIX17': os.path.join(HERE, 'expected.npz'), 'MIX26': os.path.join(HERE, 'expected_MIX26.npz')}
 TOL = 1e-6            # an array of numbers agrees when it differs by at most TOL times its largest value
 # The default tunes of Sherpa 3.0.4 and Herwig 7.3.0, in the order of axes.names('MIX17').
 # These are the values each generator reports for itself, and the training cards set them
 # explicitly (README.md here says how they were checked).
 SHERPA = [0.118, 0.68, 3.9, 0.48, 0.46, 0.17, 0.97, 0.18]
 HERWIG = [0.102337, 0.654714, 3.528693, 1.849375, 0.914156, 0.374094, 0.33107, 0.78]
+# Pythia 8.317 with Tune:ee = 7 (Monash 2013), in the order of axes.names('MIX26')[16:24]
+PYTHIA = [0.1365, 0.5, 0.68, 0.98, 0.335, 0.217, 0.081, 0.5]
 
 SAMPLES = {
-    'herwig': ('herwig_default.hepmc.gz', 'Herwig 7.3.0, HepMC2',
-               SHERPA + HERWIG + [1.0], SHERPA + [0.110] + HERWIG[1:] + [1.0]),
-    'sherpa': ('sherpa_default.hepmc.gz', 'Sherpa 3.0.4, HepMC3',
-               SHERPA + HERWIG + [0.0], [0.122] + SHERPA[1:] + HERWIG + [0.0]),
+    'MIX17': {
+        'herwig': ('herwig_default.hepmc.gz', 'Herwig 7.3.0, HepMC2',
+                   SHERPA + HERWIG + [1.0], SHERPA + [0.110] + HERWIG[1:] + [1.0]),
+        'sherpa': ('sherpa_default.hepmc.gz', 'Sherpa 3.0.4, HepMC3',
+                   SHERPA + HERWIG + [0.0], [0.122] + SHERPA[1:] + HERWIG + [0.0]),
+    },
+    'MIX26': {
+        'herwig': ('herwig_default.hepmc.gz', 'Herwig 7.3.0, HepMC2',
+                   SHERPA + HERWIG + PYTHIA + [1.0, 0.0], SHERPA + [0.110] + HERWIG[1:] + PYTHIA + [1.0, 0.0]),
+        'sherpa': ('sherpa_default.hepmc.gz', 'Sherpa 3.0.4, HepMC3',
+                   SHERPA + HERWIG + PYTHIA + [0.0, 0.0], [0.122] + SHERPA[1:] + HERWIG + PYTHIA + [0.0, 0.0]),
+        'pythia': ('pythia_default.hepmc.gz', 'Pythia 8.317, HepMC3',
+                   SHERPA + HERWIG + PYTHIA + [0.0, 1.0], SHERPA + HERWIG + [0.140] + PYTHIA[1:] + [0.0, 1.0]),
+    },
 }
 
 
@@ -63,13 +79,13 @@ def feature_sha256(F, M, NB):
     return h.hexdigest()
 
 
-def make(models):
-    """Everything expected.npz holds, as a dict of arrays."""
-    head = load_head(os.path.join(models, 'MIX17_head.npz'))
-    trunk = Trunk(os.path.join(models, 'MIX17_trunk.npz'))
+def make(models, stage='MIX17'):
+    """Everything the expected file of the stage holds, as a dict of arrays."""
+    head = load_head(os.path.join(models, f'{stage}_head.npz'))
+    trunk = Trunk(os.path.join(models, f'{stage}_trunk.npz'))
     head.check_trunk(trunk)
-    out = dict(stage='MIX17', samples=np.array(list(SAMPLES)), numpy_version=np.__version__)
-    for s, (fname, gen, t_from, t_to) in SAMPLES.items():
+    out = dict(stage=stage, samples=np.array(list(SAMPLES[stage])), numpy_version=np.__version__)
+    for s, (fname, gen, t_from, t_to) in SAMPLES[stage].items():
         for t in (t_from, t_to):
             head.check(t)
         events = features.parse_hepmc(os.path.join(HERE, fname))
@@ -146,16 +162,18 @@ def main(argv=None):
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     to = ap.add_mutually_exclusive_group()
     to.add_argument('--write', action='store_true',
-                    help='write examples/data/expected.npz, the file the self-test reads')
-    to.add_argument('--out', metavar='PATH', help='write PATH instead, and leave expected.npz alone')
+                    help='write the expected file of the stage, which the self-test reads')
+    to.add_argument('--out', metavar='PATH', help='write PATH instead, and leave the expected file alone')
+    ap.add_argument('--stage', choices=tuple(SAMPLES), default='MIX17',
+                    help='MIX17 (expected.npz, the default) or MIX26 (expected_MIX26.npz)')
     ap.add_argument('--models', default=os.path.join(HERE, '..', '..', 'models'),
-                    help='the folder of the MIX17 files (default models/ of the release)')
+                    help='the folder of the files of the stage (default models/ of the release)')
     a = ap.parse_args(argv)
-    out = make(a.models)
-    path = a.out or (EXPECTED if a.write else None)
+    out = make(a.models, a.stage)
+    path = a.out or (EXPECTED[a.stage] if a.write else None)
     if path is None:
-        bad = compare(out, EXPECTED)
-        print('nothing written: --write writes expected.npz, --out PATH another file')
+        bad = compare(out, EXPECTED[a.stage])
+        print(f'nothing written: --write writes {os.path.basename(EXPECTED[a.stage])}, --out PATH another file')
         return 1 if bad else 0
     path = path if path.endswith('.npz') else path + '.npz'     # as numpy names it
     np.savez_compressed(path, **out)

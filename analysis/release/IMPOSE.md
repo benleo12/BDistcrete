@@ -1,6 +1,6 @@
 # Imposing the QCD rate and shape
 
-The paper uses two steps, separately for Sherpa and Herwig before mixing them.
+The paper uses two steps, separately for each generator before mixing them.
 A soft maximum-entropy fit constrains fourteen conditional thrust moments in
 `0.05 <= 1-T < 1/3`. A second normalization sets the event fraction in this
 window to the calculated rate. The second step preserves the fitted shape
@@ -25,10 +25,10 @@ Join the reference parts and copy the targets from the repository's deposit:
 ```bash
 cat ../../deposit/reference_MIX17.npz.part-* > reference_MIX17.npz
 cp ../../deposit/targets_thrust_*.npz .
-grep -v build_reference ../../deposit/SHA256SUMS | shasum -a 256 -c
+grep -E 'reference_MIX17.npz|targets_thrust' ../../deposit/SHA256SUMS | shasum -a 256 -c
 ```
 
-Every listed file must report OK. `REFERENCE.md` describes the reference,
+Every listed file must report OK (on Linux, `sha256sum -c`). `REFERENCE.md` describes the reference,
 particle definitions and checksums. The older `targets_thrust_nlo.npz` omits
 an explicit rate constraint and remains available for the archived shape-only
 prescription.
@@ -110,6 +110,24 @@ each `xi`, then averages the variance over uniform `xi`. It retains the
 correlation between the QCD rate and shape. Do not add another independent rate
 error to this band.
 
+## Three generators
+
+The paper's last chapter mixes Sherpa, Herwig and Pythia with `MIX26`. The code
+above runs unchanged on its files, `models/MIX26_head.npz`,
+`models/MIX26_wifi.npz` and `reference_MIX26.npz` (1,724,760 events, joined from
+`../../deposit/reference_MIX26.npz.part-*` and checked as above with
+`grep reference_MIX26.npz`). `axes.default('MIX26')` puts the three generators
+at their defaults with a third each, every dictionary gains `pythia`, and the
+calculation is imposed on each of the three alone. The averages over the shares
+use the paper's prior for three generators, a Dirichlet distribution of total
+concentration two (`README.md`), and the theory band takes Pythia's
+displacements as `dP`:
+
+```python
+up = bands.theory_band_mix(d['sherpa'], d['herwig'], dP=d['pythia'], up=True)
+down = bands.theory_band_mix(d['sherpa'], d['herwig'], dP=d['pythia'], up=False)
+```
+
 ## A calculation of your own
 
 A `Targets` object contains moment names, conditional means `c`, their
@@ -154,8 +172,11 @@ legacy metadata alone does not activate rate matching.
 ```bash
 python tests/test_maxent.py
 python tests/test_mixture.py
+python tests/test_mixture3.py
 python tests/test_rate_matching.py
-python examples/reproduce_paper.py --reference reference_MIX17.npz \
+python examples/reproduce_paper.py --stage MIX17 --reference reference_MIX17.npz \
+    --targets targets_thrust_rate_shape.npz --points 0
+python examples/reproduce_paper.py --reference reference_MIX26.npz \
     --targets targets_thrust_rate_shape.npz --points 0
 ```
 
@@ -163,7 +184,8 @@ The first tests cover the shape solver and mixture. The rate test checks
 normalization, preserved conditional distributions, paired variations,
 finite-difference derivatives and file round trips. The reproduction command
 checks central predictions and their statistical, learning and theory
-components against `examples/paper_numbers.json` to relative tolerance 1e-6.
+components against `examples/paper_numbers.json` and
+`examples/paper_numbers_MIX26.json` to relative tolerance 1e-6.
 Omit `--points 0` to evaluate all 2000 generator points as well.
 
 `analysis/check_rate_matching.py` independently compares all 2000 thrust

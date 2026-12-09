@@ -2,7 +2,9 @@
 
 `models/MIX17_head.npz` reweights one fixed sample of events, the reference, to any point of its
 seventeen-parameter box. The weights only mean something on those events, and so does the
-calculation the paper imposes on them. This file describes the deposit that holds them.
+calculation the paper imposes on them. This file describes the deposit that holds them. The
+reference sample of `MIX26`, the three-generator mixture, is described at the end (The MIX26
+reference sample).
 
 | file | bytes | sha256 |
 |---|---|---|
@@ -349,3 +351,79 @@ the sum given above.
 
 `examples/reproduce_paper.py` checks the two deposited files together, on every number of the
 paper's central point and generator band (`README.md`, Against the paper).
+
+# The MIX26 reference sample
+
+`models/MIX26_head.npz`, the mixture of Sherpa, Herwig and Pythia, reweights a reference sample of
+its own, with the same calculation (`targets_thrust_rate_shape.npz` above).
+
+| file | bytes | sha256 |
+|---|---|---|
+| `reference_MIX26.npz` | 1,405,945,988 | `1e912e4a1a32b473bfa36de04bde599a6fadecc6f13aadf2083b18dec12c7f5b` |
+
+It is in `deposit/` in 30 parts, with `build_reference_MIX26.json`, the record of its build. From
+`analysis/release`:
+
+```bash
+cat ../../deposit/reference_MIX26.npz.part-* > reference_MIX26.npz
+grep reference_MIX26.npz ../../deposit/SHA256SUMS | shasum -a 256 -c
+```
+
+## What it is
+
+The reference holds 1,724,760 events, the pooled union of the 1080 training runs of MIX26, 1597
+events from each:
+
+- 352 Sherpa 3.0.4 runs at the shares (x_H, x_P) = (0, 0);
+- 368 Herwig 7.3.0p1 runs at (1, 0);
+- 360 Pythia 8.317 runs at (0, 1),
+
+each with the other two generators' parameters at the centre of their box. The Sherpa and Herwig
+runs are those of MIX17, and so are their events: the 1,149,840 events of `reference_MIX17.npz`,
+with the same observables, bitwise. At each corner of the shares the head gives the weights that
+take these events to that generator at its own parameters, and the paper's prediction at shares
+(x_S, x_H, x_P) is x_S <O>_S + x_H <O>_H + x_P <O>_P (`gentune.mixture`). As for MIX17, the file
+ships `AE`, of shape (4, 1724760, 48), bitwise the array of the trained export
+(`MIXG3X9s0_cond.npz`), which every number of the paper's three-generator chapter was computed from.
+
+## reference_MIX26.npz
+
+N = 1,724,760, and event i of every per-event array is the event of `AE[:, i]`. The keys are those
+of `reference_MIX17.npz`, with the same content, except:
+
+| key | shape, dtype | content |
+|---|---|---|
+| `run_id` | (N,) int32 | the training run of each event |
+| `generator` | (N,) int8 | 0 Sherpa, 1 Herwig, 2 Pythia, an index into `generator_names` |
+| `generator_names` | (3,) str | `sherpa`, `herwig`, `pythia` |
+| `run_ids` | (1080,) int64 | the runs in reference order; event i belongs to run `run_ids[i // nper]` |
+| `run_theta` | (1080, 26) float64 | the 26 parameters of each run, physical units, columns `theta_names` |
+| `run_generator` | (1080,) int8 | the generator of each run |
+| `theta_names` | (26,) str | `S:alphas` ... `H:clsmr`, `P:alphas_fsr` ... `P:meson_ud_vector`, `fraction_herwig`, `fraction_pythia`, as `gentune.axes.NAMES['MIX26']` |
+
+and it has no `tau_parton` or `n_parton`. The order is run after run in `run_ids`, the training
+order of the run list, and within run r the events are
+`numpy.random.default_rng(50000 + r).choice(80000, 1597, replace=False)` of its 80,000 training
+events, in the order drawn. Each array's sha256 is in `meta`, as for MIX17.
+
+## How it was made, and what was checked
+
+`tools_build_reference_g3.py` built it, with `BEAM_PHOTONS=remove`, on Symmetry
+(`analysis/g3/release/build_ref.sbatch`), with numpy 2.2.4 and no torch, in 84 seconds. It copies
+its arrays from the training export `MIXG3X9s0_cond.npz`, the training bundle `MIXG3X9s0_ref.npz`,
+whose observables are those without the beam photons, and the run list `data_g3_nb/meta.json`, and
+before writing anything it checks:
+
+- **Provenance.** The released `MIX26_head.npz` is bitwise the export in every array but `AE`. The
+  observables are the bundle's, and `nch`, recomputed from the stored particles, equals it on every
+  event.
+- **Event order.** Three runs, the first and the first of Herwig and of Pythia, are replayed from
+  their particle files and give the stored reference events bitwise. The released trunk, on the
+  stored features of 8 events of every run, 8640 events, reproduces `AE` to 1.8e-4 of its standard
+  deviation, and the same events shifted by one miss by 25.
+- **Logits.** The released head reproduces the export's checksum logits to 7.4e-7, and the
+  self-test's logits at its 2000 `reference_index` events, whose `AE` is the shipped one, exactly.
+
+After writing, it read the file back and checked every array against its sha256 in `meta`.
+`examples/reproduce_paper.py --stage MIX26` checks the file against the paper's three-generator
+numbers (`README.md`, Against the paper).

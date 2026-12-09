@@ -871,7 +871,13 @@ if all((48, s) in toys for s in range(3)):
               ', '.join(f'{toys[(48, s)]["kappa"]:g}' for s in range(3)) + ': \\ToyKappaMin and \\ToyKappaMax written, '
               'not \\ToyKappa (main.tex 2174 must give the range)')
     if 1 in scan:
-        macro('ToyWidthKOne', scan[1], 2); macro('ToyQShortKOne', 100*(1 - toys[(1, 0)]['coef_q_ratio_at_021']), 0)
+        # every number of the paper is at calibration constant 1. The toy at K = 1 chose 0.95 on its grid (every other
+        # K chose 1.0), so its width at 1 is width_raw, the closure at T = 1 (divided by B in the paper's folder, as
+        # width). lmx_runs/toyk1 (job 620984) checked it: the same closure with float64 weights at kappa 1 gives
+        # 1.77250 against width_raw 1.77257, before the division by B.
+        k1 = toys[(1, 0)]
+        macro('ToyWidthKOne', k1['width'] if k1['kappa'] == 1.0 else k1['width_raw'], 2)
+        macro('ToyQShortKOne', 100*(1 - k1['coef_q_ratio_at_021']), 0)
     rest = [v for k, v in scan.items() if k >= 2]
     macro('ToyWidthScanMin', min(rest), 2); macro('ToyWidthScanMax', max(rest), 2)
 

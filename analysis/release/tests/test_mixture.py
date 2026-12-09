@@ -408,16 +408,16 @@ def main(argv):
     import reproduce_paper as rp
     original = os.path.normpath(os.path.join(ROOT, '..', 'conventions', 'factors.json'))
     if os.path.exists(original):
-        with open(rp.FACTORS, 'rb') as f1, open(original, 'rb') as f2:
+        with open(rp.FACTORS['MIX17'], 'rb') as f1, open(original, 'rb') as f2:
             same = f1.read() == f2.read()
         check('examples/data/convention_factors.json is a byte-identical copy of '
               'analysis/conventions/factors.json, the file the paper\'s code reads', same)
     else:
         print(f'SKIP  examples/data/convention_factors.json against {original}, which this checkout '
               f'does not have')
-    with open(rp.FACTORS) as f:
+    with open(rp.FACTORS['MIX17']) as f:
         fd = json.load(f)
-    V, meta = rp.factor_vectors(rp.FACTORS)
+    V, meta = rp.factor_vectors(rp.FACTORS['MIX17'])
     th = rp.OBS.index('thrust')
     ok = all(np.array_equal(V[g][rp.NM:], fd[g]['delphi_y02']['c_over_a'])
              and V[g][th] == fd[g]['means']['one_minus_thrust']['cnu_over_a']

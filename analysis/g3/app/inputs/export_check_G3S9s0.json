@@ -1,0 +1,17 @@
+{
+ "tag": "G3S9s0",
+ "nper": 1064,
+ "runs": 1080,
+ "events": 1149120,
+ "AE_max_abs_diff": 6.210803985595703e-05,
+ "AE_max_abs": 21.852947235107422,
+ "obs_max_abs_diff": {
+  "1_minus_thrust": 0.0,
+  "B_total": 0.0,
+  "rho_heavy": 0.0,
+  "mult_total": 0.0,
+  "nbaryon": 0.0,
+  "strange": 0.0
+ },
+ "nch_equal": true
+}

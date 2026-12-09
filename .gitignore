@@ -31,6 +31,7 @@ analysis/release/build/
 analysis/release/weights.npz
 analysis/release/my_targets.npz
 analysis/release/reference_MIX17.npz
+analysis/release/reference_MIX26.npz
 analysis/release/targets_thrust_nlo.npz
 analysis/release/SHA256SUMS
 analysis/output/r8_*.pdf

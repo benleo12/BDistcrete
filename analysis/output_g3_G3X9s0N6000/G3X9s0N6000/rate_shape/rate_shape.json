@@ -1,0 +1,111 @@
+{
+  "prescription": "Sequential conditional-moment fit followed by exact QCD window-rate matching.",
+  "calculation": {
+    "window": [
+      0.05,
+      0.3333333333333333
+    ],
+    "pwin": 0.44858922375303223,
+    "alpha_s": 0.1137,
+    "alpha_0": 0.524
+  },
+  "generators": [
+    "sherpa",
+    "herwig",
+    "pythia"
+  ],
+  "xi_prior": {
+    "kind": "Dirichlet, total concentration 2",
+    "E": [
+      [
+        0.1851851851851852,
+        0.07407407407407407,
+        0.07407407407407407
+      ],
+      [
+        0.07407407407407407,
+        0.1851851851851852,
+        0.07407407407407407
+      ],
+      [
+        0.07407407407407407,
+        0.07407407407407407,
+        0.1851851851851852
+      ]
+    ],
+    "mean": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ]
+  },
+  "theory_average": "300^2 points of g3lib.prior_grid",
+  "n_events": 1724760,
+  "nodes": 2000,
+  "nodes_done": 2000,
+  "central": {
+    "sherpa": {
+      "predictions": {
+        "tau_win": 0.11186385207738322,
+        "pwin": 0.4485892237530317,
+        "thrust": 0.06628463839406211,
+        "B_total": 0.108101001916656,
+        "rho_heavy": 0.052836672830514256,
+        "nch": 18.255122986071346,
+        "nbaryon": 1.6403075816465524
+      },
+      "shape_fraction": 0.4364244474740045,
+      "n_eff": 746190.813871321,
+      "max_weight_over_mean": 17.857816650888267,
+      "residual": 1.108744963426697e-15
+    },
+    "herwig": {
+      "predictions": {
+        "tau_win": 0.11185942445395508,
+        "pwin": 0.4485892237530323,
+        "thrust": 0.06538096158717639,
+        "B_total": 0.10546994316999991,
+        "rho_heavy": 0.05250185903021188,
+        "nch": 17.83669770065684,
+        "nbaryon": 1.5924430576844082
+      },
+      "shape_fraction": 0.38386623279291404,
+      "n_eff": 694616.8582180303,
+      "max_weight_over_mean": 10.228579929933453,
+      "residual": 3.125325709344714e-15
+    },
+    "pythia": {
+      "predictions": {
+        "tau_win": 0.11186378012007783,
+        "pwin": 0.44858922375303223,
+        "thrust": 0.06680573646611333,
+        "B_total": 0.10813587642529315,
+        "rho_heavy": 0.05323490114617499,
+        "nch": 18.425552530390398,
+        "nbaryon": 2.0397703166822434
+      },
+      "shape_fraction": 0.4555584322216531,
+      "n_eff": 805902.2737043228,
+      "max_weight_over_mean": 3.9391543564961053,
+      "residual": 5.924037790938756e-16
+    },
+    "mixture": {
+      "predictions": {
+        "tau_win": 0.11186235221713871,
+        "pwin": 0.448589223753032,
+        "thrust": 0.06615711214911726,
+        "B_total": 0.10723560717064969,
+        "rho_heavy": 0.05285781100230037,
+        "nch": 18.172457739039526,
+        "nbaryon": 1.7575069853377348
+      },
+      "n_eff": 1645737.3371059424,
+      "max_weight_over_mean": 5.952605550296089
+    }
+  },
+  "export": "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/run/output/models/MIXG3X9s0_cond.npz",
+  "reference": "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/app/inputs/reference_G3X9s0.npz",
+  "wifi": "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/app/output/wifi_G3X9s0_fit.npz",
+  "factors": "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/app/inputs/factors_g3.json",
+  "seconds": 3569.643585063517
+}

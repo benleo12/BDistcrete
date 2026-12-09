@@ -25,13 +25,14 @@ Two operations are useful, and they are not the same thing.
 
 Weights are returned normalized to sum to one over the events you passed in.
 
-MIX17 holds both generators. The paper evaluates its head only at the fraction xi = 0 (Sherpa
-alone) and xi = 1 (Herwig alone) and mixes the two predictions, (1 - xi) <O>_S + xi <O>_H:
-gentune.mixture does this, and gives the paper's prediction at every point of the box.
+MIX17 holds Sherpa and Herwig, and MIX26 Sherpa, Herwig and Pythia. The paper evaluates a mixture
+head only where one generator's share is one, which is that generator alone, and mixes the
+predictions, sum_g x_g <O>_g: gentune.mixture does this, and gives the paper's prediction at every
+point of the box.
 
 The learning band of the paper, the uncertainty of the log ratio itself, comes from the WiFi fit
 of the ensemble (Benevedes and Thaler, arXiv:2506.00113), whose weights and covariance ship for
-MIX17 as models/MIX17_wifi.npz. wifi_basis(A, theta) gives its basis functions and
+the mixtures as models/MIX17_wifi.npz and models/MIX26_wifi.npz. wifi_basis(A, theta) gives its basis functions and
 learning_band(A, theta, O, wifi_path) the band of a weighted mean of one generator, with
 imposed=(inwin, F, info) of gentune.maxent.impose that of a prediction with the calculation
 imposed; gentune.mixture.learning_band() gives that of the mixture.
@@ -41,11 +42,12 @@ import warnings
 import numpy as np
 
 
-# head_kind of the two kinds of mixture export, by how the network combines the generators at
-# an interior fraction f: 'geometric', q_S^(1-f) q_H^f, is MIX17; 'mixture', the logarithm of
-# (1 - f) q_S + f q_H, is an export of an earlier draft. At f = 0 and f = 1 both are one generator
-# alone, which is all the paper uses (gentune.mixture). Every other export is a single-generator head.
-MIXTURE_KINDS = ('mixture', 'geometric')
+# head_kind of the kinds of mixture export, by how the network combines the generators away from
+# a corner: 'geometric', q_S^(1-f) q_H^f, is MIX17; 'geometric3', q_S^(x_S) q_H^(x_H) q_P^(x_P), is
+# MIX26; 'mixture', the logarithm of (1 - f) q_S + f q_H, is an export of an earlier draft. At a
+# corner every kind is one generator alone, which is all the paper uses (gentune.mixture). Every
+# other export is a single-generator head.
+MIXTURE_KINDS = ('mixture', 'geometric', 'geometric3')
 
 
 class GeometricFractionWarning(UserWarning):
@@ -434,44 +436,44 @@ class Head:
 
 
 class MixtureHead(Head):
-    """The mixture head: two generators, their own parameters, and the fraction between them.
+    """The mixture head: two or three generators, their own parameters, and the shares between them.
 
-    theta = (theta_S, theta_H, f), where theta_S are Sherpa's parameters, theta_H Herwig's, and
-    f in [0, 1] the fraction of Herwig. At f = 0 the head is Sherpa alone at theta_S, and at
-    f = 1 Herwig alone at theta_H. The paper uses it there and nowhere else: its prediction at
-    theta is (1 - f) <O>_S + f <O>_H, each generator with its own weights, and gentune.mixture
-    computes it (mixture.weights, mixture.mean).
+    MIX17 (head_kind 'geometric') holds Sherpa and Herwig, theta = (theta_S, theta_H, f), with f in
+    [0, 1] the fraction of Herwig: the shares are (1 - f, f). MIX26 (head_kind 'geometric3') adds
+    Pythia, theta = (theta_S, theta_H, theta_P, x_H, x_P), with the shares (1 - x_H - x_P, x_H, x_P)
+    on the triangle. At a corner, where one share is one, the head is that generator alone at its own
+    parameters. The paper uses it there and nowhere else: its prediction at theta is the mixture of
+    the generators' predictions, sum_g x_g <O>_g, each generator with its own weights, and
+    gentune.mixture computes it (mixture.weights, mixture.mean).
 
-    At an interior f the network has a value of its own, the interpolation built into it; it was
-    trained on runs at f = 0 and f = 1 only. Per ensemble member
+    Away from the corners the network has a value of its own, the interpolation built into it; it
+    was trained on pure runs only. Per ensemble member, l_g = < a(Phi), b_g(theta_g) > for each
+    generator, and the member's logit is
 
-        l_S = < a(Phi), b_S(theta_S) > ,   l_H = < a(Phi), b_H(theta_H) > ,
+        f_m = sum_g x_g l_g                              (head_kind 'geometric', 'geometric3')
+        f_m = log[ (1 - f) exp(l_S) + f exp(l_H) ]       (head_kind 'mixture', two generators)
 
-    and the member's logit is
+    which reweight to prod_g q_g^(x_g) and to (1 - f) q_S + f q_H as single densities. The
+    ensemble logit is the mean of f_m. Both forms are exact at the corners: the derivative with
+    respect to the parameters of a generator whose share is zero vanishes identically, so a corner
+    is one generator alone and not an approximation to it. There logit() evaluates only that
+    generator's network; with check_box it still wants the other generators' parameters inside the
+    box, which gentune.mixture does not ask. weights() and ratio_weights() return the interpolation
+    away from a corner, with a GeometricFractionWarning, since it is not the paper's prediction
+    there; logit() returns it without one, as the self-test and the WiFi basis need it.
 
-        f_m = (1 - f) l_S + f l_H                       (head_kind 'geometric', MIX17)
-        f_m = log[ (1 - f) exp(l_S) + f exp(l_H) ]      (head_kind 'mixture')
-
-    which reweight to q_S^(1-f) q_H^f and to (1 - f) q_S + f q_H as single densities. The
-    ensemble logit is the mean of f_m. Both forms are exact at the edges: the derivative with
-    respect to theta_H vanishes identically at f = 0 and the one with respect to theta_S at
-    f = 1, so a fraction of zero is the first generator alone and not an approximation to it.
-    There logit() evaluates only that generator's network; with check_box it still wants the other
-    generator's parameters inside the box, which gentune.mixture does not ask. weights() and
-    ratio_weights() return this interpolation at an interior f, with a
-    GeometricFractionWarning, since it is not the paper's prediction there; logit() returns it
-    without one, as the self-test and the WiFi basis need it.
-
-    The two parameter blocks are read from the shapes of the exported networks rather than
-    assumed to be equal in size, so a mixture of generators with different parameter counts
-    needs no change here.
+    The parameter blocks are read from the shapes of the exported networks rather than assumed to
+    be equal in size, so a mixture of generators with different parameter counts needs no change
+    here. The shares enter unstandardized, as physical numbers.
     """
+
+    # the exported parameter network of each generator, in the order of theta
+    PREFIX = (('sherpa', 'B'), ('herwig', 'BH'), ('pythia', 'BP'))
 
     def __init__(self, path):
         c = np.load(path)
         self.kind = str(c.get('head_kind', 'cond'))
-        assert self.kind in ('mixture', 'geometric'), \
-            f'{path} is not a mixture export, use Head'
+        assert self.kind in MIXTURE_KINDS, f'{path} is not a mixture export, use Head'
         self.path = path
         self.mtime = os.path.getmtime(path)
         self.K = int(c['K'])
@@ -483,14 +485,23 @@ class MixtureHead(Head):
         self.act = str(c['act'])
         assert self.act in ('silu', 'relu'), f'unknown activation {self.act}'
         L = int(c['nlayers'])
-        self.W = [[c[f'B{m}_W{l}'].astype(np.float64) for l in range(L)] for m in range(self.ENS)]
-        self.b = [[c[f'B{m}_b{l}'].astype(np.float64) for l in range(L)] for m in range(self.ENS)]
-        self.WH = [[c[f'BH{m}_W{l}'].astype(np.float64) for l in range(L)] for m in range(self.ENS)]
-        self.bH = [[c[f'BH{m}_b{l}'].astype(np.float64) for l in range(L)] for m in range(self.ENS)]
-        self.nS = int(self.W[0][0].shape[1])
-        self.nH = int(self.WH[0][0].shape[1])
-        assert self.nS + self.nH + 1 == self.nt, \
-            f'{self.nS} + {self.nH} + 1 does not make {self.nt} parameters'
+        self.G = 3 if self.kind == 'geometric3' else 2
+        self.generators = tuple(g for g, _ in self.PREFIX[:self.G])
+        self.nets = {}
+        for g, p in self.PREFIX[:self.G]:
+            self.nets[g] = ([[c[f'{p}{m}_W{l}'].astype(np.float64) for l in range(L)] for m in range(self.ENS)],
+                            [[c[f'{p}{m}_b{l}'].astype(np.float64) for l in range(L)] for m in range(self.ENS)])
+        # the names of the two-generator head, kept: W, b of Sherpa and WH, bH of Herwig
+        self.W, self.b = self.nets['sherpa']
+        self.WH, self.bH = self.nets['herwig']
+        sizes = [int(self.nets[g][0][0][0].shape[1]) for g in self.generators]
+        self.nS, self.nH = sizes[0], sizes[1]
+        self.nP = sizes[2] if self.G == 3 else 0
+        self.nfrac = self.G - 1
+        assert sum(sizes) + self.nfrac == self.nt, \
+            f'{" + ".join(map(str, sizes))} + {self.nfrac} does not make {self.nt} parameters'
+        start = np.cumsum([0] + sizes)
+        self.blocks = {g: slice(int(start[i]), int(start[i + 1])) for i, g in enumerate(self.generators)}
         self.feat_mu = c['feat_mu'].astype(np.float32)
         self.feat_sd = c['feat_sd'].astype(np.float32)
         self.AE = c['AE'] if 'AE' in c.files else None
@@ -499,43 +510,63 @@ class MixtureHead(Head):
         self.theta_train = c['theta_train'].astype(np.float64) if 'theta_train' in c.files else None
         self._spacing = None
 
+    def shares(self, theta):
+        """The shares of the generators at theta, physical, in the order of self.generators:
+        (1 - f, f) for MIX17, (1 - x_H - x_P, x_H, x_P) for MIX26."""
+        x = np.asarray(theta, np.float64).ravel()[self.nt - self.nfrac:self.nt]
+        return np.r_[1.0 - x.sum(), x] if self.G == 3 else np.array([1.0 - x[0], x[0]])
+
+    def corner(self, theta):
+        """The generator whose share is one at theta, or None. Read from the fraction coordinates
+        themselves (MIX17: f = 0 Sherpa, f = 1 Herwig; MIX26: (x_H, x_P) = (0, 0) Sherpa, (1, 0)
+        Herwig, (0, 1) Pythia), not from the shares, since 1 - x rounds to one for a tiny x."""
+        x = np.asarray(theta, np.float64).ravel()[self.nt - self.nfrac:self.nt]
+        if self.G == 2:
+            return 'sherpa' if x[0] == 0.0 else 'herwig' if x[0] == 1.0 else None
+        return {(0.0, 0.0): 'sherpa', (1.0, 0.0): 'herwig', (0.0, 1.0): 'pythia'}.get((float(x[0]), float(x[1])))
+
     def _warn_interior(self, *thetas):
-        """Warn once per head when weights come from the network at an interior fraction."""
+        """Warn once per head when weights come from the network away from a corner."""
         if getattr(self, '_warned', False):
             return
-        fr = [float(np.asarray(t, np.float64).ravel()[-1]) for t in thetas]
-        if any(0.0 < f < 1.0 for f in fr):
+        fr = [np.asarray(t, np.float64).ravel()[self.nt - self.nfrac:self.nt] for t in thetas]
+        if any(self.corner(t) is None for t in thetas):
             self._warned = True
-            warnings.warn(f'{self.path}: weights at the fraction {", ".join(f"{f:g}" for f in fr)} '
+            what = 'fraction' if self.G == 2 else 'shares'
+            warnings.warn(f'{self.path}: weights at the {what} '
+                          f'{", ".join(" ".join(f"{v:g}" for v in f) for f in fr)} '
                           f'come from the network\'s own interpolation between the generators, which '
-                          f'is not the paper\'s prediction. The paper mixes the two generators\' '
+                          f'is not the paper\'s prediction. The paper mixes the generators\' '
                           f'predictions: gentune.mixture.weights(head, A, theta) and '
                           f'gentune.mixture.mean().', GeometricFractionWarning, stacklevel=3)
 
     def weights(self, A, theta, check_box=True):
-        """Weights that take the REFERENCE sample to theta, the network's own value. At an interior
-        fraction that is the interpolation of the class docstring, not the paper's prediction,
+        """Weights that take the REFERENCE sample to theta, the network's own value. Away from a
+        corner that is the interpolation of the class docstring, not the paper's prediction,
         which gentune.mixture.weights() gives."""
         self._warn_interior(theta)
         return super().weights(A, theta, check_box)
 
     def ratio_weights(self, A, theta_to, theta_from, check_box=True):
-        """ratio_weights of Head, the network's own value; see weights() for an interior fraction."""
+        """ratio_weights of Head, the network's own value; see weights() away from a corner."""
         self._warn_interior(theta_to, theta_from)
         return super().ratio_weights(A, theta_to, theta_from, check_box)
 
     def split(self, theta):
-        """(theta_S, theta_H, f) from one physical parameter vector.
+        """MIX17: (theta_S, theta_H, f); MIX26: (theta_S, theta_H, theta_P, (x_H, x_P)).
 
-        theta_S and theta_H come back STANDARDIZED, which is what the two parameter networks
-        read. f comes back PHYSICAL, on [0, 1], because that is what f means everywhere else in
-        this class and in the paper. It used to be returned standardized along with the rest, so
-        a pure second-generator point read back as +1 and a half-and-half mixture as 0, which is
-        wrong for the one component a caller is most likely to want.
+        The generators' parameters come back STANDARDIZED, which is what their networks read. The
+        fraction, or the two shares, come back PHYSICAL, because that is what they mean everywhere
+        else in this class and in the paper. The fraction used to be returned standardized along
+        with the rest, so a pure second-generator point read back as +1 and a half-and-half mixture
+        as 0, which is wrong for the one component a caller is most likely to want.
         """
         t = self.tn(theta)
-        f_phys = float(np.asarray(theta, np.float64).ravel()[-1])
-        return t[:self.nS], t[self.nS:self.nS + self.nH], f_phys
+        x = np.asarray(theta, np.float64).ravel()
+        blocks = tuple(t[self.blocks[g]] for g in self.generators)
+        if self.G == 2:
+            return blocks + (float(x[-1]),)
+        return blocks + (tuple(float(v) for v in x[self.nt - 2:self.nt]),)
 
     def _bvec_net(self, Ws, bs, x):
         L = len(Ws)
@@ -544,41 +575,50 @@ class MixtureHead(Head):
             x = (z*sigm(z) if self.act == 'silu' else np.maximum(z, 0.0)) if l < L - 1 else z
         return x
 
+    def _bvec_gen(self, g, m, t):
+        """b_g of member m at the standardized point t (all parameters)."""
+        Ws, bs = self.nets[g]
+        return self._bvec_net(Ws[m], bs[m], t[self.blocks[g]])
+
     def bcat(self, theta):
         """The members' b vectors concatenated, as for a single generator. The geometric mixture
-        is an inner product in theta, with b_m = (1 - f) b_S,m(theta_S) + f b_H,m(theta_H) per
-        member, and the additive one is not, so it has no such vector."""
-        if self.kind != 'geometric':
+        is an inner product in theta, with b_m = sum_g x_g b_g,m(theta_g) per member, and the
+        additive one is not, so it has no such vector."""
+        if self.kind == 'mixture':
             raise ValueError(f'{self.path} is an additive mixture, whose log ratio is not an inner '
                              f'product < a, b(theta) >, so it has no b vector and no WiFi basis')
-        tS, tH, fr = self.split(theta)
-        return np.concatenate([(1.0 - fr)*self._bvec_net(self.W[m], self.b[m], tS)
-                               + fr*self._bvec_net(self.WH[m], self.bH[m], tH)
+        t = self.tn(theta)
+        x = self.shares(theta)
+        if self.G == 2:
+            fr = float(x[1])
+            return np.concatenate([(1.0 - fr)*self._bvec_gen('sherpa', m, t)
+                                   + fr*self._bvec_gen('herwig', m, t) for m in range(self.ENS)])
+        return np.concatenate([sum(x[i]*self._bvec_gen(g, m, t) for i, g in enumerate(self.generators))
                                for m in range(self.ENS)])
 
     def logit(self, A, theta, check_box=True):
         if check_box and not self.in_box(theta):
             raise self._box_error(theta)
         Ap = self.pack(A)
-        tS, tH, _ = self.split(theta)
-        # the fraction is a physical number in [0, 1] and enters the mixture unstandardized,
-        # so it is taken from theta itself rather than from the standardized vector
-        fr = float(np.asarray(theta, np.float64)[-1])
+        t = self.tn(theta)
+        # the shares are physical numbers and enter the mixture unstandardized, so they are taken
+        # from theta itself rather than from the standardized vector
+        x = self.shares(theta)
+        corner = self.corner(theta)
         acc = np.zeros(Ap.shape[0])
         for m in range(self.ENS):
             sl = slice(m*self.K, (m + 1)*self.K)
-            # at the fraction 0 or 1 both forms are one generator alone, exactly, so only its
-            # network is evaluated (for MIX17 the same numbers as the general form below)
-            if fr == 0.0:
-                acc += Ap[:, sl] @ self._bvec_net(self.W[m], self.b[m], tS)
+            # at a corner every form is one generator alone, exactly, so only its network is
+            # evaluated (for MIX17 the same numbers as the general form below)
+            if corner is not None:
+                acc += Ap[:, sl] @ self._bvec_gen(corner, m, t)
                 continue
-            if fr == 1.0:
-                acc += Ap[:, sl] @ self._bvec_net(self.WH[m], self.bH[m], tH)
+            if self.G == 3:
+                acc += sum(x[i]*(Ap[:, sl] @ self._bvec_gen(g, m, t)) for i, g in enumerate(self.generators))
                 continue
-            bS = self._bvec_net(self.W[m], self.b[m], tS)
-            bH = self._bvec_net(self.WH[m], self.bH[m], tH)
-            lS = Ap[:, sl] @ bS
-            lH = Ap[:, sl] @ bH
+            fr = float(x[1])
+            lS = Ap[:, sl] @ self._bvec_gen('sherpa', m, t)
+            lH = Ap[:, sl] @ self._bvec_gen('herwig', m, t)
             if self.kind == 'geometric':
                 # the multiplicative mixture q_S^(1-f) q_H^f: the log ratio is linear in f
                 acc += (1.0 - fr)*lS + fr*lH

@@ -1,0 +1,104 @@
+% Numbers added in answer to the review comments of 2026-11-28.
+% They come from checks run on the existing outputs (laptop copies in ~/lmx_rerun_state/jesse_max_1128)
+% and will move into make_numbers.py when the final numbers are regenerated.
+%
+% Wide box (stats/widebox_ess.json): effective sizes (sum w)^2/sum w^2 and largest weights at alpha_s^sh = 0.083.
+\newcommand{\WideRefEvents}{63\,000}
+\newcommand{\WideSingleESS}{182}
+\newcommand{\WideSingleMaxW}{3.7\times10^{3}}
+\newcommand{\WidePoolESS}{2.8\times10^{4}}
+\newcommand{\WidePoolMaxW}{10}
+\newcommand{\WideLocalESS}{5.7\times10^{4}}
+\newcommand{\WideLocalMaxW}{2.8}
+%
+% Cost (lmx_runs/arch/RESULTS.md, bench_cost_final.py): one-time pass storing a(Phi) for all reference events,
+% and the per-point speedup of the factorized form over conventional DCTR (408 s / 0.0636 s CPU, 1.92 s / 2.66 ms GPU).
+\newcommand{\CostOneTimeCpu}{205\,s}
+\newcommand{\CostOneTimeGpu}{0.93\,s}
+\newcommand{\CostSpeedupCpu}{6\times10^{3}}
+\newcommand{\CostSpeedupGpu}{7\times10^{2}}
+%
+% Training cost on one H200 (lmx_runs/arch/RESULTS.md, ARCH_TIME=1, Table 1 recipe): median time per ensemble-member
+% step (factorized 3.8 ms, DCTR with one network per generator 3.5 ms, labelled DCTR 6.2 ms) and one closure check of a
+% saved network at the held-out points (factorized 6.9 s, separate DCTR networks 100.5 s, labelled DCTR 194 s).
+\newcommand{\CostTrainStep}{4\,ms}
+\newcommand{\CostTrainStepLabel}{6\,ms}
+\newcommand{\CostStopFac}{7\,s}
+\newcommand{\CostStopSep}{100\,s}
+%
+% Closure width in physical units (stats/REPORT.md [37]): residual relative bias per bin and in means at width 1.2.
+% Rechecked 2026-11-29 for the fresh-only events and the division by B (mixture at its Herwig points, widths 1.16-1.27):
+% per bin 0.85-1.13 percent for the shapes, means 0.26-0.52 percent (bswitch/pct.py); unchanged after rounding.
+\newcommand{\WidthBinPercent}{1}
+\newcommand{\WidthMeanPercentMin}{0.3}
+\newcommand{\WidthMeanPercentMax}{0.5}
+%
+% Interpretation of the per-observable widths (lmx_runs/arch/REPORT.md [38] [39]).
+\newcommand{\BaryonShiftErrors}{80}
+\newcommand{\HerwigShowerShiftRatio}{2}
+%
+% Fit of the w_i f_i coefficients against reference events of the run's own generator only
+% (lmx_runs/nconv/out/N04_{S9,s1,s2}_own.json, four members): the fitted prediction applied to the whole reference
+% (2.97-3.11) and to the own-generator reference (2.72-3.00), each width divided by B instead of B-1: 2.57-2.95.
+\newcommand{\WifiOwnGenMin}{2.6}
+\newcommand{\WifiOwnGenMax}{2.9}
+%
+% Thrust checks (thrust/REPORT.md [56] [57] [58] [79]).
+\newcommand{\MomResidSherpaBefore}{0.8}
+\newcommand{\MomResidHerwigBefore}{2.2}
+\newcommand{\MomResidAfter}{0.002}
+\newcommand{\MomSetChangeMax}{0.3}
+\newcommand{\CalcRefitAlphas}{0.1145}
+\newcommand{\CalcRefitAlphaZero}{0.507}
+\newcommand{\CalcBmassMin}{1.4}
+\newcommand{\CalcBmassMax}{2.1}
+%
+% Independent mixture points (lmx_runs/fresh/REPORT.md, "Box-edge check"; scratchpad boxedge/newpts_B.py, uni_B.py):
+% the published mixture networks MIXGEOV3S9 s0-2, strict test, 2e5 comparison events per point, calibration constant 1,
+% widths divided by B (w sqrt((B-1)/B) per observable, B = nbins_used), mean over points then over the three seeds.
+% New: 48 points 7900-7923, 8900-8923 (results/freshstrict_MIX_fac_s*). Held-out: RUN/output/p2v3fullstrict_MIX_fac_s*
+% (original run + k1..k4; 9.1 percent of the reported events are selection events, oos/REPORT.md). Inner held-out:
+% the 8 + 8 'release' points; spread: the 16 + 16 'v3' points (meta.json held_set). Per generator, Sherpa / Herwig:
+% inner 1.001 / 1.042, spread 1.080 / 1.280, new 1.088 / 1.334. Uniform weights: inner 8.15 / 10.82, new 11.45 / 15.00.
+\newcommand{\IndepMixFac}{1.21}
+\newcommand{\IndepHeldMixFac}{1.13}
+\newcommand{\IndepSpreadMixFac}{1.18}
+\newcommand{\IndepInnerMixFac}{1.02}
+\newcommand{\IndepUniNew}{13.2}
+\newcommand{\IndepUniInner}{9.5}
+%
+% Toy with K = 1 at calibration constant 1 (lmx_runs/toyk1, job 620984; LOG.md 2026-11-30 01:35): 1.7725 with B-1,
+% times sqrt(24/25). numbers.tex still holds the kappa = 0.95 value 1.67 because make_numbers.py:874 takes the fitted-kappa
+% width; replace this line when that is fixed and the numbers are regenerated.
+\renewcommand{\ToyWidthKOne}{1.74}
+%
+% Lowest thrust bin, tau < 0.01, ratio to DELPHI (App. thrust_data_details). Default tunes in DELPHI's final-state
+% definition (ISR on, hadrons below 1 ns decayed), 1/N dN/dtau against DELPHI d11-x01-y02 = 1.030
+% (lmx_runs/pythia/val/SUMMARY.md, val_summary.py; Sherpa and Herwig from lmx_phaseA/conventions/data, 1e6 events each):
+% Sherpa 1.786 (1.73), Herwig 3.111 (3.02), mean 2.38 against \RatePeakRatioBefore = 2.37; Pythia 8.317 Monash 1.059 (1.03).
+% Rivet DELPHI_1996_S3430090 d11-x01-y01, charged particles, ISR off, against 3.386 (lmx_runs/lowbin/out/summary_fork.json,
+% defaults sd/hd; box centre sb/hb 4.895/7.054): Sherpa 4.944 (1.46), Herwig 7.130 (2.11); Pythia 3.301 (0.97,
+% pythia/val). Independent thrust (lowbin/thrust_check.py, own HepMC parser and exact thrust) against the pipeline's
+% compute_efps on the same Herwig events: max |diff| 1.1e-15 (1.5e5 events).
+\newcommand{\LowBinSherpa}{1.7}
+\newcommand{\LowBinHerwig}{3.0}
+\newcommand{\LowBinSherpaRivet}{1.5}
+\newcommand{\LowBinHerwigRivet}{2.1}
+\newcommand{\LowBinPythia}{3}
+%
+% Learning band against the number of members (App. wifi; lmx_runs/nconv/out/SUMMARY.md, sections 2b and 5, regenerated
+% 2026-12-02 by collect.py). Members pooled from MIXGEOV3S9 s0-2, MIXGEOV3M8S9 and the eight-member trainings NCV8o3000,
+% NCV8o4000 (16 + 16 distinct members); mlc fit of each set; 48 held-out points, rms over points, percent of the mean.
+% Thrust band: N = 1 0.35, 2 0.46, 4 0.86, 8 1.16, 12 1.29, 16 1.30, 24 1.26, 32 1.18. Learning error of the ensemble
+% average (statistical part removed): 0.43, 0.35, 0.30, 0.29, 0.29, 0.28, 0.28, 0.28. Spread of the N-average across
+% disjoint subsets: 0.37, 0.27, 0.18, 0.12 (N = 1, 2, 4, 8). Coverage at the 48 FRESH points (4e5 events each), rms of the
+% pulls with the band, mean of the five observables over the subsets: N = 4 Sherpa 0.38 Herwig 1.11; N = 8 0.21 / 0.52.
+\newcommand{\BandThrustOne}{0.35}
+\newcommand{\BandThrustFour}{0.86}
+\newcommand{\BandThrustBigMin}{1.2}
+\newcommand{\BandThrustBigMax}{1.3}
+\newcommand{\LearnErrThrust}{0.3}
+\newcommand{\CovFreshFourSherpa}{0.38}
+\newcommand{\CovFreshFourHerwig}{1.11}
+\newcommand{\CovFreshEightSherpa}{0.21}
+\newcommand{\CovFreshEightHerwig}{0.52}

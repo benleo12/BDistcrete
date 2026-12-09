@@ -1,0 +1,73 @@
+{
+ "axes": [
+  "alphas_fsr",
+  "ptmin",
+  "alund",
+  "blund",
+  "sigma_pt",
+  "prob_s_ud",
+  "prob_qq_q",
+  "meson_ud_vector"
+ ],
+ "settings": [
+  "TimeShower:alphaSvalue",
+  "TimeShower:pTmin",
+  "StringZ:aLund",
+  "StringZ:bLund",
+  "StringPT:sigma",
+  "StringFlav:probStoUD",
+  "StringFlav:probQQtoQ",
+  "StringFlav:mesonUDvector"
+ ],
+ "monash": [
+  0.1365,
+  0.5,
+  0.68,
+  0.98,
+  0.335,
+  0.217,
+  0.081,
+  0.5
+ ],
+ "box": [
+  [
+   0.127,
+   0.146
+  ],
+  [
+   0.3,
+   0.8
+  ],
+  [
+   0.5,
+   0.9
+  ],
+  [
+   0.7,
+   1.3
+  ],
+  [
+   0.27,
+   0.4
+  ],
+  [
+   0.16,
+   0.28
+  ],
+  [
+   0.055,
+   0.11
+  ],
+  [
+   0.35,
+   0.65
+  ]
+ ],
+ "ntrain": 360,
+ "nheld": 24,
+ "train0": 40000,
+ "held0": 40400,
+ "scramble": 98,
+ "min_distance": 0.341371246827317,
+ "generator": "Pythia 8.317 (LCG_109, build 317-bd2a2), Tune:ee = 7 (Monash 2013)"
+}

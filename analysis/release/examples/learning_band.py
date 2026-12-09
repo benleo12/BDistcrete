@@ -86,8 +86,8 @@ def main():
                          "herwig-default followed by name=value changes. default is the paper's "
                          "central point")
     ap.add_argument('--xi', choices=['flat', 'point'], default='flat',
-                    help='MIX17: average the band over xi flat on [0, 1], as the paper, or take it '
-                         'at the xi of --at')
+                    help='a mixture: average the band over the paper\'s prior on the shares (for '
+                         'MIX17 xi flat on [0, 1]), or take it at the shares of --at')
     ap.add_argument('--wifi', help='the WiFi weights, by default models/<stage>_wifi.npz')
     ap.add_argument('--bootstrap', type=int, default=0, metavar='N',
                     help='resamples of the events for the bootstrap sd of the band, 0 for none')
@@ -99,7 +99,7 @@ def main():
     head = load_head(f'{a.models}/{a.stage}_head.npz')
     wifi = a.wifi or f'{a.models}/{a.stage}_wifi.npz'
     if not os.path.exists(wifi):
-        print(f'ERROR: {wifi} does not exist. The WiFi weights ship for MIX17 only.')
+        print(f'ERROR: {wifi} does not exist. The WiFi weights ship for MIX17 and MIX26 only.')
         return 2
     try:
         at = point(a, head, a.at, 'at')
@@ -112,13 +112,14 @@ def main():
         print(f'ERROR: {e}')
         return 2
     model = Model(head, s)
-    xi_prior = (0.0, 1.0) if a.xi == 'flat' else None
+    xi_prior = 'paper' if a.xi == 'flat' else None
     obs = s['obs']
     O = np.column_stack(list(obs.values()))
     N, k = O.shape
-    # with the flat prior both generators enter, whatever the xi of --at: their weights depend on
-    # their own parameters alone, so they are taken at xi = 1/2 and mixed at the xi of --at
-    w = model.weights(mixture.at_fraction(at, 0.5) if model.mix and xi_prior else at)
+    # with the prior every generator enters, whatever the shares of --at: their weights depend on
+    # their own parameters alone, so they are taken at equal shares and mixed at those of --at
+    eq = 0.5 if getattr(head, 'G', 2) == 2 else (1/3, 1/3)
+    w = model.weights(mixture.at_fraction(at, eq) if model.mix and xi_prior else at)
     neff = {g: head.n_eff(v) for g, v in w.items()}
     imp = None
     if a.targets:
@@ -161,8 +162,9 @@ def main():
     for g, v in neff.items():
         print(f'N_eff/N{" of " + g if g else ""} = {v/N:.3f} of {N:,} events')
     if model.mix:
-        print('the learning band ' + ('averaged over xi flat on [0, 1], as in the paper'
-                                      if xi_prior else f'at xi = {at[-1]:g}'))
+        print('the learning band ' + ('averaged over the paper\'s prior on the shares'
+                                      if xi_prior else
+                                      f'at the shares {" ".join(f"{v:g}" for v in at[head.nt - head.nfrac:])}'))
     what = ', with the calculation imposed on each generator' if imp is not None else \
         ', the generators alone'
     bcol = f' {"boot sd of band":>16}' if B else ''

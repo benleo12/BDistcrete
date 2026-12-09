@@ -1,0 +1,279 @@
+{
+ "note": "Closure of the three-generator mixture G3X (seeds 0-2) in the conventions of Table 1 (make_numbers.py): strict test",
+ "g2_check": {
+  "per_training": [
+   {
+    "master": 1.0745563615061755,
+    "uniform": 10.757450287945787,
+    "per_gen": {
+     "Sherpa": 1.0170767620121701,
+     "Herwig": 1.1320359610001811
+    },
+    "n_points": {
+     "Sherpa": 24,
+     "Herwig": 24
+    },
+    "per_obs": {
+     "1_minus_thrust": 1.0444824874395384,
+     "mult_total": 1.0322814686277912,
+     "B_total": 1.063484050045412,
+     "rho_heavy": 1.1437274913546005,
+     "nbaryon": 1.1426706373778177,
+     "strange": 1.0206920341918935
+    },
+    "temperature": 1.0,
+    "data": "/mnt/beegfs/bassi/reweighting/lmx_runs/oos/data/v3_f320_nb",
+    "best_step": "loaded",
+    "sherpa_herwig": 1.0745563615061755
+   },
+   {
+    "master": 1.101367309564049,
+    "uniform": 10.757450287945787,
+    "per_gen": {
+     "Sherpa": 1.0367055670257534,
+     "Herwig": 1.1660290521023444
+    },
+    "n_points": {
+     "Sherpa": 24,
+     "Herwig": 24
+    },
+    "per_obs": {
+     "1_minus_thrust": 1.0562343240614716,
+     "mult_total": 1.0409723532341326,
+     "B_total": 1.0761657958030453,
+     "rho_heavy": 1.1572514155561486,
+     "nbaryon": 1.2503589512749678,
+     "strange": 1.0272210174545275
+    },
+    "temperature": 1.0,
+    "data": "/mnt/beegfs/bassi/reweighting/lmx_runs/oos/data/v3_f320_nb",
+    "best_step": "loaded",
+    "sherpa_herwig": 1.101367309564049
+   },
+   {
+    "master": 1.1106503836839419,
+    "uniform": 10.757450287945787,
+    "per_gen": {
+     "Sherpa": 1.0343031570748886,
+     "Herwig": 1.1869976102929953
+    },
+    "n_points": {
+     "Sherpa": 24,
+     "Herwig": 24
+    },
+    "per_obs": {
+     "1_minus_thrust": 1.0624382018350012,
+     "mult_total": 1.0410427626669991,
+     "B_total": 1.086979451649541,
+     "rho_heavy": 1.1643072000392278,
+     "nbaryon": 1.2847105942525203,
+     "strange": 1.0244240916603622
+    },
+    "temperature": 1.0,
+    "data": "/mnt/beegfs/bassi/reweighting/lmx_runs/oos/data/v3_f320_nb",
+    "best_step": "loaded",
+    "sherpa_herwig": 1.1106503836839419
+   }
+  ],
+  "master": 1.0955246849180555,
+  "master_sd": 0.018742913495712214,
+  "uniform": 10.757450287945787,
+  "per_gen": {
+   "Sherpa": 1.0293618287042707,
+   "Herwig": 1.1616875411318404
+  },
+  "sherpa_herwig": 1.0955246849180555,
+  "per_obs": {
+   "1_minus_thrust": 1.0543850044453371,
+   "mult_total": 1.038098861509641,
+   "B_total": 1.0755430991659995,
+   "rho_heavy": 1.1550953689833257,
+   "nbaryon": 1.2259133943017686,
+   "strange": 1.024112381102261
+  }
+ },
+ "g3": {
+  "per_training": [
+   {
+    "master": 1.1428408364066205,
+    "uniform": 11.462462847625025,
+    "per_gen": {
+     "Sherpa": 1.082624994146477,
+     "Herwig": 1.237353658709664,
+     "Pythia": 1.1085438563637204
+    },
+    "n_points": {
+     "Sherpa": 24,
+     "Herwig": 24,
+     "Pythia": 24
+    },
+    "per_obs": {
+     "1_minus_thrust": 1.1282495033337403,
+     "mult_total": 1.0577386917974174,
+     "B_total": 1.179488759394655,
+     "rho_heavy": 1.1732675476564334,
+     "nbaryon": 1.286955599081359,
+     "strange": 1.0313449171761173
+    },
+    "temperature": 1.0,
+    "data": "data_g3_f320_nb",
+    "best_step": "loaded",
+    "sherpa_herwig": 1.1599893264280705
+   },
+   {
+    "master": 1.1080836511293795,
+    "uniform": 11.462462847625025,
+    "per_gen": {
+     "Sherpa": 1.0482528088944258,
+     "Herwig": 1.1601207947488439,
+     "Pythia": 1.1158773497448684
+    },
+    "n_points": {
+     "Sherpa": 24,
+     "Herwig": 24,
+     "Pythia": 24
+    },
+    "per_obs": {
+     "1_minus_thrust": 1.0762757511120915,
+     "mult_total": 1.0348784963864144,
+     "B_total": 1.122040214425126,
+     "rho_heavy": 1.1086966350630945,
+     "nbaryon": 1.2826965327378868,
+     "strange": 1.0239142770516632
+    },
+    "temperature": 1.0,
+    "data": "data_g3_f320_nb",
+    "best_step": "loaded",
+    "sherpa_herwig": 1.104186801821635
+   },
+   {
+    "master": 1.109466916636079,
+    "uniform": 11.462462847625025,
+    "per_gen": {
+     "Sherpa": 1.05721777809572,
+     "Herwig": 1.156651034834707,
+     "Pythia": 1.1145319369778102
+    },
+    "n_points": {
+     "Sherpa": 24,
+     "Herwig": 24,
+     "Pythia": 24
+    },
+    "per_obs": {
+     "1_minus_thrust": 1.0825882419588901,
+     "mult_total": 1.0541512574902778,
+     "B_total": 1.135782138013608,
+     "rho_heavy": 1.1284247219674224,
+     "nbaryon": 1.2292808160224664,
+     "strange": 1.026574324363809
+    },
+    "temperature": 1.0,
+    "data": "data_g3_f320_nb",
+    "best_step": "loaded",
+    "sherpa_herwig": 1.1069344064652133
+   }
+  ],
+  "master": 1.1201304680573596,
+  "master_sd": 0.019679913078691085,
+  "uniform": 11.462462847625025,
+  "per_gen": {
+   "Sherpa": 1.062698527045541,
+   "Herwig": 1.1847084960977383,
+   "Pythia": 1.1129843810287996
+  },
+  "sherpa_herwig": 1.1237035115716396,
+  "per_obs": {
+   "1_minus_thrust": 1.095704498801574,
+   "mult_total": 1.0489228152247032,
+   "B_total": 1.1457703706111297,
+   "rho_heavy": 1.1367963015623168,
+   "nbaryon": 1.266310982613904,
+   "strange": 1.02727783953053
+  }
+ },
+ "stage_p": {
+  "per_training": [
+   {
+    "master": 1.0723425757398484,
+    "uniform": 10.906327374464075,
+    "per_gen": {
+     "Sherpa": 1.0723425757398484
+    },
+    "n_points": {
+     "Sherpa": 24
+    },
+    "per_obs": {
+     "1_minus_thrust": 1.1017524787454154,
+     "mult_total": 1.0293039334079872,
+     "B_total": 1.091173043812804,
+     "rho_heavy": 1.0909604480781454,
+     "nbaryon": 1.1247304839551742,
+     "strange": 0.9961350664395636
+    },
+    "temperature": 1.0,
+    "data": "data_p_f320_nb",
+    "best_step": "loaded",
+    "sherpa_herwig": 1.0723425757398484
+   },
+   {
+    "master": 1.0742692480970624,
+    "uniform": 10.906327374464075,
+    "per_gen": {
+     "Sherpa": 1.0742692480970624
+    },
+    "n_points": {
+     "Sherpa": 24
+    },
+    "per_obs": {
+     "1_minus_thrust": 1.0970030400344437,
+     "mult_total": 1.0391019222211115,
+     "B_total": 1.0744334140064578,
+     "rho_heavy": 1.0850944159797309,
+     "nbaryon": 1.144390121072066,
+     "strange": 1.0055925752685653
+    },
+    "temperature": 1.0,
+    "data": "data_p_f320_nb",
+    "best_step": "loaded",
+    "sherpa_herwig": 1.0742692480970624
+   },
+   {
+    "master": 1.0774383633454085,
+    "uniform": 10.906327374464075,
+    "per_gen": {
+     "Sherpa": 1.0774383633454085
+    },
+    "n_points": {
+     "Sherpa": 24
+    },
+    "per_obs": {
+     "1_minus_thrust": 1.0972965141054978,
+     "mult_total": 1.0291101733156545,
+     "B_total": 1.0920580308168681,
+     "rho_heavy": 1.0921365385463224,
+     "nbaryon": 1.1596996078822717,
+     "strange": 0.9943293154058369
+    },
+    "temperature": 1.0,
+    "data": "data_p_f320_nb",
+    "best_step": "loaded",
+    "sherpa_herwig": 1.0774383633454085
+   }
+  ],
+  "master": 1.0746833957274398,
+  "master_sd": 0.0025730140934428604,
+  "uniform": 10.906327374464075,
+  "per_gen": {
+   "Sherpa": 1.0746833957274398
+  },
+  "sherpa_herwig": 1.0746833957274398,
+  "per_obs": {
+   "1_minus_thrust": 1.0986840109617857,
+   "mult_total": 1.0325053429815843,
+   "B_total": 1.08588816287871,
+   "rho_heavy": 1.0893971342013995,
+   "nbaryon": 1.1429400709698372,
+   "strange": 0.998685652371322
+  }
+ }
+}

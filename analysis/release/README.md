@@ -4,7 +4,7 @@ This is the released code and trained networks of *Combined Uncertainties from E
 and Precision QCD* (Assi and Thaler). It answers one question, per event, without running a
 generator:
 
-> I have an event sample from Sherpa or Herwig. What weights turn it into the sample I would
+> I have an event sample from Sherpa, Herwig or Pythia. What weights turn it into the sample I would
 > have got with different hadronization and shower parameters?
 
 A trained classifier gives the log-ratio of the two event densities, so the weights are exact
@@ -36,12 +36,14 @@ The self-test takes 3 seconds on a MacBook Pro with an Apple M3 Max (14 cores, 3
 `gentune` from the folder next to them, so nothing else needs installing. If the self-test does not
 print PASS for the stage you intend to use, stop.
 
-Three tests check the rest of `gentune` with numpy alone: the mixture, the bands and the beam-photon
-rule on the self-test events, the maximum-entropy shape step, and rate matching
-with finite-difference response checks on synthetic events:
+Four tests check the rest of `gentune` with numpy alone: the mixture of two generators, the bands
+and the beam-photon rule on the self-test events, the mixture of three generators and its prior on
+the shares, the maximum-entropy shape step, and rate matching with finite-difference response checks
+on synthetic events:
 
 ```
 python tests/test_mixture.py
+python tests/test_mixture3.py
 python tests/test_maxent.py
 python tests/test_rate_matching.py
 ```
@@ -59,18 +61,18 @@ weight of the i-th event of the file, and they sum to one: multiply by the numbe
 weights that average one, as a histogram filled event by event expects. `event_number[i]` is the
 number that event carries in the file (Herwig counts from 1, Sherpa from 0). Next to them are both
 points, the parameter names, and the per-event observables of `gentune.bands.observables` (Bands,
-below), `per_event` with one column per name in `observables`. For `MIX17` there are also the
-weights of each generator whose share of the mixture is not zero, `weights_sherpa` and
-`weights_herwig` (Two generators at once, below).
+below), `per_event` with one column per name in `observables`. For `MIX17` and `MIX26` there are
+also the weights of each generator whose share of the mixture is not zero, `weights_sherpa`,
+`weights_herwig` and, for `MIX26`, `weights_pythia` (Two generators at once, below).
 
 `--from` is the point the sample was generated at and `--to` the point you want. Each is either
 one number per parameter, in the order the listing prints, or a preset followed by the
-parameters to change, as `name=value`. `sherpa-default` and `herwig-default` are the generators'
-own defaults, the values a card that sets nothing gets, and `default` is the paper's central
-point (below). For `MIX17` a sample made by one generator sits at an edge of the fraction, 0 for
-Sherpa and 1 for Herwig, and `--from` must be such a point. The presets put the other generator's
-parameters at the centre of their box, where the training runs had them; they do not enter the
-weights.
+parameters to change, as `name=value`. `sherpa-default`, `herwig-default` and `pythia-default` are
+the generators' own defaults, the values a card that sets nothing gets, and `default` is the paper's
+central point (below). For `MIX17` a sample made by one generator sits at an edge of the fraction, 0
+for Sherpa and 1 for Herwig, for `MIX26` at a corner of the shares (Three generators at once, below),
+and `--from` must be such a point. The presets put the other generators' parameters at the centre of
+their boxes, where the training runs had them; they do not enter the weights.
 
 With `--list`, or without `--hepmc`, it prints the parameters, their ranges and defaults, and the
 defaults as card lines (`python examples/reweight_own_events.py --stage MIX17 --list`). A point
@@ -96,9 +98,10 @@ columns. The training run's own logits are stored alongside as `logit_probe_from
 largest difference between the two as `precision_gap`, so that gap is on the record rather than
 hidden. Each line also prints `dA(vs training)`, the largest difference between the event vectors
 the shipped trunk computes from the stored features and those the training run exported. It is
-printed for the record; the logits are the test. The line of `MIX17` prints a small `N_eff/N` and
-a note under it: its stored probe pair moves only the fraction, from 0.5 to 0.9, through the
-network's own interpolation between the generators, so most of the reference events lose their
+printed for the record; the logits are the test. The lines of `MIX17` and `MIX26` print a small
+`N_eff/N` and a note under each: their stored probe pairs move only the shares of the generators,
+for `MIX17` the fraction from 0.5 to 0.9 and for `MIX26` from a third each to Pythia alone, through
+the network's own interpolation between the generators, so most of the reference events lose their
 weight. That is expected and is not a failure. The other stages move one parameter and keep
 `N_eff/N` near one.
 
@@ -107,11 +110,12 @@ Between the two stages, the rule that finds the photons radiated by the beams
 the rule states, event by event. The networks read every particle, but the paper leaves these
 photons out of every observable (below).
 
-The second stage covers the rest of the path. It reads the two example files in `examples/data/`, 30
-Herwig 7.3.0 events in HepMC2 and 40 Sherpa 3.0.4 events in HepMC3, both at the generators'
-default tunes and made with the training cards. It runs them through the parsing, the thrust
-frame, the trunk and the `MIX17` head, and compares the features and the weights of one parameter
-pair per file with `examples/data/expected.npz`. The comparison allows for the thrust axis, which
+The second stage covers the rest of the path. It reads the three example files in `examples/data/`,
+30 Herwig 7.3.0 events in HepMC2, 40 Sherpa 3.0.4 events in HepMC3 and 100 Pythia 8.317 events in
+HepMC3, all at the generators' default tunes and made with the training cards. It runs them through
+the parsing, the thrust frame, the trunk and the head, the Sherpa and Herwig files through `MIX17`
+and all three through `MIX26`, and compares the features and the weights of one parameter pair per
+file with `examples/data/expected.npz` and `expected_MIX26.npz`. The comparison allows for the thrust axis, which
 comes from an iteration that can end on the other of two nearly tied axes when the last bit of a
 dot product differs between machines. So the columns that do not depend on the axis must agree in
 every event to 1e-5, at most 5 percent of the events may move their axis, and every other event
@@ -119,11 +123,12 @@ must reproduce its log weight to 0.01. `examples/data/README.md` says how the fi
 where these tolerances come from. If the example files are not there, this stage says which are
 missing and is skipped, and the results above it stand.
 
-`E`, `F` and `MIX17` were trained on per-particle features stored as float16, and their trunk
+All four stages were trained on per-particle features stored as float16, and their trunk
 files say so (`feature_precision`). `Trunk` rounds your features the same way before the network
 sees them, which reproduces the training inputs. Read in float32 instead, the reweighted means of
 `MIX17` would move by up to 0.17 percent, against an accuracy floor of 0.15 percent (Accuracy,
-below), and those of `E` and `F` by 0.02 percent (`analysis/precision_gap.py`).
+below), those of `MIX26` by up to 0.28 percent, and those of `E` and `F` by 0.02 percent
+(`analysis/precision_gap.py`, and for `MIX26` `analysis/g3/release/stage_table_g3.py`).
 
 ## Installing the package alone
 
@@ -286,16 +291,59 @@ a bootstrap. `xi_prior=None` takes the band at the xi of the point instead of av
 With `imposed=(inwin, F, info)` of `mixture.impose` it is the band with the calculation imposed;
 without it, the band of the generators alone.
 
+## Three generators at once: MIX26
+
+`MIX26` adds Pythia 8.3 to the two generators of `MIX17`, and is the network of the paper's last
+chapter. A point is the three generators' parameters followed by two shares,
+`theta = (*theta_S, *theta_H, *theta_P, x_H, x_P)`, and the prediction mixes the three,
+
+    <O>(theta)  =  (1 - x_H - x_P) <O>_S(theta_S)  +  x_H <O>_H(theta_H)  +  x_P <O>_P(theta_P) .
+
+Each generator alone is a corner of the shares: (x_H, x_P) = (0, 0) is Sherpa, (1, 0) Herwig and
+(0, 1) Pythia. As for `MIX17`, each generator's weights come from the head at its own corner, each
+sums to one, and the paper evaluates the head nowhere else. The Sherpa and Herwig blocks have the
+boxes of `E` and `F`, and the Pythia block varies the shower coupling and cutoff and six string
+parameters around the Monash 2013 tune (`STAGES.md`). The same calls work, with `'pythia'` added
+to every dictionary:
+
+```python
+head = load_head('models/MIX26_head.npz')
+sb = np.load('models/MIX26_selftest.npz')
+A = head.pack(sb['AE'], np.float64)
+obs = bands.observables(sb['particles'], sb['mask'].astype(bool))
+theta = axes.default('MIX26')                      # the three default tunes, a third each
+w = mixture.weights(head, A, theta)                # {'sherpa': w_S, 'herwig': w_H, 'pythia': w_P}
+print(mixture.mean_and_error(w, obs['n_ch'], theta), mixture.shares(theta))
+```
+
+`mixture.shares(theta)` gives the three shares and `mixture.corner(theta, g)` the point of
+generator `g` alone. A sample of your own made by Pythia is `--from pythia-default` in the example
+scripts, or `theta_from` with the shares (0, 1).
+
+Where `MIX17` takes the fraction flat on [0, 1], `MIX26` takes the shares from a Dirichlet
+distribution with parameter 2/3 for each generator, so that the shares add up to one and no
+generator is favoured. Its total concentration of two is the one at which two generators get back
+the flat fraction of `MIX17`. Every average over the shares uses it: the learning band, whose
+square is `sum_gh E[x_g x_h] g_g C g_h` with `E[x_g x_g] = 5/27` and `E[x_g x_h] = 2/27`
+(`mixture.share_moments`); the theory band, `bands.theory_band_mix(dS, dH, dP=dP)`, averaged over
+the shares on the grid of the paper's code; and the generator band, whose 2000 points draw the
+shares from the same distribution (`bands.lhs_nodes`). The learning band of `MIX26` reads
+`models/MIX26_wifi.npz`, its own WiFi fit, in the call above with that file in place of
+`MIX17_wifi.npz`.
+
 ## Bands
 
 The generator band and the learning band of the paper come from two scripts. On the paper's
-reference sample, `reference_MIX17.npz`, joined from its parts in `deposit/` (below), they give the
-paper's bands, on its observables and in its thrust bins, of the generators alone, and with
-`--targets` with the paper's calculation imposed. They are bands at the hadron level of these
-samples, without the factors of a measurement (Comparing with a measurement, below), so they are not
-compared with data as they are:
+reference samples, joined from their parts in `deposit/` (below), they give the paper's bands, on
+its observables and in its thrust bins, of the generators alone, and with `--targets` with the
+paper's calculation imposed: `reference_MIX26.npz` with `--stage MIX26` for its application with
+three generators, `reference_MIX17.npz` with `--stage MIX17` for Sherpa and Herwig alone. They are
+bands at the hadron level of these samples, without the factors of a measurement (Comparing with a
+measurement, below), so they are not compared with data as they are:
 
 ```
+python examples/generator_band.py --stage MIX26 --reference-file reference_MIX26.npz --bins paper --targets targets_thrust_rate_shape.npz
+python examples/learning_band.py  --stage MIX26 --reference-file reference_MIX26.npz --bins paper --targets targets_thrust_rate_shape.npz
 python examples/generator_band.py --stage MIX17 --reference-file reference_MIX17.npz --bins paper
 python examples/generator_band.py --stage MIX17 --reference-file reference_MIX17.npz --bins paper --targets targets_thrust_rate_shape.npz
 python examples/learning_band.py  --stage MIX17 --reference-file reference_MIX17.npz --bins paper
@@ -313,9 +361,10 @@ python examples/learning_band.py  --stage MIX17 --reference
 ```
 
 `generator_band.py` reweights the events to the 2000 points of the paper's generator band, a
-Latin hypercube over the whole box with seed 11 and the fraction uniform on [0, 1]. They are built
-as `analysis/three_bands.py` builds them and are the paper's points to the last digit
-(`gentune.bands.lhs_nodes`). For `MIX17` the prediction at every point is the mixture above, and
+Latin hypercube over the whole box with seed 11, the fraction of `MIX17` uniform on [0, 1] and the
+shares of `MIX26` from the paper's prior. They are built as `analysis/three_bands.py` builds them
+and are the paper's points to the last digit, and for `MIX26` to 1e-15 in the shares
+(`gentune.bands.lhs_nodes`). For a mixture the prediction at every point is the mixture above, and
 with `--targets` the calculation is imposed on each generator alone at every point before the
 mixing. For every observable it prints the mean over the points and the band, which is the
 standard deviation of the prediction over the points, with its 16th and 84th percentiles, and with
@@ -335,18 +384,19 @@ generator, and how many of the points lie where the training design reached (`he
 `--nodes` and `--seed` change the hypercube.
 
 `learning_band.py` evaluates the learning band at one point, `--at`, by default the paper's
-central point, averaged over xi flat on [0, 1] (`--xi point` takes it at the xi of `--at`).
+central point, averaged over the paper's prior on the shares, xi flat on [0, 1] for `MIX17` and the
+Dirichlet distribution for `MIX26` (`--xi point` takes it at the shares of `--at`).
 `--at` is one number per parameter, or a preset followed by `name=value` changes, as `--to` of
 `reweight_own_events.py`, for example `--at default H:pwtdiquark=0.40`. For each observable it
 prints the value at the point, the learning band and the statistical error, and with
-`--bootstrap N` (not with `--targets`) the bootstrap standard deviation of the band. The WiFi coefficients ship for
-`MIX17` only, so this script runs on `MIX17` only.
+`--bootstrap N` (not with `--targets`) the bootstrap standard deviation of the band. The WiFi
+coefficients ship for `MIX17` and `MIX26`, so this script runs on those two.
 
 **Where the events come from.** `--reference-file FILE` takes the paper's reference sample and
 reweights it with the weights of the reference, which are exact there. `--reference` takes the
 2000 reference events of `models/<stage>_selftest.npz` in the same way. For `MIX17` they are drawn
 from the reference sample of 1,149,840 events, so every statistical error from them is about
-`sqrt(1149840/2000)`, 24 times, that of the paper. They check the machinery; a band to quote needs
+`sqrt(1149840/2000)`, 24 times, that of the paper, and for `MIX26` from 1,724,760 events, 29 times. They check the machinery; a band to quote needs
 the full reference sample. A bin of a distribution holds about a hundred of the 2000 events, so the
 band of a bin from them is mostly statistical noise. `--hepmc FILE --from POINT` takes a sample of your own
 and reweights it with ratio weights, `POINT` written as for `--at`. On a sample of your own the
@@ -354,10 +404,11 @@ learning band is that of the log ratio between `--from` and `--at`, so for one g
 vanishes when the two are the same point. The paper quotes the bands only on the reference sample.
 
 **Which stage.** `--stage F` (Herwig) or `--stage E` (Sherpa) gives the band of one generator's
-own parameters, the band within that generator. `--stage MIX17` gives the paper's band, which
-also sweeps the fraction from 0 to 1 and so includes the choice between Sherpa and Herwig. On a
-sample of one generator it does that by reweighting the events toward the other generator, which
-costs effective sample size, as `N_eff/N` of each generator shows. For a Herwig sample at its
+own parameters, the band within that generator. `--stage MIX17` gives the band of the paper's two
+generators, which also sweeps the fraction from 0 to 1 and so includes the choice between Sherpa
+and Herwig, and `--stage MIX26` that of its three, which sweeps the shares. On a sample of one
+generator it does that by reweighting the events toward the other generators, which costs
+effective sample size, as `N_eff/N` of each generator shows. For a Herwig sample at its
 default tune the two are
 
 ```
@@ -366,7 +417,9 @@ python examples/generator_band.py --stage MIX17 --hepmc examples/data/herwig_def
 ```
 
 and for a Sherpa sample `--stage E` and `--from sherpa-default`, with
-`examples/data/sherpa_default.hepmc.gz`. Your own file goes in place of the example file.
+`examples/data/sherpa_default.hepmc.gz`. A Pythia sample has no stage of its own: `--stage MIX26`
+and `--from pythia-default`, with `examples/data/pythia_default.hepmc.gz`. Your own file goes in
+place of the example file.
 
 **The observables.** With `--reference-file` they are the paper's own, read from the file: `1-T`
 on the exact thrust axis, `B_T`, `rho_H`, `n_ch` (among the 100 hardest particles, as in the
@@ -398,7 +451,8 @@ to the points, the predictions and their errors, `N_eff`, the histograms and the
 `generator_band.py --targets` adds the predictions before the calculation (`means_before`,
 `hists_before`).
 `generator_band.py --save-weights` adds the weights at every point, one row per point, each row in
-the order of the events and summing to one; for `MIX17` they are (1 - xi) w_S + xi w_H, so the band
+the order of the events and summing to one; for `MIX17` they are (1 - xi) w_S + xi w_H (for `MIX26` the
+sum over the generators of share times weights), so the band
 of the mean of any other per-event quantity `x` of the same events is
 `(weights @ x).std(ddof=1)`. The pieces are in `gentune.bands` and `gentune.mixture` for scripts of
 your own, which need not import anything from `examples/`: `lhs_nodes`, `observables`,
@@ -407,23 +461,27 @@ your own, which need not import anything from `examples/`: `lhs_nodes`, `observa
 `weights`, `mean`, `mean_and_error`, `histogram`, `impose`, `learning_band`, `event_weights` and
 `n_eff` in `mixture`.
 
-The paper's central point is both generators at their own defaults with a fraction of one half,
+The paper's central point is every generator at its own defaults with equal shares,
+`gentune.axes.default('MIX26')`, and for `MIX17` both at their defaults with a fraction of one half,
 `gentune.axes.default('MIX17')` and the `CENTRAL` of `analysis/symmetry/three_bands.sbatch`:
 
 | block | parameters, in the order of the head |
 |---|---|
 | Sherpa 3.0.4 | `alphas` 0.118, `pt_max` 0.68, `alpha_l` 3.9, `gamma_l` 0.48, `strange_fraction` 0.46, `baryon_fraction` 0.17, `alpha_g` 0.97, `beta_l` 0.18 |
 | Herwig 7.3.0 | `alpha_fsr` 0.102337, `ptmin` 0.654714, `clmax` 3.528693, `clpow` 1.849375, `psplit` 0.914156, `pwtsquark` 0.374094, `pwtdiquark` 0.33107, `clsmr` 0.78 |
-| fraction | 0.5 |
+| Pythia 8.317 (`MIX26`) | `alphas_fsr` 0.1365, `ptmin` 0.5, `alund` 0.68, `blund` 0.98, `sigma_pt` 0.335, `prob_s_ud` 0.217, `prob_qq_q` 0.081, `meson_ud_vector` 0.5 |
+| shares | `MIX26`: x_H = x_P = 1/3; `MIX17`: xi = 0.5 |
 
 **Against the paper.** [`examples/reproduce_paper.py`](examples/reproduce_paper.py) runs all of
-this on the two deposited files, the central predictions before and after the calculation with
+this on the deposited files, the central predictions before and after the calculation with
 their statistical errors, learning bands and theory band, and the generator band over the 2000
-points before and after, and compares every number with the paper's (`examples/paper_numbers.json`,
-generated from `analysis/output/rate_shape/`):
+points before and after, and compares every number with the paper's (`examples/paper_numbers_MIX26.json`
+for the three generators and `examples/paper_numbers.json` for two, generated from the rate-and-shape
+outputs of the paper's code):
 
 ```
-python examples/reproduce_paper.py --reference reference_MIX17.npz --targets targets_thrust_rate_shape.npz
+python examples/reproduce_paper.py --reference reference_MIX26.npz --targets targets_thrust_rate_shape.npz
+python examples/reproduce_paper.py --stage MIX17 --reference reference_MIX17.npz --targets targets_thrust_rate_shape.npz
 ```
 
 It prints the largest relative difference of each comparison and PASS or FAIL against `--tol`, 1e-6
@@ -436,13 +494,15 @@ prescription; it does not reproduce the current post-imposition numbers.
 
 **Comparing with a measurement.** A measurement defines its own hadron level. DELPHI, for one,
 decays K0S, Lambda and the other hyperons (c*tau between 10 and 300 mm), which these samples keep.
-`examples/data/convention_factors.json` holds the factors that take each generator's prediction
+`examples/data/convention_factors_MIX26.json` (all three generators) and `convention_factors.json`
+(Sherpa and Herwig) hold the factors that take each generator's prediction
 from the hadron level of these samples to that of a measurement, per bin of DELPHI's thrust
 distribution and for the means, measured with each generator at its default tune. Each entry has
-several ratios, and `meta.application` of the file says which goes with which measurement: DELPHI's
+several ratios, and `meta.application` of each file says which goes with which measurement: DELPHI's
 distribution takes `c_over_a`, OPAL's `<1-T>` takes `cnu_over_a` (the same decays, with the
-neutrinos counted too), and L3's `<n_ch>` takes none. The file is a copy of the paper's
-`analysis/conventions/factors.json`, which `analysis/conventions/make_factors.py` made. As in the
+neutrinos counted too), and L3's `<n_ch>` takes none. The files are copies of those the paper's
+code reads, which `analysis/conventions/make_factors.py` made, and for Pythia
+`analysis/g3/app/make_factors_g3.py`. As in the
 paper, each generator's prediction is multiplied by its own factors after the calculation is
 imposed and before the mixing (`factors=` of `gentune.mixture`), and `reproduce_paper.py` compares
 OPAL's `<1-T>` and DELPHI's distribution with the factors too.
@@ -450,10 +510,10 @@ OPAL's `<1-T>` and DELPHI's distribution with the factors too.
 ## Imposing your own calculation
 
 [`IMPOSE.md`](IMPOSE.md) describes how to impose a calculation, its moments and their
-covariance, on the weights of the `MIX17` reference sample with `gentune.maxent` and
+covariance, on the weights of the `MIX17` and `MIX26` reference samples with `gentune.maxent` and
 `gentune.mixture`, in numpy, both for the paper's thrust calculation and for one of your own, how
 to read a loaded calculation, and what a changed one has to satisfy. It needs the reference sample
-and the paper's calculation, the two files below, which [`REFERENCE.md`](REFERENCE.md) describes.
+and the paper's calculation, the files below, which [`REFERENCE.md`](REFERENCE.md) describes.
 
 ## The photons radiated by the beams
 
@@ -495,12 +555,13 @@ has to match on the following.
 - **The process and the energy.** e+e- -> gamma*/Z -> q qbar at sqrt(s) = 91.2 GeV, the Z pole,
   with the shower and hadronization of the generator. No other energy was trained on.
 - **The generators.** Sherpa 3.0.4 and Herwig 7.3.0 (the CVMFS build 7.3.0p1, with ThePEG
-  2.3.0), pinned in `generators/cvmfs_env.sh`.
-- **The cards.** The ones below, from `generators/gen_stageE.sh` and `generators/gen_stageF.sh`,
-  with the parameters at the defaults of each generator. Two settings in them are not defaults:
-  Sherpa's `ORDER_ALPHAS: 1` (the default is 2) and Herwig's `MaxLifeTime 10*mm` (the default is
-  -1, no cut).
-- **The stable hadrons.** Every hadron with `c*tau` above 10 mm is left undecayed, in both
+  2.3.0), pinned in `generators/cvmfs_env.sh`, and Pythia 8.317, pinned in
+  `generators/pythia_env.sh`.
+- **The cards.** The ones below, from `generators/gen_stageE.sh`, `generators/gen_stageF.sh` and
+  `generators/gen_stageP.sh`, with the parameters at the defaults of each generator. Two settings
+  in them are not defaults: Sherpa's `ORDER_ALPHAS: 1` (the default is 2) and Herwig's
+  `MaxLifeTime 10*mm` (the default is -1, no cut).
+- **The stable hadrons.** Every hadron with `c*tau` above 10 mm is left undecayed, in all three
   generators (below).
 - **The units.** Momenta and masses in GeV. `features.parse_hepmc` reads the units line that
   HepMC writes after every event line, `U GEV MM` or `U MEV MM`, and converts a MeV file to GeV,
@@ -516,8 +577,8 @@ has to match on the following.
   the same as `--fmt`.
 - **Unweighted events.** Every event counts once, as in the training samples, and the event
   weights in the file are ignored. A file whose weights are all equal is unweighted and needs
-  nothing. With these cards Herwig writes a weight of 1 on every event and Sherpa one constant
-  weight, so both are. If the weights differ between events, `parse_hepmc` warns once per file,
+  nothing. With these cards Herwig and Pythia write a weight of 1 on every event and Sherpa one
+  constant weight, so all three are. If the weights differ between events, `parse_hepmc` warns once per file,
   and the weights gentune returns must then be multiplied by the file's own, event by event, and
   renormalized, or the sample unweighted first.
 
@@ -569,15 +630,42 @@ saverun r9730 EventGenerator
 ```
 
 with `Herwig read` on this file and then `Herwig run r9730.run -N <events> --seed <seed>`, as
-`generators/gen_stageF.sh` does. For another point, `gentune.axes.card(stage, theta)` writes the
-parameter lines in the same form, and the listing of `reweight_own_events.py` prints them for the
-defaults. `examples/data/README.md` has both cards as they made the example files.
+`generators/gen_stageF.sh` does. The Pythia card, `card.cmnd`, at Pythia's default tune, Monash
+2013, which `generators/pythia_ee.py` runs and writes out in HepMC3:
+
+```
+Beams:idA = 11
+Beams:idB = -11
+Beams:eCM = 91.2
+WeakSingleBoson:ffbar2gmZ = on
+23:onMode = off
+23:onIfAny = 1 2 3 4 5
+PDF:lepton = on
+SpaceShower:QEDshowerByL = off
+ParticleDecays:limitTau0 = on
+ParticleDecays:tau0Max = 10.
+Tune:ee = 7
+TimeShower:alphaSvalue = 0.1365
+TimeShower:pTmin = 0.5
+StringZ:aLund = 0.68
+StringZ:bLund = 0.98
+StringPT:sigma = 0.335
+StringFlav:probStoUD = 0.217
+StringFlav:probQQtoQ = 0.081
+StringFlav:mesonUDvector = 0.5
+```
+
+with `Random:setSeed = on` and `Random:seed` added, as `generators/gen_stageP.sh` does. For
+another point, `gentune.axes.card(stage, theta)` writes the parameter lines in the same form, and
+the listing of `reweight_own_events.py` prints them for the defaults. `examples/data/README.md`
+has the three cards as they made the example files.
 
 **The stable-hadron convention is the trap that will get you.** Sherpa keeps hadrons with
 `c*tau` above 10 mm as final state particles. Herwig decays K0S, Lambda, Sigma, Xi and Omega by
-default. The two generators therefore disagree about what a final state particle is unless you
-make them agree. Every sample here uses the Sherpa convention, which in a Herwig input file
-means
+default, and so does Pythia. The generators therefore disagree about what a final state particle
+is unless you make them agree. Every sample here uses the Sherpa convention, which in a Pythia
+card is `ParticleDecays:limitTau0 = on` with `ParticleDecays:tau0Max = 10.` (in mm), and in a
+Herwig input file
 
 ```
 set /Herwig/Decays/DecayHandler:MaxLifeTime 10*mm
@@ -630,7 +718,7 @@ Found by reading the code and by scanning, and worth knowing whatever you use th
 
 ## What is here
 
-Three trained stages ship. `STAGES.md` gives each one's box, its training design and its measured
+Four trained stages ship. `STAGES.md` gives each one's box, its training design and its measured
 closure, and `gentune.axes` names the parameters, in the order the head stores them. The release
 names differ from the paper's stage letters, as the last column says: Stages D and E of the paper
 are released as `E` and `F`.
@@ -639,9 +727,10 @@ are released as `E` and `F`.
 |---|---|---|---|---|
 | `E` | Sherpa 3 | 8 | the shower coupling and seven Ahadic hadronization parameters, among them the strange and the baryon fraction. Trained on 352 runs, closure measured at 24 held-out points | Stage D |
 | `F` | Herwig 7.3 | 8 | the shower coupling, the shower cutoff and six cluster hadronization parameters, among them the diquark weight that sets baryon production. Trained on 368 runs, closure measured at 24 held-out points | Stage E |
-| `MIX17` | both | 17 | the `E` box, the `F` box, and the mixing fraction, 0 for Sherpa alone and 1 for Herwig alone. Reference sample of 1,149,840 events, closure measured at the 48 held-out points of both generators | the seventeen-parameter mixture |
+| `MIX17` | Sherpa and Herwig | 17 | the `E` box, the `F` box, and the mixing fraction, 0 for Sherpa alone and 1 for Herwig alone. Reference sample of 1,149,840 events, closure measured at the 48 held-out points of both generators | the seventeen-parameter mixture |
+| `MIX26` | Sherpa, Herwig and Pythia 8.3 | 26 | the `E` box, the `F` box, a box of the Pythia shower and string parameters, and the shares of Herwig and Pythia. Reference sample of 1,724,760 events, closure measured at the 72 held-out points of the three generators | the three-generator mixture of the last chapter |
 
-`E`, `F` and `MIX17` are the networks of the paper. The networks of the paper's Stages A, B and C
+`E`, `F`, `MIX17` and `MIX26` are the networks of the paper. The networks of the paper's Stages A, B and C
 (one, two and three parameters) are not here, and neither are those of an earlier draft, which the
 git history keeps.
 
@@ -654,7 +743,7 @@ python examples/reweight_own_events.py --stage F
 ```
 
 and `--axis` takes a name as well as an index. The names are short labels that follow the
-generator's own, with `S:` and `H:` for the two blocks of `MIX17`. A label is not a setting:
+generator's own, with `S:`, `H:` and `P:` for the blocks of `MIX17` and `MIX26`. A label is not a setting:
 `gentune.axes.SETTING` gives the full setting of each, as the training cards write it,
 `gentune.axes.DEFAULT` the value the generator ships with, and `gentune.axes.card(stage, theta)`
 the card lines for a point. `gentune.axes.verify` recomputes each box from the design CSV that
@@ -669,38 +758,41 @@ In this folder, a few megabytes per stage:
 | `models/<stage>_trunk.npz` | the event-side network, so you can embed your own events |
 | `models/<stage>_selftest.npz` | 2000 reference events, their place in the reference sample (`reference_index`), and the logits to reproduce |
 | `models/MANIFEST.json` | shapes, boxes, checksums, and the verification each stage passed |
-| `models/MIX17_wifi.npz` | the coefficients `w` of the learning band of `MIX17` and their covariance `C`, described above |
+| `models/MIX17_wifi.npz`, `models/MIX26_wifi.npz` | the coefficients `w` of the learning band of `MIX17` and `MIX26` and their covariance `C`, described above |
 | `gentune/` | the reader, numpy only: `head`, `trunk`, `features`, `axes`, `mixture`, `bands`, `maxent` and `beam_photons`, and the self-test. `pyproject.toml` installs it |
-| `examples/` | `reweight_own_events.py`, `parameter_scan.py`, `generator_band.py`, `learning_band.py` and `reproduce_paper.py`, with `paper_numbers.json`, the paper's numbers it compares with |
-| `examples/data/` | the two example HepMC files, what gentune must give for them (`expected.npz`), and how they were made; `convention_factors.json`, the factors of a comparison with a measurement (Bands, above) |
-| `tests/` | `test_maxent.py` and `test_mixture.py`, numpy only, and `compare_directlib.py`, which needs torch and the paper's `analysis/directlib.py` |
+| `examples/` | `reweight_own_events.py`, `parameter_scan.py`, `generator_band.py`, `learning_band.py` and `reproduce_paper.py`, with `paper_numbers_MIX26.json` and `paper_numbers.json`, the paper's numbers it compares with |
+| `examples/data/` | the three example HepMC files, what gentune must give for them (`expected.npz`, `expected_MIX26.npz`), and how they were made; `convention_factors_MIX26.json` and `convention_factors.json`, the factors of a comparison with a measurement (Bands, above) |
+| `tests/` | `test_mixture.py`, `test_mixture3.py`, `test_maxent.py` and `test_rate_matching.py`, numpy only, and `compare_directlib.py`, which needs torch and the paper's `analysis/directlib.py` |
 | `STAGES.md`, `closure_<stage>.csv`, `closure_summary.json`, `accuracy_law.json`, `accuracy_law_points.csv` | the closure of every stage at its held-out points, and the fit of the accuracy law (Accuracy, below) |
-| `IMPOSE.md`, `REFERENCE.md` | imposing a calculation in numpy, and the reference sample of `MIX17` with the paper's calculation |
+| `IMPOSE.md`, `REFERENCE.md` | imposing a calculation in numpy, and the reference samples of `MIX17` and `MIX26` with the paper's calculation |
 | `head_direction_response.py` | a check of each head: does it respond more along the parameter directions its training design explored least? Its docstring says how to read the answer. `whitened=0` in its output means that the training fed the parameters to the network without rescaling them by the spread of the design, an option that no released head uses |
-| `tools_build_reference.py`, `tools_build_targets.py` | the scripts that built the reference and legacy conditional targets (`REFERENCE.md`). `python tools_build_targets.py SRC OUT` rebuilds the targets file from a calculation, for example `SRC` = `../output/thrust_targets_nlo_point.npz` in a full checkout |
+| `tools_build_reference.py`, `tools_build_reference_g3.py`, `tools_build_targets.py` | the scripts that built the reference samples of `MIX17` and `MIX26` and the legacy conditional targets (`REFERENCE.md`). `python tools_build_targets.py SRC OUT` rebuilds the targets file from a calculation, for example `SRC` = `../output/thrust_targets_nlo_point.npz` in a full checkout |
 | `../rate_matching_targets.py` | reconstructs paired theory rates and writes the current rate-and-shape targets (`REFERENCE.md`) |
-| `generators/` | the generator scripts and parameter designs that produced the training samples |
+| `generators/` | the generator scripts and parameter designs that produced the training samples of the three generators |
 
 The full reference sample, which is what the weights of the reference act on and what the paper's
-own figures use, is hundreds of megabytes to a few gigabytes per stage. That of `MIX17`, 865 MB,
-and the targets files of the thrust calculation are in `deposit/` at the top of the
-repository, with `build_reference.json`, the record of the build of the reference sample, and
-`SHA256SUMS`, their sha256 checksums. GitHub refuses files over 100 MB, so the reference
-sample is stored there in 19 parts. `REFERENCE.md` says what the files hold and how they were built
-and checked. From `analysis/release`, join the parts, copy the targets file and check all files:
+own figures use, is hundreds of megabytes to a few gigabytes per stage. Those of `MIX26`, 1.41 GB,
+and `MIX17`, 865 MB, and the targets files of the thrust calculation are in `deposit/` at the top
+of the repository, with `build_reference_MIX26.json` and `build_reference.json`, the records of the
+builds of the reference samples, and `SHA256SUMS`, their sha256 checksums. GitHub refuses files over
+100 MB, so the reference samples are stored there in parts, 30 and 19. `REFERENCE.md` says what the
+files hold and how they were built and checked. From `analysis/release`, join the parts, copy the
+targets files and check them:
 
 ```
+cat ../../deposit/reference_MIX26.npz.part-* > reference_MIX26.npz
 cat ../../deposit/reference_MIX17.npz.part-* > reference_MIX17.npz
 cp ../../deposit/targets_thrust_*.npz .
 grep -v build_reference ../../deposit/SHA256SUMS | shasum -a 256 -c
 ```
 
 `shasum` must print OK for every listed file (on Linux, write `sha256sum -c` in place of
-`shasum -a 256 -c`). `SHA256SUMS` also lists `build_reference.json`, which stays in `deposit/`, so
-`grep -v` leaves its line out. The files are then in `analysis/release`, where the commands
-above look for them, and git ignores them. The joined file takes another 865 MB of disk. If a line
-says FAILED, do not use that file: run the three lines again, and if it fails again, clone the
-repository again.
+`shasum -a 256 -c`). `SHA256SUMS` also lists the two build records, which stay in `deposit/`, so
+`grep -v` leaves their lines out. To join one sample only, check its line alone, for example
+`grep reference_MIX26.npz ../../deposit/SHA256SUMS | shasum -a 256 -c`. The files are then in
+`analysis/release`, where the commands above look for them, and git ignores them. The joined files
+take another 1.41 GB and 865 MB of disk. If a line says FAILED, do not use that file: run the lines
+again, and if it fails again, clone the repository again.
 
 The reference samples of the other stages are available on request. You do not need one to
 reweight your own events, which is what `embed` and `logit` are for.
@@ -714,7 +806,11 @@ checked to give byte-identical events to the one the released sample was generat
 
 `STAGES.md` carries the closure of every released head against the generator on parameter points
 held out of training, `closure_<stage>.csv` has it point by point, and `accuracy_law.json` has the
-fit described below in machine-readable form. Every held-out run has 400,000 events. The six
+fit described below in machine-readable form, for `E`, `F` and `MIX17`. Every held-out run of these
+three has 400,000 events. The closure of `MIX26` is in `STAGES.md` and `closure_MIX26.csv`, at the
+72 held-out points of its three generators, each with 320,000 events that took no part in training
+or choosing the network; its worst relative shift is 3.4 percent, on the baryon rate at a Herwig
+point with an effective sample fraction of 0.12. The six
 observables leave out the photons radiated by the beams, as everywhere in the paper. The 48
 held-out points of `MIX17` are the 24 of each generator, at the fraction 0 or 1, where the head is
 one generator alone, so its closure does not depend on how the predictions are mixed. The paper's
@@ -731,7 +827,7 @@ that mean.
 
 | stage | floor | slope per 100 sigma | scatter | measurements | points above the fit |
 |---|---|---|---|---|---|
-| E, Sherpa, 8 parameters | 0.12% | -0.10% | 0.07% | 96 | 6 |
+| E, Sherpa, 8 parameters | 0.14% | -0.08% | 0.08% | 96 | 6 |
 | F, Herwig, 8 parameters | 0.11% | 0.06% | 0.11% | 96 | 7 |
 | MIX17, the two-generator mixture, 17 parameters | 0.15% | 0.03% | 0.13% | 192 | 14 |
 
@@ -743,15 +839,15 @@ Sherpa, 389 for Herwig and 384 for the mixture. The 384 measurements behind the 
 
 **The four observables are one minus thrust, total multiplicity, total broadening and the heavy
 jet mass. The fit does not cover the two flavour rates, the baryon rate and the strange
-fraction.** The baryon rate reaches 1.36 percent on `E`, 2.05 on `F` and 1.15 on `MIX17`, with a
-standard deviation over the held points of 0.47, 0.70 and 0.48 percent. The strange fraction stays
+fraction.** The baryon rate reaches 1.09 percent on `E`, 2.05 on `F` and 1.15 on `MIX17`, with a
+standard deviation over the held points of 0.43, 0.70 and 0.48 percent. The strange fraction stays
 within 0.6 percent on every stage. So a flavour rate has to be read off `STAGES.md` and
 `closure_<stage>.csv` directly rather than predicted from the floor and the slope.
 
 The points above the fit are named in `accuracy_law.json`. On every stage the largest is on one
 minus thrust. On `F` it is the Herwig held point 8215, which closes to 1.11 percent where the fit
 predicts 0.16. On `MIX17` it is the same point, at 1.20 percent against 0.18, and on `E` the Sherpa
-held point 7219, at 0.61 percent against 0.12. These are the points the fit puts more than three
+held point 7212, at 0.67 percent against 0.13. These are the points the fit puts more than three
 scatter units above the law.
 
 Three things to keep in mind when you use these numbers.
@@ -762,17 +858,17 @@ far from the reference.
 
 **A tenth of a percent is not small on a large sample.** At the held points a pull of one is 0.15
 percent on one minus thrust, 0.05 percent on the total multiplicity and 0.17 percent on the baryon
-rate, and the worst pulls in `STAGES.md` reach 9.7 on `E` (the baryon rate) and 13.7 on `F` (the
+rate, and the worst pulls in `STAGES.md` reach 7.8 on `E` (the baryon rate) and 13.7 on `F` (the
 total multiplicity). The model error, not the event count, is what limits these weights there, and
 generating more events does not reduce it.
 
-**Seventeen parameters against eight.** The mixture's floor is 0.15 percent, against 0.12 and 0.11
+**Seventeen parameters against eight.** The mixture's floor is 0.15 percent, against 0.14 and 0.11
 for the two generators alone.
 
 ### The calibration constant
 
 Every head carries one scalar, the calibration constant T (a temperature) that divides the logit
-before it is exponentiated. All three ship at T = 1.000. Each is the value the training's own
+before it is exponentiated. All four ship at T = 1.000. Each is the value the training's own
 procedure picks: the closure width on one half of the events of every held-out run, brought as close
 to one as a fixed grid of T allows, here on the observables without the photons radiated by the
 beams. `models/MANIFEST.json` and each head file record it.

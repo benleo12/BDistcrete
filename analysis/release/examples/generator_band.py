@@ -64,7 +64,7 @@ point (with --targets at every tenth, NaN elsewhere), N_eff, the histograms, the
 per-event observables (per_event, one column per name in observables) and the event numbers
 (event_number: the number in the HepMC file, or the index in the reference sample).
 --save-weights adds the weights, one row per point, each row in the order of the events and
-summing to one; for MIX17 they are (1 - xi) w_S + xi w_H, whose weighted mean of any observable
+summing to one; for MIX17 they are (1 - xi) w_S + xi w_H (sum_g xi_g w_g for MIX26), whose weighted mean of any observable
 is the mixed one.
 
 The observables of --hepmc and --reference are made from the per-particle features by
@@ -103,7 +103,8 @@ class Formatter(argparse.RawDescriptionHelpFormatter):
 def add_sample_args(ap):
     """The options that say where the events come from, shared with learning_band.py."""
     ap.add_argument('--stage', default='MIX17',
-                    help='the released stage: MIX17 (both generators and the fraction), E '
+                    help='the released stage: MIX17 (both generators and the fraction), MIX26 (three '
+                         'generators and their shares), E '
                          '(Sherpa) or F (Herwig)')
     ap.add_argument('--models', default=os.path.relpath(
         os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'models')),
@@ -175,7 +176,8 @@ def load_sample(a, head):
         got = [str(x) for x in r['theta_names']]
         if got != list(axes.names(a.stage, head.nt)):
             raise ValueError(f'{a.reference_file} is the reference sample of a head with the '
-                             f'parameters {", ".join(got)}, not of {a.stage}. Pass --stage MIX17')
+                             f'parameters {", ".join(got)}, not of {a.stage}. Pass the --stage of '
+                             f'that file')
         # float64 once, here, so that every point is a plain float64 product, as in
         # examples/reproduce_paper.py; the values are those of the float32 file, exactly
         A = head.pack(r['AE'], np.float64)
@@ -193,9 +195,10 @@ def load_sample(a, head):
     if not a.src:
         raise ValueError('--hepmc needs --from, the point the sample was generated at')
     src = point(a, head, a.src, 'from')
-    if getattr(head, 'kind', None) in MIXTURE_KINDS and src[-1] not in (0.0, 1.0):
-        raise ValueError(f'--from puts the fraction at {src[-1]:g}. A sample made by one generator '
-                         f'sits at 0 (Sherpa) or 1 (Herwig): use sherpa-default or herwig-default')
+    if getattr(head, 'kind', None) in MIXTURE_KINDS and head.corner(src) is None:
+        raise ValueError(f'--from puts the fractions at {" ".join(f"{v:g}" for v in src[head.nt - head.nfrac:])}. '
+                         f'A sample made by one generator sits at a corner: use sherpa-default, '
+                         f'herwig-default' + (' or pythia-default' if head.G == 3 else ''))
     events = features.parse_hepmc(a.hepmc, a.max_events, a.fmt, a.units)
     F, M, _ = features.features_from_events(events)
     trunk = Trunk(f'{a.models}/{a.stage}_trunk.npz')
@@ -252,17 +255,19 @@ class Model:
         return mixture.event_weights(w, theta) if self.mix else w['']
 
     def supported(self, theta):
-        """Whether the training design came near theta (head.support). For MIX17 each generator
-        is asked at its own fraction, with the other generator's parameters at the centre of the
-        box, where every training run of the mixture had them."""
+        """Whether the training design came near theta (head.support). For a mixture each
+        generator is asked at its own corner, with the other generators' parameters at the centre
+        of the box, where every training run of the mixture had them."""
         if not self.mix:
             q = self.head.support(theta)
             return q is None or q['ok']
         ok = True
         h = self.head
-        for g, sl in (('sherpa', slice(h.nS, h.nS + h.nH)), ('herwig', slice(0, h.nS))):
-            t = mixture.at_fraction(theta, mixture.XI[g])
-            t[sl] = h.centre[sl]
+        for g in h.generators:
+            t = mixture.corner(theta, g)
+            for o in h.generators:
+                if o != g:
+                    t[h.blocks[o]] = h.centre[h.blocks[o]]
             q = h.support(t)
             ok &= q is None or q['ok']
         return ok
@@ -420,7 +425,7 @@ def main():
               + (', or the bootstrap sd of the band is more than a third of it' if B else '')
               + '. Quoting it needs a larger sample'
               + (', such as the full reference sample (--reference-file).'
-                 if a.stage == 'MIX17' and not a.reference_file else '.'))
+                 if a.stage in ('MIX17', 'MIX26') and not a.reference_file else '.'))
     if a.out:
         out = dict(nodes=nodes, names=np.array(axes.names(a.stage, head.nt)),
                    observables=np.array(list(obs)), generators=np.array(gens),

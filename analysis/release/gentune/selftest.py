@@ -14,9 +14,10 @@ logit_probe_from_export, and the largest difference between the two as precision
 gap is on the record.
 
 The second stage covers the rest. It reads the example HepMC files in examples/data, a Herwig
-7.3.0 file in HepMC2 and a Sherpa 3.0.4 file in HepMC3, both at the default tunes and made with
-the training cards, and compares what gentune makes of them with expected.npz there: the
-features, and the MIX17 weights for one parameter pair per file. That comparison cannot be
+7.3.0 file in HepMC2, a Sherpa 3.0.4 file and a Pythia 8.317 file in HepMC3, all at the default
+tunes and made with the training cards, and compares what gentune makes of them with
+expected.npz there, and with expected_MIX26.npz: the features, and the MIX17 weights of the
+Sherpa and Herwig files and the MIX26 weights of all three for one parameter pair per file. That comparison cannot be
 exact, for a reason worth knowing. The thrust axis comes from the sign iteration the heads were
 trained with, and in an event where two candidate axes are nearly tied, a difference in the
 last bit of one dot product, from another CPU or another numpy, can send the iteration to the
@@ -62,9 +63,10 @@ AXIS_FREE = [0, 3, 4, 5]      # z, log10 mass, baryon number, charge
 
 
 def _label(tag, kind):
-    """What a stage is, in the README's words: its generator, or the two-generator mixture."""
+    """What a stage is, in the README's words: its generator, or the two- or three-generator
+    mixture."""
     if kind in MIXTURE_KINDS:
-        return 'two-generator mixture'
+        return 'three-generator mixture' if kind == 'geometric3' else 'two-generator mixture'
     return axes.GENERATOR.get(tag, 'one generator')
 
 
@@ -87,7 +89,7 @@ def check(tag, models='models'):
     f = np.stack([head.logit(A, t) for t in sb['theta_probe']])
     df = float(np.max(np.abs(f - sb['logit_probe'])))
     with warnings.catch_warnings():
-        # the MIX17 probe pair sits at interior fractions on purpose: it tests the network itself
+        # the probe pair of a mixture sits at interior fractions on purpose: it tests the network itself
         warnings.simplefilter('ignore', GeometricFractionWarning)
         w = head.ratio_weights(A, sb['theta_probe'][-1], sb['theta_probe'][0])
     ok = df < TOL
@@ -111,17 +113,24 @@ def _probe_note(tag, head, probe):
     The weights it summarizes take the first probe point to the last. In a single-generator stage
     that pair moves one weak parameter and N_eff/N stays near one. In MIX17 it moves only the
     fraction of the network, from 0.5 to 0.9, which takes the network's own interpolation between
-    the generators most of the way to Herwig, so a small N_eff/N next to PASS reads like a failure
-    when it is not one. The network is tested there as it stands; the paper's predictions use it
-    at the fractions 0 and 1 only (gentune.mixture)."""
+    the generators most of the way to Herwig, and in MIX26 only the shares, from a third each to
+    Pythia alone, so a small N_eff/N next to PASS reads like a failure when it is not one. The
+    network is tested there as it stands; the paper's predictions use it at the corners only,
+    one generator alone (gentune.mixture)."""
     try:
         nm = axes.names(tag, head.nt)
     except ValueError:
         nm = tuple(f'parameter {i}' for i in range(head.nt))
     d = np.flatnonzero(np.abs(probe[-1] - probe[0]) > 1e-12)
     moves = ' and '.join(f'{nm[i]} {probe[0][i]:.3g} -> {probe[-1][i]:.3g}' for i in d)
-    why = (', the network\'s own interpolation from half Sherpa to mostly Herwig, so a low '
-           'N_eff/N is expected and is not a failure' if [nm[i] for i in d] == ['fraction'] else '')
+    moved = [nm[i] for i in d]
+    why = ''
+    if moved == ['fraction']:
+        why = (', the network\'s own interpolation from half Sherpa to mostly Herwig, so a low '
+               'N_eff/N is expected and is not a failure')
+    elif moved and all(n in axes.FRACTION for n in moved):
+        why = (', from a third of each generator to Pythia alone, so a low N_eff/N is expected '
+               'and is not a failure')
     return f'the probe pair moves only {moves}{why}'
 
 
@@ -141,11 +150,12 @@ def check_beam_photons(tags, models='models'):
     return good
 
 
-def check_examples(models='models', examples=EXAMPLES):
-    """The second stage: the example HepMC files through the whole path, against expected.npz.
+def check_examples(models='models', examples=EXAMPLES, expected='expected.npz'):
+    """The second stage: the example HepMC files through the whole path, against an expected file
+    (expected.npz for MIX17, expected_MIX26.npz for MIX26).
 
     Returns True or False, or None when the files it needs are not there, which is a skip."""
-    ep = os.path.join(examples, 'expected.npz')
+    ep = os.path.join(examples, expected)
     ex = np.load(ep) if os.path.exists(ep) else None
     stage = str(ex['stage']) if ex is not None else 'MIX17'
     hp, tp = f'{models}/{stage}_head.npz', f'{models}/{stage}_trunk.npz'
@@ -233,7 +243,9 @@ def main(argv):
               'passed, so the weights stand, but the observables of gentune.bands are not the '
               'paper\'s with this install.')
         return 1
-    ok2 = check_examples(models, examples)
+    found = sorted(os.path.basename(p) for p in glob.glob(os.path.join(examples, 'expected*.npz')))
+    res = [check_examples(models, examples, e) for e in (found or ['expected.npz'])]
+    ok2 = False if False in res else (True if True in res else None)
     if ok2 is False:
         print(f'\nFAILED: the example HepMC files do not give the stored features and weights. '
               f'The networks passed above, so the difference is in reading the files or in '

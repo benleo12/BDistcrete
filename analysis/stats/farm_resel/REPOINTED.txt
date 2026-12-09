@@ -1,0 +1,19 @@
+repointed to resel/rescore/results (photon-free checkpoint selection):
+p2augK16_C_fac_s0.json
+p2augK16strict_C_fac_s0.json
+p2augK8_B_fac_s0.json
+p2augK8strict_B_fac_s0.json
+p2aug_B_fac_s1.json
+p2aug_B_fac_s2.json
+p2augstrict_B_fac_s1.json
+p2augstrict_B_fac_s2.json
+p2v3K12_E_fac_s0.json
+p2v3K12strict_E_fac_s0.json
+p2v3K16_E_fac_s0.json
+p2v3K16strict_E_fac_s0.json
+p2v3K32_E_fac_s0.json
+p2v3K32strict_E_fac_s0.json
+p2v3K45_E_fac_s0.json
+p2v3K45strict_E_fac_s0.json
+p2v3full_E_fac_s0.json
+p2v3fullstrict_E_fac_s0.json

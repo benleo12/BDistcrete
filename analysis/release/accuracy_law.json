@@ -7,68 +7,68 @@
  "stages": {
   "E": {
    "n_points": 96,
-   "floor_percent": 0.12045342793405832,
-   "slope_percent_per_sigma": -0.0009555275580846512,
-   "robust_scatter_percent": 0.07172534397635941,
+   "floor_percent": 0.13960402557920618,
+   "slope_percent_per_sigma": -0.0008394770172265144,
+   "robust_scatter_percent": 0.08111796121024764,
    "displacement_range": [
     0.8746646906512724,
     122.7571599414444
    ],
    "expected_at": {
-    "0": 0.12045342793405832,
-    "10": 0.1108981523532118,
-    "20": 0.1013428767723653,
-    "30": 0.09178760119151878,
-    "50": 0.07267705002982576
+    "0": 0.13960402557920618,
+    "10": 0.13120925540694103,
+    "20": 0.12281448523467589,
+    "30": 0.11441971506241075,
+    "50": 0.09763017471788046
    },
    "outliers": [
-    {
-     "run": 7219,
-     "observable": "1_minus_thrust",
-     "displacement_sigma": 4.866631668068932,
-     "error_percent": 0.6051401588151537,
-     "predicted_percent": 0.11580322726017098,
-     "excess_scatter_units": 6.822371346399783
-    },
-    {
-     "run": 7219,
-     "observable": "rho_heavy",
-     "displacement_sigma": 0.8746646906512724,
-     "error_percent": 0.573267049321677,
-     "predicted_percent": 0.11961766171805745,
-     "excess_scatter_units": 6.324812994318186
-    },
     {
      "run": 7212,
      "observable": "1_minus_thrust",
      "displacement_sigma": 16.371837307002075,
-     "error_percent": 0.4854282692824636,
-     "predicted_percent": 0.10480968621073944,
-     "excess_scatter_units": 5.306612167620633
-    },
-    {
-     "run": 7217,
-     "observable": "1_minus_thrust",
-     "displacement_sigma": 8.902100505182327,
-     "error_percent": 0.4400024935216279,
-     "predicted_percent": 0.11194722557651732,
-     "excess_scatter_units": 4.573770577569307
-    },
-    {
-     "run": 7219,
-     "observable": "B_total",
-     "displacement_sigma": 5.061469835069183,
-     "error_percent": 0.3794892766956629,
-     "predicted_percent": 0.11561705402223554,
-     "excess_scatter_units": 3.6789258586253606
+     "error_percent": 0.6686586967643624,
+     "predicted_percent": 0.1258602444302063,
+     "excess_scatter_units": 6.6914705970887285
     },
     {
      "run": 7212,
      "observable": "rho_heavy",
      "displacement_sigma": 4.936406934096063,
-     "error_percent": 0.3572856445964557,
-     "predicted_percent": 0.11573655507060937,
-     "excess_scatter_units": 3.367695100987743
+     "error_percent": 0.4919172883962339,
+     "predicted_percent": 0.13546002541035493,
+     "excess_scatter_units": 4.39430747109122
+    },
+    {
+     "run": 7212,
+     "observable": "B_total",
+     "displacement_sigma": 18.33944372765222,
+     "error_percent": 0.4141812109395908,
+     "predicted_percent": 0.12420848406112318,
+     "excess_scatter_units": 3.5747043262945737
+    },
+    {
+     "run": 7200,
+     "observable": "1_minus_thrust",
+     "displacement_sigma": 29.646143987769292,
+     "error_percent": 0.4016667491609252,
+     "predicted_percent": 0.11471676905208585,
+     "excess_scatter_units": 3.5374407323317802
+    },
+    {
+     "run": 7219,
+     "observable": "1_minus_thrust",
+     "displacement_sigma": 4.866631668068932,
+     "error_percent": 0.3889827428056951,
+     "predicted_percent": 0.13551860014255557,
+     "excess_scatter_units": 3.124636503205401
+    },
+    {
+     "run": 7219,
+     "observable": "rho_heavy",
+     "displacement_sigma": 0.8746646906512724,
+     "error_percent": 0.389343953530391,
+     "predicted_percent": 0.13886976467362488,
+     "excess_scatter_units": 3.0877771719085523
     }
    ]
   },

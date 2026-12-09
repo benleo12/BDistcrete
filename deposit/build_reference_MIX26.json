@@ -1,0 +1,77 @@
+{
+ "built": "2026-12-08T23:11:38+00:00",
+ "build_script": "tools_build_reference_g3.py",
+ "build_script_sha256": "9733e9bf35f058bb5e97f0127dbcc4a610c3bc4d95a53571467b1ced1eec24e0",
+ "outputs": {
+  "reference_MIX26.npz": {
+   "bytes": 1405945988,
+   "sha256": "1e912e4a1a32b473bfa36de04bde599a6fadecc6f13aadf2083b18dec12c7f5b"
+  }
+ },
+ "sources": {
+  "output/models/MIXG3X9s0_cond.npz": "156449c0dc2440be1b0d0c6f6dcfd1cb0d556554eeed52e53e230bf6222ef8d0",
+  "output/models/MIXG3X9s0_ref.npz": "53d4fc59c009ccf44c8ada650b94227f65451f2fd557c093c18baf748c32151a",
+  "data_g3_nb/meta.json": "6692e8954f55908b1701752b441e707653b83d74cf40d8a325907a2edc4610b5"
+ },
+ "release": {
+  "head": "models/MIX26_head.npz",
+  "head_sha256": "c7de597cf21ce4fc069766ad06a2221e5fdbb825eea59b836a310b792441c0a5",
+  "trunk": "models/MIX26_trunk.npz",
+  "trunk_sha256": "293f4aaa88264b57adf68c5fee6b9e61d01040f50d8162a812987de28c4c7082",
+  "export": "G3X9s0"
+ },
+ "numpy": "2.2.4",
+ "python": "3.12.9",
+ "checks": {
+  "provenance": {
+   "head_equals_export_but_AE": true,
+   "added_keys": [
+    "n_reference_events",
+    "theta_train"
+   ],
+   "N": 1724760,
+   "observables_equal_bundle": true,
+   "nch_recomputed": true
+  },
+  "runs": {
+   "n": 1080,
+   "sherpa": 352,
+   "herwig": 368,
+   "pythia": 360,
+   "nper": 1597
+  },
+  "order": {
+   "replayed": [
+    {
+     "run": 7000,
+     "generator": "sherpa",
+     "position": 0,
+     "n_run": 80000
+    },
+    {
+     "run": 8000,
+     "generator": "herwig",
+     "position": 96,
+     "n_run": 80000
+    },
+    {
+     "run": 40000,
+     "generator": "pythia",
+     "position": 720,
+     "n_run": 80000
+    }
+   ]
+  },
+  "trunk": {
+   "events": 8640,
+   "max_dA_over_sd": 0.00017662967946992749,
+   "shifted_by_one": 24.94788116537036,
+   "feature_precision": "float16"
+  },
+  "logits": {
+   "checksum_max_abs": 7.419254022256183e-07,
+   "selftest_max_abs": 0.0
+  }
+ },
+ "seconds": 83
+}

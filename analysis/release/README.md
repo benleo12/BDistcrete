@@ -31,7 +31,7 @@ cd analysis/release && python -m gentune.selftest models
 numpy is the only dependency (`pyproject.toml`: Python 3.9 or later, numpy 2.0 or later; 2.0 is the
 oldest numpy the release was tested with). The clone downloads about 2.3 GB, most of it the paper's
 two reference samples (What is here, below), and takes about 4.7 GB on disk.
-The self-test takes about 15 seconds on a MacBook Pro with an Apple M3 Max (14 cores, 36 GB) and
+The self-test takes about 4 seconds on a MacBook Pro with an Apple M3 Max (14 cores, 36 GB) and
 numpy 2.5.5. Every command below runs from `analysis/release`, and the scripts in `examples/` import
 `gentune` from the folder next to them, so nothing else needs installing. If the self-test does not
 print PASS for the stage you intend to use, stop.
@@ -487,7 +487,8 @@ python examples/reproduce_paper.py --stage MIX17 --reference reference_MIX17.npz
 It prints the largest relative difference of each comparison and PASS or FAIL against `--tol`, 1e-6
 by default. `--points 0` checks the central predictions and their learning,
 statistical and theory components; the complete generator band requires all 2000
-points. The current targets impose conditional moments first, then set the window
+points. On the MacBook named in Start here, `MIX26` takes about a minute with `--points 0` and about
+2.6 hours with all 2000 points, with about 6.5 GB of memory in both. The current targets impose conditional moments first, then set the window
 fraction to the calculated rate. Every theory variation changes both together.
 The old `targets_thrust_nlo.npz` remains available for the archived shape-only
 prescription; it does not reproduce the current post-imposition numbers.

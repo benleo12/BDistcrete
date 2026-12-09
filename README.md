@@ -34,7 +34,7 @@ cd analysis/release && python -m gentune.selftest models
 ```
 
 The clone downloads about 2.3 GB, most of it the paper's two reference samples in `deposit/`
-(Data, below), and takes about 4.7 GB on disk. The self-test takes about 15 seconds on a MacBook
+(Data, below), and takes about 4.7 GB on disk. The self-test takes about 4 seconds on a MacBook
 Pro with an Apple M3 Max (14 cores, 36 GB) and numpy 2.5.5. It must print PASS for every stage. [`analysis/release/README.md`](analysis/release/README.md) goes on from there: how to
 weight a sample of your own, the generator and learning bands, how to impose a calculation, and
 `examples/reproduce_paper.py`, which checks the paper's central predictions and bands on the

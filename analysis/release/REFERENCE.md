@@ -136,7 +136,7 @@ calculation, and why `c` has to be the moments of one distribution.
 With numpy and `gentune` alone, from `analysis/release`:
 
 ```bash
-python examples/reproduce_paper.py --reference reference_MIX17.npz --targets targets_thrust_rate_shape.npz
+python examples/reproduce_paper.py --stage MIX17 --reference reference_MIX17.npz --targets targets_thrust_rate_shape.npz
 python examples/generator_band.py --stage MIX17 --reference-file reference_MIX17.npz --bins paper --targets targets_thrust_rate_shape.npz
 python examples/learning_band.py  --stage MIX17 --reference-file reference_MIX17.npz --bins paper --targets targets_thrust_rate_shape.npz
 ```

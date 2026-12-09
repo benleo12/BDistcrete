@@ -1,0 +1,175 @@
+{
+ "rule_version": 3,
+ "beam_photons_md5": "ea7f82ed77c067ee727114a72d038d93",
+ "written": "2026-11-06T16:28:58-05:00",
+ "bundles": {
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/maxent_code/output/models/MIXGEOV3S9_ref_v2_slim.npz": {
+   "sha256": "15e7d1f7ea4f47ea8d4a90fece43060eefd100ca5ab914daa5eafb6b6e521b4c",
+   "beam_photons_md5": "ea7f82ed77c067ee727114a72d038d93",
+   "rule_version": 3,
+   "kind": "slim"
+  },
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/maxent_code/output/models/MIXGEOV3S9_ref.npz": {
+   "sha256": "78d69bd35dcbab370f8d7d11baf50226cc7f3f3e4330aa9a4e5189a78d7255a9",
+   "beam_photons_md5": "ea7f82ed77c067ee727114a72d038d93",
+   "rule_version": 3,
+   "kind": "ref"
+  },
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/maxent_code/output/wifi_MIXGEOV3S9_basis.npz": {
+   "sha256": "9f5ae33c05cda3cf26c5a8503d10779fde63580f8a3c17fad791cfc3cbf20f18",
+   "beam_photons_md5": "ea7f82ed77c067ee727114a72d038d93",
+   "rule_version": 3,
+   "kind": "wifi"
+  },
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/maxent_code/output/models/MIXGEOV3S9s1_ref_v2_slim.npz": {
+   "sha256": "15e7d1f7ea4f47ea8d4a90fece43060eefd100ca5ab914daa5eafb6b6e521b4c",
+   "beam_photons_md5": "ea7f82ed77c067ee727114a72d038d93",
+   "rule_version": 3,
+   "kind": "slim"
+  },
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/maxent_code/output/models/MIXGEOV3S9s1_ref.npz": {
+   "sha256": "78d69bd35dcbab370f8d7d11baf50226cc7f3f3e4330aa9a4e5189a78d7255a9",
+   "beam_photons_md5": "ea7f82ed77c067ee727114a72d038d93",
+   "rule_version": 3,
+   "kind": "ref"
+  },
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/maxent_code/output/wifi_MIXGEOV3S9s1_basis.npz": {
+   "sha256": "8c8cc3694a72878c6b9b8da7f5f7ab5fb5fed3afceac40babf67063ab1fe2b12",
+   "beam_photons_md5": "ea7f82ed77c067ee727114a72d038d93",
+   "rule_version": 3,
+   "kind": "wifi"
+  },
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/maxent_code/output/models/MIXGEOV3S9s2_ref_v2_slim.npz": {
+   "sha256": "15e7d1f7ea4f47ea8d4a90fece43060eefd100ca5ab914daa5eafb6b6e521b4c",
+   "beam_photons_md5": "ea7f82ed77c067ee727114a72d038d93",
+   "rule_version": 3,
+   "kind": "slim"
+  },
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/maxent_code/output/models/MIXGEOV3S9s2_ref.npz": {
+   "sha256": "78d69bd35dcbab370f8d7d11baf50226cc7f3f3e4330aa9a4e5189a78d7255a9",
+   "beam_photons_md5": "ea7f82ed77c067ee727114a72d038d93",
+   "rule_version": 3,
+   "kind": "ref"
+  },
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/maxent_code/output/wifi_MIXGEOV3S9s2_basis.npz": {
+   "sha256": "d8d9332e92928481b00331bb49fa6dc189124bc3b8d8baec803edadd61cf8d0e",
+   "beam_photons_md5": "ea7f82ed77c067ee727114a72d038d93",
+   "rule_version": 3,
+   "kind": "wifi"
+  },
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/maxent_code/output/models/MIXGEOV3E20S9_ref_v2_slim.npz": {
+   "sha256": "068f313cbfca82d1436af7c2847a97d4bc65980dc9d95551cf2066a20585562e",
+   "beam_photons_md5": "ea7f82ed77c067ee727114a72d038d93",
+   "rule_version": 3,
+   "kind": "slim"
+  },
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/maxent_code/output/models/MIXGEOV3E20S9_ref.npz": {
+   "sha256": "488ab7eefc1d9972eebbfc7d1e864ead78300033841463928204a9636271875b",
+   "beam_photons_md5": "ea7f82ed77c067ee727114a72d038d93",
+   "rule_version": 3,
+   "kind": "ref"
+  },
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/maxent_code/output/models/MIXGEOV3E160S9_ref_v2_slim.npz": {
+   "sha256": "0562afe0b71721663c7cf81ad9ddc83923b400f64c17f59c22fdebc2200a3e87",
+   "beam_photons_md5": "ea7f82ed77c067ee727114a72d038d93",
+   "rule_version": 3,
+   "kind": "slim"
+  },
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/maxent_code/output/models/MIXGEOV3E160S9_ref.npz": {
+   "sha256": "aa008f727294dcf782f6914921b01be33d4502d59d705e7b493b4b5a407be785",
+   "beam_photons_md5": "ea7f82ed77c067ee727114a72d038d93",
+   "rule_version": 3,
+   "kind": "ref"
+  },
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/maxent_code/output/models/MIXGEOV3E320S9_ref_v2_slim.npz": {
+   "sha256": "5f19e8feb47fa9327e2d599965d735136c710b8cdc06bd984b15f79868883624",
+   "beam_photons_md5": "ea7f82ed77c067ee727114a72d038d93",
+   "rule_version": 3,
+   "kind": "slim"
+  },
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/maxent_code/output/models/MIXGEOV3E320S9_ref.npz": {
+   "sha256": "5b4a11c086dbafc84dd6a058cd58c9fc83cbb16f1319e6d74fffdee2b522f034",
+   "beam_photons_md5": "ea7f82ed77c067ee727114a72d038d93",
+   "rule_version": 3,
+   "kind": "ref"
+  },
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/maxent_code/output/models/MIXGEOV3S27F_ref_v2_slim.npz": {
+   "sha256": "15e7d1f7ea4f47ea8d4a90fece43060eefd100ca5ab914daa5eafb6b6e521b4c",
+   "beam_photons_md5": "ea7f82ed77c067ee727114a72d038d93",
+   "rule_version": 3,
+   "kind": "slim"
+  },
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/maxent_code/output/models/MIXGEOV3S27F_ref.npz": {
+   "sha256": "78d69bd35dcbab370f8d7d11baf50226cc7f3f3e4330aa9a4e5189a78d7255a9",
+   "beam_photons_md5": "ea7f82ed77c067ee727114a72d038d93",
+   "rule_version": 3,
+   "kind": "ref"
+  },
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/maxent_code/output/models/MIXGEOV3M8S9_ref_v2_slim.npz": {
+   "sha256": "15e7d1f7ea4f47ea8d4a90fece43060eefd100ca5ab914daa5eafb6b6e521b4c",
+   "beam_photons_md5": "ea7f82ed77c067ee727114a72d038d93",
+   "rule_version": 3,
+   "kind": "slim"
+  },
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/maxent_code/output/models/MIXGEOV3M8S9_ref.npz": {
+   "sha256": "78d69bd35dcbab370f8d7d11baf50226cc7f3f3e4330aa9a4e5189a78d7255a9",
+   "beam_photons_md5": "ea7f82ed77c067ee727114a72d038d93",
+   "rule_version": 3,
+   "kind": "ref"
+  },
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/maxent_code/output/models/MIXGEOV4S9_ref_v2_slim.npz": {
+   "sha256": "98a7486a547852baf1198403eb8a3093120a70bae88ed73e3afdf630f18e59ee",
+   "beam_photons_md5": "ea7f82ed77c067ee727114a72d038d93",
+   "rule_version": 3,
+   "kind": "slim"
+  },
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/maxent_code/output/models/MIXGEOV4S9_ref.npz": {
+   "sha256": "d6a4948c9dff465e68ab8d86c219947efdbdef6514ede24d53f248d454c7167c",
+   "beam_photons_md5": "ea7f82ed77c067ee727114a72d038d93",
+   "rule_version": 3,
+   "kind": "ref"
+  },
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/maxent_code/output/models/MIXGEOV4L_ref_v2_slim.npz": {
+   "sha256": "98a7486a547852baf1198403eb8a3093120a70bae88ed73e3afdf630f18e59ee",
+   "beam_photons_md5": "ea7f82ed77c067ee727114a72d038d93",
+   "rule_version": 3,
+   "kind": "slim"
+  },
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/maxent_code/output/models/MIXGEOV4L_ref.npz": {
+   "sha256": "d6a4948c9dff465e68ab8d86c219947efdbdef6514ede24d53f248d454c7167c",
+   "beam_photons_md5": "ea7f82ed77c067ee727114a72d038d93",
+   "rule_version": 3,
+   "kind": "ref"
+  },
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/maxent_code/output/wifi_MIXGEOV3M8S9_basis.npz": {
+   "sha256": "0ad9454b97ec14136c150b97ed4c8740a7dd07d42bd53879e55e5b03cb91361d",
+   "beam_photons_md5": "ea7f82ed77c067ee727114a72d038d93",
+   "rule_version": 3,
+   "kind": "wifi"
+  },
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/maxent_code/output/models/C_P2augfullfac0_ref.npz": {
+   "sha256": "d8a81e1d2eb7755065dd30a0d8ec3d9451ad9eaaf4a83631f8253646762b30ce",
+   "beam_photons_md5": "ea7f82ed77c067ee727114a72d038d93",
+   "rule_version": 3,
+   "kind": "stageC"
+  },
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/maxent_code/output/models/E_P2v3fullfac0_ref.npz": {
+   "sha256": "dee5b90899966b12db42c47c577a22b3e36d76081f2adcbfcdb1e0336a984335",
+   "beam_photons_md5": "ea7f82ed77c067ee727114a72d038d93",
+   "rule_version": 3,
+   "kind": "stageE"
+  },
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/maxent_code/output/models/F_P2v3fullfac0_ref.npz": {
+   "sha256": "b92c7cf0ef18e119fa96ac81f750b41dec06ad4a65676d0d6e27823f7111bb42",
+   "beam_photons_md5": "ea7f82ed77c067ee727114a72d038d93",
+   "rule_version": 3,
+   "kind": "stageF"
+  },
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/release_ref/reference_MIX17.npz": {
+   "sha256": "1f35c679c118a242961915f4a4d0d914deea2eee4b0245b465c583498ce1a94b",
+   "beam_photons_md5": "ea7f82ed77c067ee727114a72d038d93",
+   "rule_version": 3,
+   "kind": "release_ref"
+  }
+ }
+}

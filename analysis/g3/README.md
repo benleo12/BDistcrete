@@ -35,7 +35,7 @@ cluster's outputs, with `analysis/phase2tools/make_numbers_g3.py` and `analysis/
 - **Data sets.** `build_p.sbatch` runs `make_dataset_g3.py`: `data_p_nb` (Pythia alone),
   `data_g3_nb` (the 1080 training runs of the three generators and the 72 held-out runs) and
   `data_g3_f320_nb` (the same held-out points with 320,000 fresh events each, the strict test).
-- **Training and scoring.** `train_p.sbatch` trains one network with the recipe of Table 1 and
+- **Training and scoring.** `train_p.sbatch` trains one network with the recipe of Table 2 and
   scores it on the standard and the strict test; `MODE=g3` is the three-generator mixture. It runs
   `r2_ladder.py` and `stage_mixture.py`, copies of `analysis/r2_ladder.py` and
   `analysis/stage_mixture.py` with the three-generator head (`geometric3`) and Pythia's stage
@@ -62,7 +62,7 @@ paper's Dirichlet prior on the shares, and the draws.
   and the moment checks (`review_g.py`). `chain_env.sbatch`: one box of App. C (`envelope_g.py`).
   `export_ref.sbatch` (`export_ref_g3.py`) builds a larger reference for an export trained on a
   smaller one; G3X9s0 was trained on its own 1597 events per run and needs none.
-- `g3_closure.py`: the closure of the three trainings in the conventions of Table 1, written to
+- `g3_closure.py`: the closure of the three trainings in the conventions of Table 2, written to
   `inputs/g3_closure.json`; its check on the published two-generator mixture reproduces
   `numbers.tex`. `check_g3.py`: checks of a finished chain (the 2000 points are the draws of the
   full box, the mixture at the centre of the triangle is the average of the generators, the
@@ -92,7 +92,7 @@ changes add `MIX26` and leave the two-generator code as it was (`examples/reprod
 the copy of `analysis/mixture_cfg.py` that reads a three-generator data set.
 `analysis/release/tools_build_reference_g3.py` (`build_ref.sbatch`) builds the deposit
 `reference_MIX26.npz`. `stage_table_g3.py` (`stage_table_g3.sbatch`) measures the closure of
-`MIX26` at the 72 held-out points and its float16 gap, for `analysis/release/STAGES.md`.
+`MIX26` at the 72 held-out points and its float32 gap, for `analysis/release/STAGES.md`.
 `make_paper_numbers_g3.py` writes `analysis/release/examples/paper_numbers_MIX26.json`, the
 paper's numbers that `reproduce_paper.py --stage MIX26` compares with, from the rate-and-shape output
 that `app/finish_g3.sh` fetched. `pyex_run.sbatch` made the Pythia example file of

@@ -3,16 +3,17 @@
 
     python figs_r8.py coverage window obs   # replot existing result files
 
-Current manuscript mapping: map (Fig. 3), coverage (4), kscan (5), cost (6),
-toy (9, App. B), aleph (10, App. D), bands (13, App. F) and obs (14, App. F).
-rate_matching_outputs.py makes the current rate-and-shape data comparison
-(Fig. 8), bands and budget, reusing the renderers here. Figure 7 is made by
-plot_before_after_distributions.py; Figures 11--12 by plot_envelope.py.
+Current manuscript mapping: map (Fig. 3), coverage (4), kscan (5), cost (6) and
+toy (10, App. A.5.1). The paper's Figs. 7 to 9 and 11 to 14 are the three-generator
+versions that figs_g3.py draws with these renderers (docs/REPRODUCE.md, Three
+generators). aleph, bands and obs here, rate_matching_outputs.py,
+plot_before_after_distributions.py and plot_envelope.py draw the two-generator
+versions of the same figures.
 The old window command retains the archived conditional-shape and fraction
 plots; neither is a current manuscript figure.
-The kscan panel uses scan_strict, with 200,000 comparison events per parameter
-point. The map uses its distinct 40,000-event off-grid tests, and coverage uses
-all 400,000 events per held-out point for observable means.
+The kscan panel uses scan_strict, with 160,000 fresh comparison events per
+parameter point. The map uses its distinct 40,000-event off-grid tests, and
+coverage uses all 320,000 fresh events per held-out point for observable means.
 
 TW = 5.95 inches is the JHEP text width. Labels, ticks and legends are set at
 their printed size. R8_OUT sets the destination (default output). XP_NULL sets

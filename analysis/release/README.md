@@ -1,7 +1,7 @@
 # Continuous generator-parameter reweighting
 
-This is the released code and trained networks of *Combined Uncertainties from Event Generators
-and Precision QCD* (Assi and Thaler). It answers one question, per event, without running a
+This is the released code and trained networks of *Beyond Discrete Variations: Factorized
+Reweighting for Event Generator Uncertainties* (Assi and Thaler). It answers one question, per event, without running a
 generator:
 
 > I have an event sample from Sherpa, Herwig or Pythia. What weights turn it into the sample I would
@@ -29,10 +29,10 @@ cd analysis/release && python -m gentune.selftest models
 ```
 
 numpy is the only dependency (`pyproject.toml`: Python 3.9 or later, numpy 2.0 or later; 2.0 is the
-oldest numpy the release was tested with). The clone downloads about 1 GB, most of it the paper's
-reference sample (What is here, below), and takes about 2000 MB on disk.
-The self-test takes 3 seconds on a MacBook Pro with an Apple M3 Max (14 cores, 36 GB) and numpy
-2.5.4. Every command below runs from `analysis/release`, and the scripts in `examples/` import
+oldest numpy the release was tested with). The clone downloads about 2.3 GB, most of it the paper's
+two reference samples (What is here, below), and takes about 4.7 GB on disk.
+The self-test takes about 15 seconds on a MacBook Pro with an Apple M3 Max (14 cores, 36 GB) and
+numpy 2.5.5. Every command below runs from `analysis/release`, and the scripts in `examples/` import
 `gentune` from the folder next to them, so nothing else needs installing. If the self-test does not
 print PASS for the stage you intend to use, stop.
 
@@ -814,7 +814,7 @@ point with an effective sample fraction of 0.12. The six
 observables leave out the photons radiated by the beams, as everywhere in the paper. The 48
 held-out points of `MIX17` are the 24 of each generator, at the fraction 0 or 1, where the head is
 one generator alone, so its closure does not depend on how the predictions are mixed. The paper's
-closure widths of these models are in its Table 1, as the mean and standard deviation over three
+closure widths of these models are in its Table 2, as the mean and standard deviation over three
 ensembles.
 
 A single worst-case percentage is a bad way to state this, because it is set by one point and

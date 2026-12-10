@@ -15,6 +15,8 @@ C=${SYM:-symmetry-direct}:/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/app
 mkdir -p $T/rate_shape $T/inputs
 rsync -a $C/output/$OTAG/ $T/
 rsync -a $C/output/wifi_${TAG}_fit.npz $C/output/wifi_${TAG}_fit.json $C/inputs/factors_g3.json $C/inputs/g3_closure.json $T/inputs/
+rsync -a $C/output/wifi_coverage_${TAG%?}0.json $C/output/wifi_coverage_${TAG%?}1.json $C/output/wifi_coverage_${TAG%?}2.json \
+  $C/val_g2/wifi_coverage_MIX17.json $T/inputs/
 cp $T/review_$TAG.tex $T/review_$TAG.json $T/rate_shape/
 cd $APP
 python3 -B rate_shape_outputs_g.py --input $T/rate_shape --tag $TAG --data $AN/output/three_bands_MIXGEOV3S9_lin.npz \

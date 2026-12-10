@@ -233,7 +233,56 @@
    "strange": 1.02727783953053
   }
  },
+ "coverage_g3": {
+  "tags": [
+   "G3X9s0",
+   "G3X9s1",
+   "G3X9s2"
+  ],
+  "n_points": [
+   72,
+   72,
+   72
+  ],
+  "z_without": [
+   1.876908382124648,
+   3.590973328586559
+  ],
+  "z_with": [
+   0.3951742677951329,
+   0.9496297274133124
+  ],
+  "rel_error_percent": [
+   0.24505592327106074,
+   0.6696278404582378
+  ],
+  "per_generator_z_with_max": {
+   "sherpa": 0.7400095179085737,
+   "herwig": 0.9291267945355824,
+   "pythia": 1.234961636336243
+  },
+  "beyond_two_with": {
+   "sherpa": 1,
+   "herwig": 9,
+   "pythia": 7
+  },
+  "rms_above_one": [
+   [
+    "pythia",
+    "nch",
+    1
+   ]
+  ],
+  "two_generator_check": {
+   "pred": 7.099081820718233e-09,
+   "learn": 0.0003798575568245478,
+   "stat_pred": 1.2944540112891688e-08,
+   "z_without": 1.5364561076343566e-05,
+   "z_with": 0.0003513790640571379
+  }
+ },
  "inputs": [
+  "/Users/user/BDistcrete/analysis/g3/app/inputs/review_numbers_published.tex",
   "/Users/user/BDistcrete/analysis/output/calc_bins_nlo_point.json",
   "/Users/user/BDistcrete/analysis/output/calc_vs_delphi_MIXGEOV3S9_lin.json",
   "/Users/user/BDistcrete/analysis/output_g3_G3X9s0N6000/G3X9s0N6000/envelope_test_G3X9s0_full_herwig_lin.json",
@@ -249,10 +298,13 @@
   "/Users/user/BDistcrete/analysis/output_g3_G3X9s0N6000/G3X9s0N6000/envelope_test_G3X9s0_tune_pythia_lin.json",
   "/Users/user/BDistcrete/analysis/output_g3_G3X9s0N6000/G3X9s0N6000/envelope_test_G3X9s0_tune_sherpa_lin.json",
   "/Users/user/BDistcrete/analysis/output_g3_G3X9s0N6000/G3X9s0N6000/inputs/g3_closure.json",
+  "/Users/user/BDistcrete/analysis/output_g3_G3X9s0N6000/G3X9s0N6000/inputs/wifi_coverage_G3X9s0.json",
+  "/Users/user/BDistcrete/analysis/output_g3_G3X9s0N6000/G3X9s0N6000/inputs/wifi_coverage_G3X9s1.json",
+  "/Users/user/BDistcrete/analysis/output_g3_G3X9s0N6000/G3X9s0N6000/inputs/wifi_coverage_G3X9s2.json",
+  "/Users/user/BDistcrete/analysis/output_g3_G3X9s0N6000/G3X9s0N6000/inputs/wifi_coverage_MIX17.json",
   "/Users/user/BDistcrete/analysis/output_g3_G3X9s0N6000/G3X9s0N6000/rate_shape/rate_numbers.tex",
   "/Users/user/BDistcrete/analysis/output_g3_G3X9s0N6000/G3X9s0N6000/rate_shape/review_G3X9s0.tex",
   "/Users/user/BDistcrete/analysis/output_g3_G3X9s0N6000/G3X9s0N6000/rate_shape/three_bands_G3X9s0_lin.json",
-  "/Users/user/BDistcrete/analysis/output_g3_G3X9s0N6000/G3X9s0N6000/rate_shape/three_bands_G3X9s0_lin.npz",
-  "/Users/user/BDistcrete/analysis/output_g3_G3X9s0N6000/review_numbers_published.tex"
+  "/Users/user/BDistcrete/analysis/output_g3_G3X9s0N6000/G3X9s0N6000/rate_shape/three_bands_G3X9s0_lin.npz"
  ]
 }

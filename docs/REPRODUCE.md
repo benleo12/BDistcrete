@@ -836,7 +836,13 @@ Each job trains, exports `run/output/models/MIXG3X9s<k>_*` and scores the networ
 test, `run/output/score_G3X9s<k>_strict.json`. On the cluster, `python3 app/g3_closure.py` turns
 these into `app/inputs/g3_closure.json`, the closure sentences at the start of Sec. 4
 (`\AccThreeMix*`, `\ThreeMix*PointsStrict`); its check on the two-generator files reproduces
-`numbers.tex`.
+`numbers.tex`. Once `app/wifi.sbatch` (below) has fitted the learning band of each training,
+`sbatch --array=0-3 app/cov_g3.sbatch` repeats the test of Sec. 3.5 on the same held-out points with
+all 320,000 events of each (`app/wifi_coverage_g3.py`, `app/output/wifi_coverage_G3X9s<k>.json`), the
+sentences on the learning band at the start of Sec. 4 (`\CovThree*`). Its fourth element runs the
+same code on the released `MIX17` files and must reproduce the paper's
+`wifi_coverage_MIXGEOV3S9.json` (`app/val_g2/wifi_coverage_MIX17.json`: the means to 7e-9 and the
+pulls with the band to 4e-4, the published band having been computed in single precision).
 
 **The application (data).** `app/submit_g3x.sh` is the submission of the paper's chain, run from
 `$P`:

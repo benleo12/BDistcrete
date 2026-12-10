@@ -298,6 +298,42 @@ if need(fcl, 'the closure of the three-generator mixture (app/g3_closure.py)'):
         textmacro(f'ThreeMix{g}PointsStrict', f"{g3['per_gen'][g]:.2f}")
     textmacro('ThreeMixSherpaHerwigPointsStrict', f"{g3['sherpa_herwig']:.3f}")
 
+# ---- the learning band against the held-out runs (opening of Sec. propagate; app/wifi_coverage_g3.py) -----------
+# Sec. 3.5's test (make_numbers.py's \Cov*) for the three trainings of the three-generator mixture, on all 320,000
+# fresh events of each of the 72 held-out points: the rms over the points of the pulls of the five means without and
+# with the learning band, and of their relative errors, each range over the five observables and three trainings;
+# per generator the largest rms with the band. The text says that only one rms per generator and observable exceeds
+# one, Pythia's charged multiplicity in one training; that is checked. wifi_coverage_MIX17.json, the same code on the
+# released two-generator inputs, must give the published wifi_coverage_MIXGEOV3S9.json.
+COV3 = os.environ.get('COVERAGE_TAGS_G3', ' '.join(f'{THREE_TAG[:-1]}{k}' for k in range(3))).split()
+fcv = [f'{ENV}/inputs/wifi_coverage_{t}.json' for t in COV3]
+fck = f'{ENV}/inputs/wifi_coverage_MIX17.json'
+if all([need(f, 'the learning-band coverage of the three-generator mixture (app/wifi_coverage_g3.py)') for f in fcv]) \
+        and need(fck, 'its two-generator check (app/wifi_coverage_g3.py on MIX17)'):
+    ck = jl(fck)['check']
+    if ck['max_rel_diff']['z_with'] > 1e-3 or ck['max_rel_diff']['pred'] > 1e-6:
+        refuse(fck, f"its two-generator check differs from the published coverage: {ck['max_rel_diff']}")
+    CV = [jl(f) for f in fcv]
+    vals = lambda key: [v[key] for d in CV for v in d['summary'].values()]
+    above = sorted((g, o, k) for k, d in enumerate(CV) for g, s in d['per_generator'].items() for o, v in s.items()
+                   if v['rms_z_with'] > 1)
+    cov = dict(tags=COV3, n_points=[d['n_points'] for d in CV],
+               z_without=[min(vals('rms_z_without')), max(vals('rms_z_without'))],
+               z_with=[min(vals('rms_z_with')), max(vals('rms_z_with'))],
+               rel_error_percent=[100*min(vals('rms_rel_error')), 100*max(vals('rms_rel_error'))],
+               per_generator_z_with_max={g: max(v['rms_z_with'] for d in CV for v in d['per_generator'][g].values())
+                                         for g in CV[0]['per_generator']},
+               beyond_two_with={g: sum(abs(p[o]['z_with']) > 2 for d in CV for p in d['points'] if p['generator'] == g
+                                       for o in d['summary']) for g in CV[0]['per_generator']},
+               rms_above_one=above, two_generator_check=ck['max_rel_diff'])
+    numbers['coverage_g3'] = cov
+    if [(g, o) for g, o, _ in above] != [('pythia', 'nch')]:
+        refuse(fcv[0], f'the text says only Pythia\'s charged multiplicity in one training has an rms above one: {above}')
+    textmacro('CovThreeZWithoutMin', f"{cov['z_without'][0]:.1f}"); textmacro('CovThreeZWithoutMax', f"{cov['z_without'][1]:.1f}")
+    textmacro('CovThreeZWithMin', f"{cov['z_with'][0]:.2f}"); textmacro('CovThreeZWithMax', f"{cov['z_with'][1]:.2f}")
+    textmacro('CovThreeErrMin', f"{cov['rel_error_percent'][0]:.1f}"); textmacro('CovThreeErrMax', f"{cov['rel_error_percent'][1]:.1f}")
+    textmacro('CovThreePythiaZWithMax', f"{cov['per_generator_z_with_max']['pythia']:.2f}")
+
 # ---- every macro of the chapter must be written ---------------------------------------------------------------
 # the macros the chapter uses (Sec. 5, Apps. B and C of main.tex on GitHub, 2026-12-02), plus the Pythia ones
 EXPECTED = set("""
@@ -315,6 +351,7 @@ CalcBmassMax CalcBmassMin CalcRefitAlphaZero CalcRefitAlphas LowBinHerwig LowBin
 LowBinSherpaRivet MomResidAfter MomResidHerwigBefore MomResidSherpaBefore MomSetChangeMax
 EnvPythiaSd EnvPythiaFullSd RateMaxWeightPythia RatePythiaBeforeDevMax MomResidPythiaBefore
 AccThreeMixFacStrict AccThreeMixFacStrictSd AccThreeMixUniStrict ThreeMixPythiaPointsStrict ThreeMixSherpaHerwigPointsStrict
+CovThreeZWithoutMin CovThreeZWithoutMax CovThreeZWithMin CovThreeZWithMax CovThreeErrMin CovThreeErrMax CovThreePythiaZWithMax
 """.split())
 written = {re.match(r'\\newcommand\{\\([A-Za-z]+)\}', m).group(1) for m in macros}
 missing = sorted(EXPECTED - written)

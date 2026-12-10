@@ -64,7 +64,9 @@ paper's Dirichlet prior on the shares, and the draws.
   smaller one; G3X9s0 was trained on its own 1597 events per run and needs none.
 - `g3_closure.py`: the closure of the three trainings in the conventions of Table 2, written to
   `inputs/g3_closure.json`; its check on the published two-generator mixture reproduces
-  `numbers.tex`. `check_g3.py`: checks of a finished chain (the 2000 points are the draws of the
+  `numbers.tex`. `cov_g3.sbatch` (`wifi_coverage_g3.py`): the learning band of the three trainings
+  against the held-out runs, the test of Sec. 3.5, written to `output/wifi_coverage_<TAG>.json`, with
+  a check that reproduces the published two-generator test. `check_g3.py`: checks of a finished chain (the 2000 points are the draws of the
   full box, the mixture at the centre of the triangle is the average of the generators, the
   moments of the prior). `val_g2.sbatch` and `compare_g2.py` run
   this chain on the released `MIX17` files and compare it with the paper's two-generator outputs:

@@ -347,6 +347,52 @@ if all([need(f, 'the learning-band coverage of the three-generator mixture (app/
         textmacro(f'CovThree{g.capitalize()}RmsWith', f'{z:.2f}')
     textmacro('CovThreePythiaWorstPull', f"{cov['pythia_worst_pull'][0]:.1f}")
 
+# ---- Sec. 3 and the appendices at three generators (2026-12-10) -----------------------------------------------
+# The paper has no two-generator mixture any more: every mixture number of Sec. 3 and of the appendices is the
+# three-generator mixture's, and Stage P (Pythia alone) joins Stages D and E. The numbers come from the four parts of
+# lmx_runs/g3sec3 on Symmetry (misc: tables, responses, truncation, selection, reference passes; indep: the
+# independent points; dctr: conventional DCTR, late fusion and the cost; nconv3: the learning-band studies), each a
+# results.json of macro -> {value, source}, copied to ENV_DIR/inputs/g3sec3/<part>/results.json. Where the quantity
+# is the one of make_numbers.py or review_numbers.tex, the name is the same and numbers_g3.tex redefines it; Stage P
+# and the mixture rows have new names. A value this script already wrote must agree.
+S3 = os.environ.get('G3SEC3_DIR', f'{ENV}/inputs/g3sec3')
+S3_PARTS = os.environ.get('G3SEC3_PARTS', 'misc indep dctr nconv3').split()
+S3_RENAME = dict(AccPFacStrict='AccDensePythiaFacStrict', AccPFacStrictSd='AccDensePythiaFacStrictSd',
+                 AccPUniStrict='AccDensePythiaUniStrict', AccPCatStrict='AccDensePythiaCatStrict',
+                 AccPCatStrictSd='AccDensePythiaCatStrictSd', AccMixCatStrict='AccThreeMixCatStrict',
+                 AccMixCatStrictSd='AccThreeMixCatStrictSd', AccMixFacStrict='AccThreeMixFacStrict',
+                 AccMixFacStrictSd='AccThreeMixFacStrictSd')
+S3_GIVEN = {}
+for part in S3_PARTS:
+    f = f'{S3}/{part}/results.json'
+    if not need(f, f'the three-generator numbers of Sec. 3 and the appendices, part {part} (lmx_runs/g3sec3/{part})'):
+        continue
+    for name, m in jl(f)['macros'].items():
+        name = S3_RENAME.get(name, name)
+        if name in S3_GIVEN and S3_GIVEN[name][0] != str(m['value']):
+            refuse(f, f'\\{name} = {m["value"]} here but {S3_GIVEN[name][0]} in part {S3_GIVEN[name][1]}')
+        S3_GIVEN.setdefault(name, (str(m['value']), part))
+have = {re.match(r'\\newcommand\{\\([A-Za-z]+)\}\{(.*)\}$', m, re.S).group(1):
+        re.match(r'\\newcommand\{\\([A-Za-z]+)\}\{(.*)\}$', m, re.S).group(2) for m in macros}
+for name, (value, part) in S3_GIVEN.items():
+    if name in have:
+        if have[name] != value:
+            refuse(f'{S3}/{part}/results.json', f'\\{name} = {value}, but this script computes {have[name]}')
+        continue
+    textmacro(name, value)
+numbers['g3sec3'] = {name: dict(value=v, part=p) for name, (v, p) in S3_GIVEN.items()}
+# Sec. ladder quotes the baryon-count widths of the larger models as the range Stage P to the mixture: the published
+# Stages D and E (G2_NUMBERS, the paper's numbers.tex, copied to ENV_DIR/inputs/numbers_published.tex) must lie
+# inside it.
+fg2 = os.environ.get('G2_NUMBERS', f'{ENV}/inputs/numbers_published.tex')
+if need(fg2, "the paper's numbers.tex (Stages D and E)") and {'ObsDensePythiaNbStrict', 'ObsThreeMixNbStrict'} <= set(S3_GIVEN):
+    READ.add(fg2)
+    g2tex = dict(re.findall(r'\\newcommand\{\\([A-Za-z]+)\}\{([^}]*)\}', open(fg2).read()))
+    lo, hi = float(S3_GIVEN['ObsDensePythiaNbStrict'][0]), float(S3_GIVEN['ObsThreeMixNbStrict'][0])
+    de = [float(g2tex[k]) for k in ('ObsDenseSherpaNbStrict', 'ObsDenseHerwigNbStrict')]
+    if not all(lo <= v <= hi for v in de):
+        refuse(fg2, f'the baryon range {lo}-{hi} (Stage P to the mixture) must hold Stages D and E: {de}')
+
 # ---- every macro of the chapter must be written ---------------------------------------------------------------
 # the macros the chapter uses (Sec. 5, Apps. B and C of main.tex on GitHub, 2026-12-02), plus the Pythia ones
 EXPECTED = set("""
@@ -366,6 +412,12 @@ EnvPythiaSd EnvPythiaFullSd RateMaxWeightPythia RatePythiaBeforeDevMax MomResidP
 AccThreeMixFacStrict AccThreeMixFacStrictSd AccThreeMixUniStrict ThreeMixPythiaPointsStrict ThreeMixSherpaHerwigPointsStrict
 CovThreeZWithoutMin CovThreeZWithoutMax CovThreeZWithMin CovThreeZWithMax CovThreeErrMin CovThreeErrMax CovThreePythiaZWithMax
 CovThreeSherpaRmsWith CovThreeHerwigRmsWith CovThreePythiaRmsWith CovThreePythiaWorstPull
+AccDensePythiaFacStrict AccDensePythiaFacStrictSd AccDensePythiaUniStrict ObsDensePythiaThrustStrict
+ObsDensePythiaMultStrict ObsDensePythiaBtotStrict ObsDensePythiaRhoHStrict ObsDensePythiaNbStrict
+ObsDensePythiaStrangeStrict ObsThreeMixThrustStrict ObsThreeMixMultStrict ObsThreeMixBtotStrict ObsThreeMixRhoHStrict
+ObsThreeMixNbStrict ObsThreeMixStrangeStrict BaryonShiftErrors HerwigShowerShiftRatio WidthBinPercent
+WidthMeanPercentMin WidthMeanPercentMax TruncMaxPercent RefPassesThreeMix RefPassesWide AccFinalFacStrictMin
+AccFinalFacStrictMax AccFinalUniStrictMin AccFinalUniStrictMax
 """.split())
 written = {re.match(r'\\newcommand\{\\([A-Za-z]+)\}', m).group(1) for m in macros}
 missing = sorted(EXPECTED - written)

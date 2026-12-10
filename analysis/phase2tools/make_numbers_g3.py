@@ -326,13 +326,26 @@ if all([need(f, 'the learning-band coverage of the three-generator mixture (app/
                beyond_two_with={g: sum(abs(p[o]['z_with']) > 2 for d in CV for p in d['points'] if p['generator'] == g
                                        for o in d['summary']) for g in CV[0]['per_generator']},
                rms_above_one=above, two_generator_check=ck['max_rel_diff'])
+    # Sec. learncheck and Fig. coverage, per generator: the rms of all its pulls with the band (five observables, three
+    # trainings, 24 points each, as the figure's panels), and the largest single pull of the training and observable
+    # whose rms exceeds one. The text spells out the counts beyond two standard deviations; they are checked.
+    zg = {g: [p[o]['z_with'] for d in CV for p in d['points'] if p['generator'] == g for o in d['summary']]
+          for g in CV[0]['per_generator']}
+    cov['rms_z_with_by_generator'] = {g: float(np.sqrt(np.mean(np.square(z)))) for g, z in zg.items()}
+    (_, o_hi, k_hi), = above
+    cov['pythia_worst_pull'] = max((abs(p[o_hi]['z_with']), p['rid']) for p in CV[k_hi]['points'] if p['generator'] == 'pythia')
     numbers['coverage_g3'] = cov
     if [(g, o) for g, o, _ in above] != [('pythia', 'nch')]:
         refuse(fcv[0], f'the text says only Pythia\'s charged multiplicity in one training has an rms above one: {above}')
+    if cov['beyond_two_with'] != dict(sherpa=1, herwig=9, pythia=7):
+        refuse(fcv[0], f"the text says 17 pulls beyond two: 1 Sherpa, 9 Herwig, 7 Pythia: {cov['beyond_two_with']}")
     textmacro('CovThreeZWithoutMin', f"{cov['z_without'][0]:.1f}"); textmacro('CovThreeZWithoutMax', f"{cov['z_without'][1]:.1f}")
     textmacro('CovThreeZWithMin', f"{cov['z_with'][0]:.2f}"); textmacro('CovThreeZWithMax', f"{cov['z_with'][1]:.2f}")
     textmacro('CovThreeErrMin', f"{cov['rel_error_percent'][0]:.1f}"); textmacro('CovThreeErrMax', f"{cov['rel_error_percent'][1]:.1f}")
     textmacro('CovThreePythiaZWithMax', f"{cov['per_generator_z_with_max']['pythia']:.2f}")
+    for g, z in cov['rms_z_with_by_generator'].items():
+        textmacro(f'CovThree{g.capitalize()}RmsWith', f'{z:.2f}')
+    textmacro('CovThreePythiaWorstPull', f"{cov['pythia_worst_pull'][0]:.1f}")
 
 # ---- every macro of the chapter must be written ---------------------------------------------------------------
 # the macros the chapter uses (Sec. 5, Apps. B and C of main.tex on GitHub, 2026-12-02), plus the Pythia ones
@@ -352,6 +365,7 @@ LowBinSherpaRivet MomResidAfter MomResidHerwigBefore MomResidSherpaBefore MomSet
 EnvPythiaSd EnvPythiaFullSd RateMaxWeightPythia RatePythiaBeforeDevMax MomResidPythiaBefore
 AccThreeMixFacStrict AccThreeMixFacStrictSd AccThreeMixUniStrict ThreeMixPythiaPointsStrict ThreeMixSherpaHerwigPointsStrict
 CovThreeZWithoutMin CovThreeZWithoutMax CovThreeZWithMin CovThreeZWithMax CovThreeErrMin CovThreeErrMax CovThreePythiaZWithMax
+CovThreeSherpaRmsWith CovThreeHerwigRmsWith CovThreePythiaRmsWith CovThreePythiaWorstPull
 """.split())
 written = {re.match(r'\\newcommand\{\\([A-Za-z]+)\}', m).group(1) for m in macros}
 missing = sorted(EXPECTED - written)

@@ -184,7 +184,71 @@ def aleph():
     os.environ['CALC_BINS'] = CALC; F.aleph()
 
 
-FIGS = dict(bands=bands, window=window, obs=obs, before_after=before_after, envelope=envelope, aleph=aleph)
+def coverage():
+    """polish_paper_figures.draw_coverage with a column per generator: the pulls of the reweighted means against the
+    independent runs at the held-out points of every ensemble (COV_IN, the wifi_coverage_<TAG>.json files of
+    g3/app/wifi_coverage_g3.py), without (top) and with (bottom) the learning band."""
+    from polish_paper_figures import export
+    files = (os.environ.get('COV_IN') or sys.exit('figs_g3.py coverage: set COV_IN')).split()
+    points = []
+    for filename in files:
+        points.extend(json.load(open(filename))['points'])
+    gens = [g for g in NAME if any(p['generator'] == g for p in points)]
+    groups = {g: [p for p in points if p['generator'] == g] for g in gens}
+    assert len({len(v) for v in groups.values()}) == 1, {g: len(v) for g, v in groups.items()}
+    obs = [('thrust', r'$\langle1-T\rangle$'), ('B_total', r'$\langle B_{\rm tot}\rangle$'),
+           ('rho_heavy', r'$\langle\rho_H\rangle$'), ('nch', r'$\langle n_{\rm ch}\rangle$'),
+           ('nbaryon', r'$\langle n_{\rm b}\rangle$')]
+    for p in points:
+        for key, _ in obs:
+            v = p[key]; var = v['stat_pred']**2 + v['stat_truth']**2
+            assert np.isclose((v['pred'] - v['truth'])/np.sqrt(var), v['z_without'], rtol=1e-10, atol=1e-10)
+            assert np.isclose((v['pred'] - v['truth'])/np.sqrt(var + v['learn']**2), v['z_with'], rtol=1e-10, atol=1e-10)
+    limits = [np.ceil(max(abs(p[k][z]) for p in points for k, _ in obs) + .65) for z in ('z_without', 'z_with')]
+    fig, axes = plt.subplots(2, len(gens), figsize=(F.TW, 4.55), sharex=True, sharey='row')
+    fig.subplots_adjust(left=.1, right=.99, bottom=.12, top=.93, hspace=.36, wspace=.1)
+    rng = np.random.default_rng(5)
+    record = {'purpose': 'Same residuals, different uncertainty denominators, separated by generator.',
+              'source_files': files, 'panels': {}, 'pooled_rms_by_observable': {}}
+    for row, (z, ylabel, color) in enumerate((
+            ('z_without', r'$\Delta/\sigma_{\rm stat}$', F.BASE_DARK),
+            ('z_with', r'$\Delta/\sqrt{\sigma_{\rm stat}^2+\sigma_{\rm learn}^2}$', F.LEARN_TEXT))):
+        for col, g in enumerate(gens):
+            ax = axes[row, col]
+            ax.axhspan(-1, 1, color=F.BASE, alpha=.10, lw=0)
+            ax.axhline(0, color=F.REF, lw=.65)
+            for y in (-2, 2):
+                ax.axhline(y, color=F.REF, lw=.65, ls=(0, (3, 3)))
+            all_z, per_obs = [], {}
+            for i, (key, _) in enumerate(obs):
+                values = np.array([p[key][z] for p in groups[g]])
+                assert np.all(np.isfinite(values))
+                all_z.extend(values)
+                ax.scatter(i + rng.uniform(-.16, .16, len(values)), values, s=5.5, color=color, alpha=.72,
+                           linewidths=0, zorder=3)
+                per_obs[key] = float(np.sqrt(np.mean(values**2)))
+            rms = float(np.sqrt(np.mean(np.asarray(all_z)**2)))
+            ax.text(.98, .95, f'RMS {rms:.2f}', transform=ax.transAxes, ha='right', va='top', fontsize=9.5,
+                    color=color, bbox=dict(facecolor='white', edgecolor='none', alpha=.9, pad=1))
+            ax.set_ylim(-limits[row], limits[row]); ax.set_xlim(-.5, 4.5)
+            ax.set_title(f'({chr(97 + len(gens)*row + col)}) {NAME[g]}', loc='left', fontsize=10, pad=7)
+            ax.set_xticks(range(5), [label for _, label in obs], rotation=40, ha='right', rotation_mode='anchor')
+            ax.tick_params(axis='x', length=0, labelsize=9)
+            if col == 0:
+                ax.set_ylabel(ylabel, fontsize=10)
+            F.trim(ax)
+            record['panels'][f'{NAME[g]}/{z}'] = dict(number_of_points_per_observable=len(groups[g]), rms_all=rms,
+                                                      rms_by_observable=per_obs)
+    for key, _ in obs:
+        record['pooled_rms_by_observable'][key] = {
+            z: float(np.sqrt(np.mean([p[key][z]**2 for p in points]))) for z in ('z_without', 'z_with')}
+    record['points_beyond_two_with_learning'] = {
+        NAME[g]: int(sum(abs(p[key]['z_with']) > 2 for p in rows for key, _ in obs)) for g, rows in groups.items()}
+    export(fig, 'coverage', record)
+
+
+FIGS = dict(bands=bands, window=window, obs=obs, before_after=before_after, envelope=envelope, aleph=aleph,
+            coverage=coverage)
 
 if __name__ == '__main__':
     names = sys.argv[1:] or list(FIGS)

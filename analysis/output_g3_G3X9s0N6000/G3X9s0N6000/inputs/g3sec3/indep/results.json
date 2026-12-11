@@ -1,0 +1,3019 @@
+{
+ "macros": {
+  "IndepMixFac": {
+   "value": "1.20",
+   "source": "lmx_runs/g3sec3/indep (analyze_indep.py): G3X9s0-2, strict protocol, 2e5 report events per point, kappa 1, widths divided by B, mean over the six observables, then the points, then the three seeds; 72 new points: 48 of lmx_runs/fresh + 24 Pythia 40500-40523 (run/data_g3indep_h400_nb)",
+   "g2_value": "1.21"
+  },
+  "IndepHeldMixFac": {
+   "value": "1.14",
+   "source": "lmx_runs/g3sec3/indep (analyze_indep.py): G3X9s0-2, strict protocol, 2e5 report events per point, kappa 1, widths divided by B, mean over the six observables, then the points, then the three seeds; the 72 held-out points pooled with k1..k4 (run/data_g3held_h400_nb)",
+   "g2_value": "1.13"
+  },
+  "IndepSpreadMixFac": {
+   "value": "1.17",
+   "source": "lmx_runs/g3sec3/indep (analyze_indep.py): G3X9s0-2, strict protocol, 2e5 report events per point, kappa 1, widths divided by B, mean over the six observables, then the points, then the three seeds; the 56 uniformly spread held-out points: 16 + 16 v3 Sherpa/Herwig and all 24 Pythia",
+   "g2_value": "1.18"
+  },
+  "IndepInnerMixFac": {
+   "value": "1.03",
+   "source": "lmx_runs/g3sec3/indep (analyze_indep.py): G3X9s0-2, strict protocol, 2e5 report events per point, kappa 1, widths divided by B, mean over the six observables, then the points, then the three seeds; the 8 + 8 inner (release) Sherpa/Herwig held-out points; Pythia has none",
+   "g2_value": "1.02"
+  },
+  "IndepUniNew": {
+   "value": "13.4",
+   "source": "lmx_runs/g3sec3/indep (analyze_indep.py): G3X9s0-2, strict protocol, 2e5 report events per point, kappa 1, widths divided by B, mean over the six observables, then the points, then the three seeds; uniform weights, the 72 new points",
+   "g2_value": "13.2"
+  },
+  "IndepUniInner": {
+   "value": "10.0",
+   "source": "lmx_runs/g3sec3/indep (analyze_indep.py): G3X9s0-2, strict protocol, 2e5 report events per point, kappa 1, widths divided by B, mean over the six observables, then the points, then the three seeds; uniform weights, the 16 inner held-out points",
+   "g2_value": "9.5"
+  },
+  "IndepNewSherpa": {
+   "value": "1.12",
+   "source": "lmx_runs/g3sec3/indep (analyze_indep.py): G3X9s0-2, strict protocol, 2e5 report events per point, kappa 1, widths divided by B, mean over the six observables, then the points, then the three seeds; new sherpa points only",
+   "g2_value": "1.09"
+  },
+  "IndepHeldSherpa": {
+   "value": "1.08",
+   "source": "lmx_runs/g3sec3/indep (analyze_indep.py): G3X9s0-2, strict protocol, 2e5 report events per point, kappa 1, widths divided by B, mean over the six observables, then the points, then the three seeds; held-out sherpa points only"
+  },
+  "IndepNewHerwig": {
+   "value": "1.33",
+   "source": "lmx_runs/g3sec3/indep (analyze_indep.py): G3X9s0-2, strict protocol, 2e5 report events per point, kappa 1, widths divided by B, mean over the six observables, then the points, then the three seeds; new herwig points only",
+   "g2_value": "1.33"
+  },
+  "IndepHeldHerwig": {
+   "value": "1.21",
+   "source": "lmx_runs/g3sec3/indep (analyze_indep.py): G3X9s0-2, strict protocol, 2e5 report events per point, kappa 1, widths divided by B, mean over the six observables, then the points, then the three seeds; held-out herwig points only"
+  },
+  "IndepNewPythia": {
+   "value": "1.14",
+   "source": "lmx_runs/g3sec3/indep (analyze_indep.py): G3X9s0-2, strict protocol, 2e5 report events per point, kappa 1, widths divided by B, mean over the six observables, then the points, then the three seeds; new pythia points only"
+  },
+  "IndepHeldPythia": {
+   "value": "1.12",
+   "source": "lmx_runs/g3sec3/indep (analyze_indep.py): G3X9s0-2, strict protocol, 2e5 report events per point, kappa 1, widths divided by B, mean over the six observables, then the points, then the three seeds; held-out pythia points only"
+  },
+  "IndepSpreadMixFacSH": {
+   "value": "1.20",
+   "source": "lmx_runs/g3sec3/indep (analyze_indep.py): G3X9s0-2, strict protocol, 2e5 report events per point, kappa 1, widths divided by B, mean over the six observables, then the points, then the three seeds; the 32 spread Sherpa/Herwig held-out points (the G = 2 definition)",
+   "g2_value": "1.18"
+  },
+  "IndepHeldSelPercent": {
+   "value": "9.1",
+   "source": "lmx_runs/g3sec3/indep (analyze_indep.py): G3X9s0-2, strict protocol, 2e5 report events per point, kappa 1, widths divided by B, mean over the six observables, then the points, then the three seeds; percent of the pooled held-out report events that are stop-half (selection) events, exact"
+  }
+ },
+ "g2_method_check": {
+  "IndepMixFac": 1.211,
+  "IndepHeldMixFac": 1.1273,
+  "IndepSpreadMixFac": 1.1801,
+  "IndepInnerMixFac": 1.0217,
+  "new_sherpa": 1.0884,
+  "inner_sherpa": 1.0011,
+  "spread_sherpa": 1.0802,
+  "new_herwig": 1.3336,
+  "inner_herwig": 1.0423,
+  "spread_herwig": 1.2799,
+  "uni_inner_sherpa": 8.1546,
+  "uni_inner_herwig": 10.8226,
+  "IndepUniInner": 9.4886,
+  "published": {
+   "IndepMixFac": 1.21,
+   "IndepHeldMixFac": 1.13,
+   "IndepSpreadMixFac": 1.18,
+   "IndepInnerMixFac": 1.02,
+   "IndepUniNew": 13.2,
+   "IndepUniInner": 9.5,
+   "note": "per generator S/H: inner 1.001/1.042, spread 1.080/1.280, new 1.088/1.334; uniform inner 8.15/10.82, new 11.45/15.00"
+  }
+ },
+ "g3": {
+  "groups": {
+   "new": 1.197,
+   "held": 1.1373,
+   "inner": 1.0283,
+   "spread_all": 1.1684,
+   "spread_sh": 1.2047,
+   "new_sh": 1.2275,
+   "held_sh": 1.1459,
+   "uni_new": 13.4359,
+   "uni_inner": 10.0417,
+   "uni_held": 12.6049,
+   "uni_spread_all": 13.3373,
+   "seed_sd_new": 0.0161,
+   "seed_sd_held": 0.0199,
+   "new_sherpa": 1.1213,
+   "held_sherpa": 1.0798,
+   "uni_new_sherpa": 11.6455,
+   "uni_held_sherpa": 11.2693,
+   "spread_sherpa": 1.1123,
+   "inner_sherpa": 1.0148,
+   "uni_inner_sherpa": 8.4104,
+   "new_sherpa_1_minus_thrust": 1.0199,
+   "held_sherpa_1_minus_thrust": 1.0085,
+   "new_sherpa_mult_total": 1.0216,
+   "held_sherpa_mult_total": 0.9904,
+   "new_sherpa_B_total": 1.0901,
+   "held_sherpa_B_total": 1.0549,
+   "new_sherpa_rho_heavy": 1.0861,
+   "held_sherpa_rho_heavy": 1.055,
+   "new_sherpa_nbaryon": 1.4955,
+   "held_sherpa_nbaryon": 1.3528,
+   "new_sherpa_strange": 1.0144,
+   "held_sherpa_strange": 1.0175,
+   "new_herwig": 1.3337,
+   "held_herwig": 1.2119,
+   "uni_new_herwig": 16.0688,
+   "uni_held_herwig": 13.5374,
+   "spread_herwig": 1.297,
+   "inner_herwig": 1.0417,
+   "uni_inner_herwig": 11.673,
+   "new_herwig_1_minus_thrust": 1.3622,
+   "held_herwig_1_minus_thrust": 1.2162,
+   "new_herwig_mult_total": 1.1275,
+   "held_herwig_mult_total": 1.1319,
+   "new_herwig_B_total": 1.3486,
+   "held_herwig_B_total": 1.187,
+   "new_herwig_rho_heavy": 1.284,
+   "held_herwig_rho_heavy": 1.2358,
+   "new_herwig_nbaryon": 1.84,
+   "held_herwig_nbaryon": 1.4527,
+   "new_herwig_strange": 1.0403,
+   "held_herwig_strange": 1.0477,
+   "new_pythia": 1.1361,
+   "held_pythia": 1.1201,
+   "uni_new_pythia": 12.5935,
+   "uni_held_pythia": 13.0081,
+   "spread_pythia": 1.1201,
+   "new_pythia_1_minus_thrust": 1.1299,
+   "held_pythia_1_minus_thrust": 1.1337,
+   "new_pythia_mult_total": 1.076,
+   "held_pythia_mult_total": 1.0978,
+   "new_pythia_B_total": 1.1256,
+   "held_pythia_B_total": 1.1307,
+   "new_pythia_rho_heavy": 1.1058,
+   "held_pythia_rho_heavy": 1.1085,
+   "new_pythia_nbaryon": 1.316,
+   "held_pythia_nbaryon": 1.2126,
+   "new_pythia_strange": 1.0633,
+   "held_pythia_strange": 1.0369
+  },
+  "selection_fraction": {
+   "all": 0.09103,
+   "sherpa": 0.09103,
+   "herwig": 0.0911,
+   "pythia": 0.09095,
+   "min": 0.08985,
+   "max": 0.09216,
+   "from_original_run": 0.19995,
+   "note": "report half = second half of default_rng(1000+rid).permutation(4e5) (r2_ladder); stop half of training = first half of default_rng(1000+rid).permutation(8e4) on the original run (data_g3_nb, rows 0..8e4 of the pooled file)"
+  },
+  "positions": {
+   "sherpa": {
+    "new": {
+     "face_mean": 0.04558421749000744,
+     "within_0p1": 0.875,
+     "centre_mean": 0.8115983695002363
+    },
+    "held": {
+     "face_mean": 0.09624841249665002,
+     "within_0p1": 0.5833333333333334,
+     "centre_mean": 0.730608558990578
+    },
+    "spearman_excess_vs_centre": {
+     "rho": 0.3868866695614416,
+     "p_two_sided": 0.00625,
+     "n": 48
+    },
+    "shape_width_new_vs_spread": {
+     "spread": 1.0517483613688263,
+     "new": 1.06233944125857,
+     "diff": 0.010591079889743726,
+     "p_two_sided": 0.74045,
+     "n_spread": 16,
+     "n_new": 24,
+     "inner": 1.0028181575904729
+    }
+   },
+   "herwig": {
+    "new": {
+     "face_mean": 0.055319154751487076,
+     "within_0p1": 0.8333333333333334,
+     "centre_mean": 0.7986514277216253
+    },
+    "held": {
+     "face_mean": 0.07697470559222548,
+     "within_0p1": 0.6666666666666666,
+     "centre_mean": 0.7397452752871985
+    },
+    "spearman_excess_vs_centre": {
+     "rho": 0.34075119409465915,
+     "p_two_sided": 0.01865,
+     "n": 48
+    },
+    "shape_width_new_vs_spread": {
+     "spread": 1.2744259107174856,
+     "new": 1.2997956287239536,
+     "diff": 0.025369718006468034,
+     "p_two_sided": 0.85945,
+     "n_spread": 16,
+     "n_new": 24,
+     "inner": 1.0657810395199354
+    }
+   },
+   "pythia": {
+    "new": {
+     "face_mean": 0.05093910361714309,
+     "within_0p1": 0.875,
+     "centre_mean": 0.8078092462518391
+    },
+    "held": {
+     "face_mean": 0.03870345849691242,
+     "within_0p1": 0.9166666666666666,
+     "centre_mean": 0.8191192430347624
+    },
+    "spearman_excess_vs_centre": {
+     "rho": 0.31990881458966564,
+     "p_two_sided": 0.0269,
+     "n": 48
+    },
+    "shape_width_new_vs_spread": {
+     "spread": 1.1269325854407668,
+     "new": 1.1184660538828386,
+     "diff": -0.008466531557928203,
+     "p_two_sided": 0.8321,
+     "n_spread": 24,
+     "n_new": 24
+    }
+   }
+  },
+  "largest": [
+   {
+    "set": "new",
+    "rid": 8918,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 2.546274231556335,
+    "uniform": 15.517033189539383,
+    "excess_shapes": 8.512444889401968,
+    "face": 0.015273774042725561,
+    "centre": 0.9704322578433384,
+    "shower_coupling_unit": 0.8201514407992363,
+    "near_faces": {
+     "ptmin": 0.915,
+     "clpow": 0.015,
+     "pwtsquark": 0.937
+    },
+    "worst_obs": "B_total"
+   },
+   {
+    "set": "held",
+    "rid": 8208,
+    "generator": "herwig",
+    "held_set": "v3",
+    "width": 2.1961675423314246,
+    "uniform": 31.383703090761873,
+    "excess_shapes": 4.449056380709723,
+    "face": 0.05239070206880568,
+    "centre": 0.9292937913257253,
+    "shower_coupling_unit": 0.9137223279103638,
+    "near_faces": {
+     "alpha_fsr": 0.914,
+     "ptmin": 0.052
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 8217,
+    "generator": "herwig",
+    "held_set": "v3",
+    "width": 1.61859904433431,
+    "uniform": 17.293287402253462,
+    "excess_shapes": 0.615481797539837,
+    "face": 0.014623835682869069,
+    "centre": 0.8907305315300361,
+    "shower_coupling_unit": 0.39982037153094996,
+    "near_faces": {
+     "clpow": 0.985,
+     "pwtdiquark": 0.028
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 8215,
+    "generator": "herwig",
+    "held_set": "v3",
+    "width": 1.6151296463440907,
+    "uniform": 12.028807713880184,
+    "excess_shapes": 2.0694124424415,
+    "face": 0.006123120896518248,
+    "centre": 0.6604149814848534,
+    "shower_coupling_unit": 0.7998579787090422,
+    "near_faces": {
+     "clpow": 0.006
+    },
+    "worst_obs": "1_minus_thrust"
+   },
+   {
+    "set": "new",
+    "rid": 8908,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 1.5921616018539086,
+    "uniform": 11.158047482071014,
+    "excess_shapes": 1.4346389660202847,
+    "face": 0.05531500931829203,
+    "centre": 0.9010588981918385,
+    "shower_coupling_unit": 0.11566008254885665,
+    "near_faces": {
+     "clmax": 0.056,
+     "pwtdiquark": 0.945
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 8917,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 1.5505913284605457,
+    "uniform": 13.46164936559739,
+    "excess_shapes": 1.053249579251094,
+    "face": 0.027861837297677997,
+    "centre": 0.7288142020464523,
+    "shower_coupling_unit": 0.556410021148622,
+    "near_faces": {
+     "clmax": 0.028
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 8910,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 1.5268075660676965,
+    "uniform": 10.189696918968837,
+    "excess_shapes": 0.5478725825701202,
+    "face": 0.016905813477933074,
+    "centre": 0.8135195466676941,
+    "shower_coupling_unit": 0.9830941865220669,
+    "near_faces": {
+     "alpha_fsr": 0.983,
+     "clsmr": 0.977
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 8909,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 1.489168730080445,
+    "uniform": 12.976625783622056,
+    "excess_shapes": 1.289475371220191,
+    "face": 0.0666018202900887,
+    "centre": 0.8706639714031307,
+    "shower_coupling_unit": 0.6412599962204696,
+    "near_faces": {
+     "ptmin": 0.067,
+     "clpow": 0.091
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 40420,
+    "generator": "pythia",
+    "held_set": "pythia",
+    "width": 1.4760262999294984,
+    "uniform": 11.803270089478533,
+    "excess_shapes": 1.7836390625206908,
+    "face": 0.03152631578947307,
+    "centre": 0.844955993213723,
+    "shower_coupling_unit": 0.9684736842105269,
+    "near_faces": {
+     "alphas_fsr": 0.968
+    },
+    "worst_obs": "mult_total"
+   },
+   {
+    "set": "new",
+    "rid": 8922,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 1.4523072480577914,
+    "uniform": 16.300733598503292,
+    "excess_shapes": 0.9951154008225439,
+    "face": 0.026283891871571652,
+    "centre": 0.9453482548938554,
+    "shower_coupling_unit": 0.673464560881257,
+    "near_faces": {
+     "clpow": 0.974,
+     "psplit": 0.928,
+     "clsmr": 0.082
+    },
+    "worst_obs": "nbaryon"
+   }
+  ],
+  "per_point": [
+   {
+    "set": "new",
+    "rid": 8918,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 2.546274231556335,
+    "uniform": 15.517033189539383,
+    "excess_shapes": 8.512444889401968,
+    "face": 0.015273774042725561,
+    "centre": 0.9704322578433384,
+    "shower_coupling_unit": 0.8201514407992363,
+    "near_faces": {
+     "ptmin": 0.915,
+     "clpow": 0.015,
+     "pwtsquark": 0.937
+    },
+    "worst_obs": "B_total"
+   },
+   {
+    "set": "held",
+    "rid": 8208,
+    "generator": "herwig",
+    "held_set": "v3",
+    "width": 2.1961675423314246,
+    "uniform": 31.383703090761873,
+    "excess_shapes": 4.449056380709723,
+    "face": 0.05239070206880568,
+    "centre": 0.9292937913257253,
+    "shower_coupling_unit": 0.9137223279103638,
+    "near_faces": {
+     "alpha_fsr": 0.914,
+     "ptmin": 0.052
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 8217,
+    "generator": "herwig",
+    "held_set": "v3",
+    "width": 1.61859904433431,
+    "uniform": 17.293287402253462,
+    "excess_shapes": 0.615481797539837,
+    "face": 0.014623835682869069,
+    "centre": 0.8907305315300361,
+    "shower_coupling_unit": 0.39982037153094996,
+    "near_faces": {
+     "clpow": 0.985,
+     "pwtdiquark": 0.028
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 8215,
+    "generator": "herwig",
+    "held_set": "v3",
+    "width": 1.6151296463440907,
+    "uniform": 12.028807713880184,
+    "excess_shapes": 2.0694124424415,
+    "face": 0.006123120896518248,
+    "centre": 0.6604149814848534,
+    "shower_coupling_unit": 0.7998579787090422,
+    "near_faces": {
+     "clpow": 0.006
+    },
+    "worst_obs": "1_minus_thrust"
+   },
+   {
+    "set": "new",
+    "rid": 8908,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 1.5921616018539086,
+    "uniform": 11.158047482071014,
+    "excess_shapes": 1.4346389660202847,
+    "face": 0.05531500931829203,
+    "centre": 0.9010588981918385,
+    "shower_coupling_unit": 0.11566008254885665,
+    "near_faces": {
+     "clmax": 0.056,
+     "pwtdiquark": 0.945
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 8917,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 1.5505913284605457,
+    "uniform": 13.46164936559739,
+    "excess_shapes": 1.053249579251094,
+    "face": 0.027861837297677997,
+    "centre": 0.7288142020464523,
+    "shower_coupling_unit": 0.556410021148622,
+    "near_faces": {
+     "clmax": 0.028
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 8910,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 1.5268075660676965,
+    "uniform": 10.189696918968837,
+    "excess_shapes": 0.5478725825701202,
+    "face": 0.016905813477933074,
+    "centre": 0.8135195466676941,
+    "shower_coupling_unit": 0.9830941865220669,
+    "near_faces": {
+     "alpha_fsr": 0.983,
+     "clsmr": 0.977
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 8909,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 1.489168730080445,
+    "uniform": 12.976625783622056,
+    "excess_shapes": 1.289475371220191,
+    "face": 0.0666018202900887,
+    "centre": 0.8706639714031307,
+    "shower_coupling_unit": 0.6412599962204696,
+    "near_faces": {
+     "ptmin": 0.067,
+     "clpow": 0.091
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 40420,
+    "generator": "pythia",
+    "held_set": "pythia",
+    "width": 1.4760262999294984,
+    "uniform": 11.803270089478533,
+    "excess_shapes": 1.7836390625206908,
+    "face": 0.03152631578947307,
+    "centre": 0.844955993213723,
+    "shower_coupling_unit": 0.9684736842105269,
+    "near_faces": {
+     "alphas_fsr": 0.968
+    },
+    "worst_obs": "mult_total"
+   },
+   {
+    "set": "new",
+    "rid": 8922,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 1.4523072480577914,
+    "uniform": 16.300733598503292,
+    "excess_shapes": 0.9951154008225439,
+    "face": 0.026283891871571652,
+    "centre": 0.9453482548938554,
+    "shower_coupling_unit": 0.673464560881257,
+    "near_faces": {
+     "clpow": 0.974,
+     "psplit": 0.928,
+     "clsmr": 0.082
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 8218,
+    "generator": "herwig",
+    "held_set": "v3",
+    "width": 1.4309512877507717,
+    "uniform": 16.819970422518168,
+    "excess_shapes": 0.030808984012061152,
+    "face": 0.02643553726375106,
+    "centre": 0.9512977622007683,
+    "shower_coupling_unit": 0.2125025987625123,
+    "near_faces": {
+     "ptmin": 0.073,
+     "clsmr": 0.026
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 8919,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 1.3883489653379018,
+    "uniform": 10.590658449967806,
+    "excess_shapes": 0.9245020694420054,
+    "face": 0.03065027017146358,
+    "centre": 0.6016746236568222,
+    "shower_coupling_unit": 0.4073340091854333,
+    "near_faces": {
+     "psplit": 0.031
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 8921,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 1.3800016095684482,
+    "uniform": 26.685992231731603,
+    "excess_shapes": 0.7063957637468657,
+    "face": 0.04715355765074514,
+    "centre": 0.7812712927452349,
+    "shower_coupling_unit": 0.9528464423492549,
+    "near_faces": {
+     "alpha_fsr": 0.953,
+     "pwtdiquark": 0.926
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 40409,
+    "generator": "pythia",
+    "held_set": "pythia",
+    "width": 1.3429590987313285,
+    "uniform": 7.04051770897847,
+    "excess_shapes": 0.7080099263846596,
+    "face": 0.058033333333333444,
+    "centre": 0.8881873901312741,
+    "shower_coupling_unit": 0.3323684210526311,
+    "near_faces": {
+     "sigma_pt": 0.904,
+     "meson_ud_vector": 0.058
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 8216,
+    "generator": "herwig",
+    "held_set": "v3",
+    "width": 1.3385612068894224,
+    "uniform": 14.740212860770255,
+    "excess_shapes": 1.0963315362964068,
+    "face": 0.03049432113766659,
+    "centre": 0.8596776254585401,
+    "shower_coupling_unit": 0.8411777606233957,
+    "near_faces": {
+     "psplit": 0.904,
+     "pwtdiquark": 0.97
+    },
+    "worst_obs": "rho_heavy"
+   },
+   {
+    "set": "new",
+    "rid": 40523,
+    "generator": "pythia",
+    "held_set": "fresh",
+    "width": 1.3359336166049882,
+    "uniform": 11.647689580904434,
+    "excess_shapes": 1.1702969097356546,
+    "face": 0.027643333333333353,
+    "centre": 0.9056053847601472,
+    "shower_coupling_unit": 0.10784210526315771,
+    "near_faces": {
+     "blund": 0.1,
+     "meson_ud_vector": 0.972
+    },
+    "worst_obs": "rho_heavy"
+   },
+   {
+    "set": "new",
+    "rid": 8915,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 1.3309334956591237,
+    "uniform": 22.570521482189644,
+    "excess_shapes": 0.4410787477914202,
+    "face": 0.1156048486009239,
+    "centre": 0.6232837822794836,
+    "shower_coupling_unit": 0.24809511099010692,
+    "near_faces": {},
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 7908,
+    "generator": "sherpa",
+    "held_set": "fresh",
+    "width": 1.3238360543528542,
+    "uniform": 22.392151999721463,
+    "excess_shapes": 0.23550125593584562,
+    "face": 0.014985085465013759,
+    "centre": 0.8818903782461437,
+    "shower_coupling_unit": 0.12724200356751653,
+    "near_faces": {
+     "baryon_fraction": 0.985
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 40508,
+    "generator": "pythia",
+    "held_set": "fresh",
+    "width": 1.3134545374273103,
+    "uniform": 18.915861185562687,
+    "excess_shapes": 0.516849604002843,
+    "face": 0.05247000000000002,
+    "centre": 0.9851685531088937,
+    "shower_coupling_unit": 0.07878947368421048,
+    "near_faces": {
+     "alphas_fsr": 0.079,
+     "ptmin": 0.912,
+     "alund": 0.052
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 7904,
+    "generator": "sherpa",
+    "held_set": "fresh",
+    "width": 1.3092243008411995,
+    "uniform": 8.812902747555292,
+    "excess_shapes": 0.7232900600003943,
+    "face": 0.03410785272717487,
+    "centre": 0.8937055855296057,
+    "shower_coupling_unit": 0.43726629950106133,
+    "near_faces": {
+     "pt_max": 0.059,
+     "alpha_l": 0.966
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 8913,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 1.3004789676249227,
+    "uniform": 25.052215059693406,
+    "excess_shapes": 0.4844069531349742,
+    "face": 0.010520059615373643,
+    "centre": 0.919109282617767,
+    "shower_coupling_unit": 0.850414332002401,
+    "near_faces": {
+     "clpow": 0.929,
+     "pwtsquark": 0.011
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 7214,
+    "generator": "sherpa",
+    "held_set": "v3",
+    "width": 1.2951594747776702,
+    "uniform": 5.381489862170746,
+    "excess_shapes": 0.41752046880606547,
+    "face": 0.0023309960961341975,
+    "centre": 0.787425780762939,
+    "shower_coupling_unit": 0.4933961750939492,
+    "near_faces": {
+     "pt_max": 0.039,
+     "alpha_l": 0.002
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 8912,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 1.2823690679657882,
+    "uniform": 15.716726950793728,
+    "excess_shapes": 0.6522451506079915,
+    "face": 0.06248100381344579,
+    "centre": 0.7406318806169565,
+    "shower_coupling_unit": 0.3751027416437865,
+    "near_faces": {
+     "psplit": 0.938
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 7223,
+    "generator": "sherpa",
+    "held_set": "v3",
+    "width": 1.277542428351871,
+    "uniform": 23.23063615165412,
+    "excess_shapes": 0.3861702823754402,
+    "face": 0.01927778590470597,
+    "centre": 1.0301761240922473,
+    "shower_coupling_unit": 0.980722214095294,
+    "near_faces": {
+     "alphas": 0.981,
+     "pt_max": 0.947,
+     "baryon_fraction": 0.027
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 7218,
+    "generator": "sherpa",
+    "held_set": "v3",
+    "width": 1.2759646948436065,
+    "uniform": 16.57367751505111,
+    "excess_shapes": 0.006050733797196561,
+    "face": 0.17526772338896973,
+    "centre": 0.5816950949580778,
+    "shower_coupling_unit": 0.17526772338896973,
+    "near_faces": {},
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 7923,
+    "generator": "sherpa",
+    "held_set": "fresh",
+    "width": 1.2729671098106126,
+    "uniform": 12.89618954817607,
+    "excess_shapes": 0.4344310157720888,
+    "face": 9.062699973599737e-06,
+    "centre": 0.922507611261428,
+    "shower_coupling_unit": 0.1857947735115888,
+    "near_faces": {
+     "baryon_fraction": 0.0
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 40414,
+    "generator": "pythia",
+    "held_set": "pythia",
+    "width": 1.2668249667418665,
+    "uniform": 10.920990411060032,
+    "excess_shapes": 0.2165295440910788,
+    "face": 0.011583333333333352,
+    "centre": 0.8463110149124099,
+    "shower_coupling_unit": 0.3892631578947363,
+    "near_faces": {
+     "blund": 0.012
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 8903,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 1.264501786578843,
+    "uniform": 14.795419472185076,
+    "excess_shapes": 0.031512302925881454,
+    "face": 0.009964125230908403,
+    "centre": 0.6956461973207112,
+    "shower_coupling_unit": 0.4819113062694671,
+    "near_faces": {
+     "ptmin": 0.01
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 7916,
+    "generator": "sherpa",
+    "held_set": "fresh",
+    "width": 1.2609880646930887,
+    "uniform": 10.042754440584526,
+    "excess_shapes": 0.5626935288146023,
+    "face": 0.01369648706167933,
+    "centre": 0.9677508331796745,
+    "shower_coupling_unit": 0.06597078777849699,
+    "near_faces": {
+     "alphas": 0.066,
+     "pt_max": 0.07,
+     "strange_fraction": 0.98,
+     "alpha_g": 0.014
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 40512,
+    "generator": "pythia",
+    "held_set": "fresh",
+    "width": 1.2594734245170824,
+    "uniform": 6.651930536245852,
+    "excess_shapes": 0.3178468864485089,
+    "face": 0.020270000000000007,
+    "centre": 0.6201142921968876,
+    "shower_coupling_unit": 0.3910526315789472,
+    "near_faces": {
+     "blund": 0.02
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 8214,
+    "generator": "herwig",
+    "held_set": "v3",
+    "width": 1.256276810932424,
+    "uniform": 13.001749211412077,
+    "excess_shapes": 0.410175069692085,
+    "face": 0.025897125713527203,
+    "centre": 0.8972591564900573,
+    "shower_coupling_unit": 0.491435189731419,
+    "near_faces": {
+     "pwtsquark": 0.974,
+     "clsmr": 0.09
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 8212,
+    "generator": "herwig",
+    "held_set": "v3",
+    "width": 1.253799333902731,
+    "uniform": 6.708406706679252,
+    "excess_shapes": 0.2497323028389098,
+    "face": 0.06580902356654417,
+    "centre": 0.8698658583652163,
+    "shower_coupling_unit": 0.6132705602794886,
+    "near_faces": {
+     "clpow": 0.902,
+     "psplit": 0.077,
+     "pwtdiquark": 0.934
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 8914,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 1.249670298749189,
+    "uniform": 15.743594969699709,
+    "excess_shapes": 0.2815049052844731,
+    "face": 0.08452242054045178,
+    "centre": 0.7769351201057366,
+    "shower_coupling_unit": 0.5241900710389019,
+    "near_faces": {
+     "clmax": 0.915
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 7914,
+    "generator": "sherpa",
+    "held_set": "fresh",
+    "width": 1.2470780658623282,
+    "uniform": 13.769640660757695,
+    "excess_shapes": 0.012667180526164936,
+    "face": 0.025520275346934684,
+    "centre": 0.9383351924665038,
+    "shower_coupling_unit": 0.7986638667061929,
+    "near_faces": {
+     "gamma_l": 0.061,
+     "alpha_g": 0.974
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 8900,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 1.244032357345679,
+    "uniform": 13.52987417073335,
+    "excess_shapes": 0.3860526745071196,
+    "face": 0.00501025188714288,
+    "centre": 1.0345665142074978,
+    "shower_coupling_unit": 0.14396815933287127,
+    "near_faces": {
+     "clmax": 0.995,
+     "clpow": 0.953,
+     "psplit": 0.055
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 40521,
+    "generator": "pythia",
+    "held_set": "fresh",
+    "width": 1.2425862743647305,
+    "uniform": 10.445152188630688,
+    "excess_shapes": 0.5470997087536104,
+    "face": 0.07042307692307714,
+    "centre": 0.7539132393773561,
+    "shower_coupling_unit": 0.708,
+    "near_faces": {
+     "sigma_pt": 0.93
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 7905,
+    "generator": "sherpa",
+    "held_set": "fresh",
+    "width": 1.2374885072669441,
+    "uniform": 14.334641622642183,
+    "excess_shapes": 0.2650980761289095,
+    "face": 0.10339160449802873,
+    "centre": 0.76038910120029,
+    "shower_coupling_unit": 0.735904018394649,
+    "near_faces": {},
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 7907,
+    "generator": "sherpa",
+    "held_set": "fresh",
+    "width": 1.2329509625556911,
+    "uniform": 13.99524372873118,
+    "excess_shapes": 0.16373815340189,
+    "face": 0.08381255529820916,
+    "centre": 0.7466493307342671,
+    "shower_coupling_unit": 0.21289358194917457,
+    "near_faces": {
+     "beta_l": 0.084
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 7208,
+    "generator": "sherpa",
+    "held_set": "v3",
+    "width": 1.2306330022997123,
+    "uniform": 17.714317928523087,
+    "excess_shapes": 0.25735039226021966,
+    "face": 0.046603066846728214,
+    "centre": 0.9607074202821224,
+    "shower_coupling_unit": 0.9370627729222174,
+    "near_faces": {
+     "alphas": 0.937,
+     "alpha_l": 0.953,
+     "strange_fraction": 0.079
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 8904,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 1.2289375126333084,
+    "uniform": 17.84705822986279,
+    "excess_shapes": 0.09172705098227733,
+    "face": 0.016089248470962034,
+    "centre": 0.9443139833195126,
+    "shower_coupling_unit": 0.34872850030660657,
+    "near_faces": {
+     "clpow": 0.037,
+     "pwtsquark": 0.947,
+     "clsmr": 0.016
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 8205,
+    "generator": "herwig",
+    "held_set": "release",
+    "width": 1.206415953419678,
+    "uniform": 14.735610721888584,
+    "excess_shapes": 0.4534859698350882,
+    "face": 0.0702858591196337,
+    "centre": 0.7221207494756324,
+    "shower_coupling_unit": 0.9297141408803663,
+    "near_faces": {
+     "alpha_fsr": 0.93,
+     "clpow": 0.079
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 8905,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 1.2041094023802188,
+    "uniform": 22.681484381478754,
+    "excess_shapes": 0.7403710103678792,
+    "face": 0.10815787315368663,
+    "centre": 0.8099829756165957,
+    "shower_coupling_unit": 0.8787268493324519,
+    "near_faces": {},
+    "worst_obs": "1_minus_thrust"
+   },
+   {
+    "set": "held",
+    "rid": 7213,
+    "generator": "sherpa",
+    "held_set": "v3",
+    "width": 1.2036134201989706,
+    "uniform": 15.312959021443158,
+    "excess_shapes": 0.3093297329554979,
+    "face": 0.019032134674489387,
+    "centre": 0.9454066355209677,
+    "shower_coupling_unit": 0.21944597829133242,
+    "near_faces": {
+     "pt_max": 0.905,
+     "gamma_l": 0.919,
+     "baryon_fraction": 0.981
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 8920,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 1.2025979203877124,
+    "uniform": 14.76503716062105,
+    "excess_shapes": 0.34106643529096575,
+    "face": 0.048962545581161865,
+    "centre": 0.7996451971697089,
+    "shower_coupling_unit": 0.29052387829869997,
+    "near_faces": {
+     "clsmr": 0.951
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 40421,
+    "generator": "pythia",
+    "held_set": "pythia",
+    "width": 1.2019957795323253,
+    "uniform": 18.989053384530695,
+    "excess_shapes": 0.6822885886039658,
+    "face": 0.007237499999999897,
+    "centre": 0.9388792377050903,
+    "shower_coupling_unit": 0.054578947368421615,
+    "near_faces": {
+     "alphas_fsr": 0.055,
+     "alund": 0.993
+    },
+    "worst_obs": "1_minus_thrust"
+   },
+   {
+    "set": "held",
+    "rid": 8213,
+    "generator": "herwig",
+    "held_set": "v3",
+    "width": 1.2019494741370702,
+    "uniform": 15.026030880818729,
+    "excess_shapes": 0.8005354192060641,
+    "face": 0.0452599348500371,
+    "centre": 0.9036848262242573,
+    "shower_coupling_unit": 0.17948156036436572,
+    "near_faces": {
+     "ptmin": 0.922,
+     "clmax": 0.955,
+     "pwtdiquark": 0.063
+    },
+    "worst_obs": "rho_heavy"
+   },
+   {
+    "set": "new",
+    "rid": 40513,
+    "generator": "pythia",
+    "held_set": "fresh",
+    "width": 1.1993900873038112,
+    "uniform": 10.730511621956397,
+    "excess_shapes": 0.4115644015610114,
+    "face": 0.017753846153845974,
+    "centre": 0.9236924827309345,
+    "shower_coupling_unit": 0.579947368421053,
+    "near_faces": {
+     "ptmin": 0.08,
+     "sigma_pt": 0.018,
+     "prob_s_ud": 0.914
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 40519,
+    "generator": "pythia",
+    "held_set": "fresh",
+    "width": 1.1959080967036515,
+    "uniform": 10.807015515027233,
+    "excess_shapes": 0.2867751894096035,
+    "face": 0.0394909090909091,
+    "centre": 0.726184711081551,
+    "shower_coupling_unit": 0.42063157894736863,
+    "near_faces": {
+     "prob_qq_q": 0.039
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 8221,
+    "generator": "herwig",
+    "held_set": "v3",
+    "width": 1.1929630169400685,
+    "uniform": 19.762732122335084,
+    "excess_shapes": 0.3376333146150785,
+    "face": 0.03073465824127201,
+    "centre": 0.9517600349929818,
+    "shower_coupling_unit": 0.07538370974361883,
+    "near_faces": {
+     "alpha_fsr": 0.075,
+     "psplit": 0.031,
+     "pwtsquark": 0.906
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 8203,
+    "generator": "herwig",
+    "held_set": "release",
+    "width": 1.189323428521764,
+    "uniform": 7.373409803687064,
+    "excess_shapes": 0.6201154994335233,
+    "face": 0.18551772537357658,
+    "centre": 0.5841042905747097,
+    "shower_coupling_unit": 0.8144822746264234,
+    "near_faces": {},
+    "worst_obs": "B_total"
+   },
+   {
+    "set": "held",
+    "rid": 40408,
+    "generator": "pythia",
+    "held_set": "pythia",
+    "width": 1.1851386319654231,
+    "uniform": 12.383680210139671,
+    "excess_shapes": 0.4329435178717526,
+    "face": 0.005103999999999997,
+    "centre": 0.9307846966011786,
+    "shower_coupling_unit": 0.6836315789473688,
+    "near_faces": {
+     "ptmin": 0.005,
+     "alund": 0.018,
+     "sigma_pt": 0.073
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 40515,
+    "generator": "pythia",
+    "held_set": "fresh",
+    "width": 1.1783642355637112,
+    "uniform": 13.536900385224675,
+    "excess_shapes": 0.4261448790389941,
+    "face": 0.05404615384615408,
+    "centre": 0.7612078538194645,
+    "shower_coupling_unit": 0.22910526315789465,
+    "near_faces": {
+     "sigma_pt": 0.946
+    },
+    "worst_obs": "rho_heavy"
+   },
+   {
+    "set": "new",
+    "rid": 40502,
+    "generator": "pythia",
+    "held_set": "fresh",
+    "width": 1.1763834307737795,
+    "uniform": 9.71697552096083,
+    "excess_shapes": 0.36679836482163514,
+    "face": 0.0007739999999999414,
+    "centre": 0.8540166649488531,
+    "shower_coupling_unit": 0.5279473684210522,
+    "near_faces": {
+     "ptmin": 0.999,
+     "prob_qq_q": 0.01
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 40504,
+    "generator": "pythia",
+    "held_set": "fresh",
+    "width": 1.1754913761693107,
+    "uniform": 8.98372751490978,
+    "excess_shapes": 0.47333869733765455,
+    "face": 0.07030000000000006,
+    "centre": 0.7624398649245232,
+    "shower_coupling_unit": 0.3507368421052635,
+    "near_faces": {
+     "sigma_pt": 0.07
+    },
+    "worst_obs": "rho_heavy"
+   },
+   {
+    "set": "held",
+    "rid": 40410,
+    "generator": "pythia",
+    "held_set": "pythia",
+    "width": 1.171540001346579,
+    "uniform": 17.927496129183407,
+    "excess_shapes": 0.432195780000858,
+    "face": 0.02384210526315838,
+    "centre": 0.7703545107689063,
+    "shower_coupling_unit": 0.02384210526315838,
+    "near_faces": {
+     "alphas_fsr": 0.024,
+     "blund": 0.922
+    },
+    "worst_obs": "B_total"
+   },
+   {
+    "set": "new",
+    "rid": 40516,
+    "generator": "pythia",
+    "held_set": "fresh",
+    "width": 1.1686304358497972,
+    "uniform": 14.42020409773456,
+    "excess_shapes": 0.5939721026161415,
+    "face": 0.026130000000000132,
+    "centre": 0.9143080651316551,
+    "shower_coupling_unit": 0.20731578947368423,
+    "near_faces": {
+     "meson_ud_vector": 0.026
+    },
+    "worst_obs": "rho_heavy"
+   },
+   {
+    "set": "new",
+    "rid": 8902,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 1.1656498192214642,
+    "uniform": 10.168140936361834,
+    "excess_shapes": 0.39276287796219417,
+    "face": 0.13332222122699022,
+    "centre": 0.6854739719973432,
+    "shower_coupling_unit": 0.7614279603585602,
+    "near_faces": {},
+    "worst_obs": "rho_heavy"
+   },
+   {
+    "set": "held",
+    "rid": 40418,
+    "generator": "pythia",
+    "held_set": "pythia",
+    "width": 1.1611632778277283,
+    "uniform": 10.261193994539076,
+    "excess_shapes": 0.22824739432876404,
+    "face": 0.018407692307692142,
+    "centre": 0.8681835344292294,
+    "shower_coupling_unit": 0.23152631578947308,
+    "near_faces": {
+     "sigma_pt": 0.018,
+     "prob_qq_q": 0.058
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 8916,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 1.1594608389055958,
+    "uniform": 11.69857116452333,
+    "excess_shapes": 0.3621281031429895,
+    "face": 0.0593594806268811,
+    "centre": 0.7323791953472635,
+    "shower_coupling_unit": 0.21781303454190498,
+    "near_faces": {
+     "pwtsquark": 0.059
+    },
+    "worst_obs": "1_minus_thrust"
+   },
+   {
+    "set": "new",
+    "rid": 40505,
+    "generator": "pythia",
+    "held_set": "fresh",
+    "width": 1.1579385607000043,
+    "uniform": 15.957823261057946,
+    "excess_shapes": 0.019530369089288607,
+    "face": 0.08239999999999992,
+    "centre": 0.7740352974475722,
+    "shower_coupling_unit": 0.6627368421052631,
+    "near_faces": {
+     "alund": 0.901,
+     "prob_qq_q": 0.918
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 7212,
+    "generator": "sherpa",
+    "held_set": "v3",
+    "width": 1.1477744134071413,
+    "uniform": 13.935939061099512,
+    "excess_shapes": 0.04188427368239637,
+    "face": 0.03559302631765604,
+    "centre": 0.7874967377492617,
+    "shower_coupling_unit": 0.6245772344991566,
+    "near_faces": {
+     "beta_l": 0.964
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 40422,
+    "generator": "pythia",
+    "held_set": "pythia",
+    "width": 1.142281699474434,
+    "uniform": 6.750406967737251,
+    "excess_shapes": 0.09098277466844558,
+    "face": 0.011666666666666535,
+    "centre": 0.8466727834935243,
+    "shower_coupling_unit": 0.37089473684210533,
+    "near_faces": {
+     "ptmin": 0.033,
+     "prob_s_ud": 0.012
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 8219,
+    "generator": "herwig",
+    "held_set": "v3",
+    "width": 1.1398337739195268,
+    "uniform": 6.83387893833211,
+    "excess_shapes": 0.3220966343368101,
+    "face": 0.027605683542788036,
+    "centre": 0.6971287375961512,
+    "shower_coupling_unit": 0.5289820581674576,
+    "near_faces": {
+     "clmax": 0.911,
+     "pwtsquark": 0.028
+    },
+    "worst_obs": "1_minus_thrust"
+   },
+   {
+    "set": "held",
+    "rid": 7221,
+    "generator": "sherpa",
+    "held_set": "v3",
+    "width": 1.1386828588047797,
+    "uniform": 12.291127273095237,
+    "excess_shapes": 0.12397682879075396,
+    "face": 0.10442933160811697,
+    "centre": 0.6799348017746265,
+    "shower_coupling_unit": 0.10442933160811697,
+    "near_faces": {},
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 40403,
+    "generator": "pythia",
+    "held_set": "pythia",
+    "width": 1.137931315183639,
+    "uniform": 12.954889459520784,
+    "excess_shapes": 0.41901088428970223,
+    "face": 0.0042181818181818735,
+    "centre": 0.8764290454305377,
+    "shower_coupling_unit": 0.8303684210526313,
+    "near_faces": {
+     "blund": 0.065,
+     "prob_qq_q": 0.004
+    },
+    "worst_obs": "1_minus_thrust"
+   },
+   {
+    "set": "new",
+    "rid": 40511,
+    "generator": "pythia",
+    "held_set": "fresh",
+    "width": 1.1370969827530726,
+    "uniform": 17.350610920434317,
+    "excess_shapes": 0.16941162671465945,
+    "face": 0.0053674999999999695,
+    "centre": 0.8634027814494598,
+    "shower_coupling_unit": 0.29131578947368353,
+    "near_faces": {
+     "alund": 0.995,
+     "prob_s_ud": 0.064
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 7901,
+    "generator": "sherpa",
+    "held_set": "fresh",
+    "width": 1.1370517583014044,
+    "uniform": 19.226847682387657,
+    "excess_shapes": 0.08476061243046558,
+    "face": 0.057852885685861104,
+    "centre": 0.9071558332016516,
+    "shower_coupling_unit": 0.8531476994976404,
+    "near_faces": {
+     "baryon_fraction": 0.084,
+     "alpha_g": 0.058
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 7210,
+    "generator": "sherpa",
+    "held_set": "v3",
+    "width": 1.1364521900889775,
+    "uniform": 15.830375156078597,
+    "excess_shapes": 0.24750249865033477,
+    "face": 0.055788372643291714,
+    "centre": 0.785560859712374,
+    "shower_coupling_unit": 0.055788372643291714,
+    "near_faces": {
+     "alphas": 0.056,
+     "alpha_g": 0.068
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 7912,
+    "generator": "sherpa",
+    "held_set": "fresh",
+    "width": 1.135680653815915,
+    "uniform": 11.755890265352358,
+    "excess_shapes": 0.2720985798845828,
+    "face": 0.03731831815093756,
+    "centre": 0.6897809293369908,
+    "shower_coupling_unit": 0.2756534228101374,
+    "near_faces": {
+     "beta_l": 0.963
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 8210,
+    "generator": "herwig",
+    "held_set": "v3",
+    "width": 1.1347698849653176,
+    "uniform": 16.54616656892567,
+    "excess_shapes": 0.4227203264733473,
+    "face": 0.034550316631794184,
+    "centre": 0.7814896379229651,
+    "shower_coupling_unit": 0.034550316631794184,
+    "near_faces": {
+     "alpha_fsr": 0.035
+    },
+    "worst_obs": "B_total"
+   },
+   {
+    "set": "held",
+    "rid": 40407,
+    "generator": "pythia",
+    "held_set": "pythia",
+    "width": 1.1346589292461104,
+    "uniform": 5.552471189672867,
+    "excess_shapes": 0.24906597018440402,
+    "face": 0.006778333333333442,
+    "centre": 0.8840803193492305,
+    "shower_coupling_unit": 0.6919473684210526,
+    "near_faces": {
+     "ptmin": 0.959,
+     "blund": 0.993
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 40400,
+    "generator": "pythia",
+    "held_set": "pythia",
+    "width": 1.1336441489296154,
+    "uniform": 15.879373516027492,
+    "excess_shapes": 0.27224251757930706,
+    "face": 0.028723076923077073,
+    "centre": 0.9171844910080014,
+    "shower_coupling_unit": 0.529736842105263,
+    "near_faces": {
+     "sigma_pt": 0.971,
+     "prob_s_ud": 0.071,
+     "prob_qq_q": 0.957
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 40501,
+    "generator": "pythia",
+    "held_set": "fresh",
+    "width": 1.1328692593148002,
+    "uniform": 15.159406950647503,
+    "excess_shapes": 0.3534478538853309,
+    "face": 0.07991999999999998,
+    "centre": 0.7109526355224519,
+    "shower_coupling_unit": 0.8500000000000003,
+    "near_faces": {
+     "blund": 0.08
+    },
+    "worst_obs": "mult_total"
+   },
+   {
+    "set": "held",
+    "rid": 40416,
+    "generator": "pythia",
+    "held_set": "pythia",
+    "width": 1.1318911470381279,
+    "uniform": 8.670037193426534,
+    "excess_shapes": 0.11732513093033888,
+    "face": 0.08684333333333327,
+    "centre": 0.8480151354683522,
+    "shower_coupling_unit": 0.5717368421052641,
+    "near_faces": {
+     "prob_s_ud": 0.91,
+     "meson_ud_vector": 0.913
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 7202,
+    "generator": "sherpa",
+    "held_set": "release",
+    "width": 1.130685914021713,
+    "uniform": 5.765009968843788,
+    "excess_shapes": 0.20778944294063814,
+    "face": 0.15617093278813257,
+    "centre": 0.5859981821419409,
+    "shower_coupling_unit": 0.6245781289761977,
+    "near_faces": {},
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 7906,
+    "generator": "sherpa",
+    "held_set": "fresh",
+    "width": 1.1299030950331759,
+    "uniform": 15.65097056530501,
+    "excess_shapes": 0.24614371273860472,
+    "face": 0.10515343584120218,
+    "centre": 0.7049806452103844,
+    "shower_coupling_unit": 0.8948465641587978,
+    "near_faces": {},
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 8911,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 1.128861042304373,
+    "uniform": 20.225944578007574,
+    "excess_shapes": 0.13355394564549974,
+    "face": 0.010333372280001682,
+    "centre": 0.7990690524430338,
+    "shower_coupling_unit": 0.25827722530812036,
+    "near_faces": {
+     "pwtdiquark": 0.01
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 40506,
+    "generator": "pythia",
+    "held_set": "fresh",
+    "width": 1.1256832134162558,
+    "uniform": 9.901823380684394,
+    "excess_shapes": 0.13194513811252598,
+    "face": 0.024541666666666906,
+    "centre": 0.9961758074930783,
+    "shower_coupling_unit": 0.9652105263157897,
+    "near_faces": {
+     "alphas_fsr": 0.965,
+     "alund": 0.083,
+     "sigma_pt": 0.904,
+     "prob_s_ud": 0.975
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 7919,
+    "generator": "sherpa",
+    "held_set": "fresh",
+    "width": 1.1228290847527262,
+    "uniform": 11.745008539984823,
+    "excess_shapes": 0.08192405099513098,
+    "face": 0.081999168731272,
+    "centre": 0.862925517616026,
+    "shower_coupling_unit": 0.28741315659135613,
+    "near_faces": {
+     "alpha_l": 0.918,
+     "alpha_g": 0.908
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 8223,
+    "generator": "herwig",
+    "held_set": "v3",
+    "width": 1.116507645470588,
+    "uniform": 17.32670853278417,
+    "excess_shapes": 0.02561737169724959,
+    "face": 0.04870225116610527,
+    "centre": 0.8411593753991813,
+    "shower_coupling_unit": 0.9472297551110382,
+    "near_faces": {
+     "alpha_fsr": 0.947,
+     "ptmin": 0.951
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 8211,
+    "generator": "herwig",
+    "held_set": "v3",
+    "width": 1.1147783704669394,
+    "uniform": 19.231014583363017,
+    "excess_shapes": 0.14634126007417134,
+    "face": 0.007962437346577686,
+    "centre": 0.7838804757244757,
+    "shower_coupling_unit": 0.7259143814444541,
+    "near_faces": {
+     "clmax": 0.008
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 40514,
+    "generator": "pythia",
+    "held_set": "fresh",
+    "width": 1.1135956170127113,
+    "uniform": 7.420583252822713,
+    "excess_shapes": -0.06179834045340335,
+    "face": 0.060670000000000064,
+    "centre": 0.8653155610031652,
+    "shower_coupling_unit": 0.7921052631578956,
+    "near_faces": {
+     "meson_ud_vector": 0.061
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 7910,
+    "generator": "sherpa",
+    "held_set": "fresh",
+    "width": 1.1117596442118718,
+    "uniform": 15.792075049374496,
+    "excess_shapes": 0.014499988963970626,
+    "face": 0.05158060975372788,
+    "centre": 0.8547857010425207,
+    "shower_coupling_unit": 0.665877082385123,
+    "near_faces": {
+     "strange_fraction": 0.902,
+     "baryon_fraction": 0.052
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 8923,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 1.1046684537799056,
+    "uniform": 17.767611505512573,
+    "excess_shapes": 0.14812764487582988,
+    "face": 0.08536285907030108,
+    "centre": 0.7966784055459083,
+    "shower_coupling_unit": 0.08536285907030108,
+    "near_faces": {
+     "alpha_fsr": 0.085
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 8906,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 1.1039952938516335,
+    "uniform": 10.51293584580368,
+    "excess_shapes": 0.28132035465055377,
+    "face": 0.04723073169589043,
+    "centre": 0.8747139097434992,
+    "shower_coupling_unit": 0.7478282945230602,
+    "near_faces": {
+     "ptmin": 0.953,
+     "pwtsquark": 0.072
+    },
+    "worst_obs": "B_total"
+   },
+   {
+    "set": "held",
+    "rid": 7219,
+    "generator": "sherpa",
+    "held_set": "v3",
+    "width": 1.1019882533000402,
+    "uniform": 11.368118685975617,
+    "excess_shapes": 0.3051929797525153,
+    "face": 0.07781042810529482,
+    "centre": 0.736697631995883,
+    "shower_coupling_unit": 0.5433282731100917,
+    "near_faces": {
+     "alpha_g": 0.922
+    },
+    "worst_obs": "rho_heavy"
+   },
+   {
+    "set": "held",
+    "rid": 7203,
+    "generator": "sherpa",
+    "held_set": "release",
+    "width": 1.1014736479962879,
+    "uniform": 11.047247032735044,
+    "excess_shapes": 0.2777024547608774,
+    "face": 0.156966999689388,
+    "centre": 0.6186074717188349,
+    "shower_coupling_unit": 0.18133130261014688,
+    "near_faces": {},
+    "worst_obs": "B_total"
+   },
+   {
+    "set": "new",
+    "rid": 40522,
+    "generator": "pythia",
+    "held_set": "fresh",
+    "width": 1.0979038268562722,
+    "uniform": 13.713709276955553,
+    "excess_shapes": 0.20858394086027976,
+    "face": 0.07815789473684143,
+    "centre": 0.849886446017888,
+    "shower_coupling_unit": 0.9218421052631586,
+    "near_faces": {
+     "alphas_fsr": 0.922
+    },
+    "worst_obs": "mult_total"
+   },
+   {
+    "set": "new",
+    "rid": 40507,
+    "generator": "pythia",
+    "held_set": "fresh",
+    "width": 1.0968173349715127,
+    "uniform": 15.190628334430563,
+    "excess_shapes": 0.3781255754695188,
+    "face": 0.011431999999999998,
+    "centre": 0.8613311753770038,
+    "shower_coupling_unit": 0.029157894736842067,
+    "near_faces": {
+     "alphas_fsr": 0.029,
+     "ptmin": 0.011,
+     "blund": 0.947
+    },
+    "worst_obs": "B_total"
+   },
+   {
+    "set": "held",
+    "rid": 40406,
+    "generator": "pythia",
+    "held_set": "pythia",
+    "width": 1.0902411395478067,
+    "uniform": 18.547174827775184,
+    "excess_shapes": 0.2979367387343004,
+    "face": 0.03047500000000014,
+    "centre": 0.8638374576901169,
+    "shower_coupling_unit": 0.2938421052631583,
+    "near_faces": {
+     "alund": 0.085,
+     "prob_s_ud": 0.97
+    },
+    "worst_obs": "rho_heavy"
+   },
+   {
+    "set": "new",
+    "rid": 40510,
+    "generator": "pythia",
+    "held_set": "fresh",
+    "width": 1.0900783875034599,
+    "uniform": 6.898048103135835,
+    "excess_shapes": 0.10329862696992542,
+    "face": 0.11297000000000001,
+    "centre": 0.6543155587284709,
+    "shower_coupling_unit": 0.7303157894736846,
+    "near_faces": {},
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 40411,
+    "generator": "pythia",
+    "held_set": "pythia",
+    "width": 1.0896395286391727,
+    "uniform": 14.707297106451621,
+    "excess_shapes": -0.007437608721207588,
+    "face": 0.015421052631578336,
+    "centre": 0.7883679789641537,
+    "shower_coupling_unit": 0.9845789473684217,
+    "near_faces": {
+     "alphas_fsr": 0.985,
+     "prob_s_ud": 0.042
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 8220,
+    "generator": "herwig",
+    "held_set": "v3",
+    "width": 1.089174999491646,
+    "uniform": 5.440811198309775,
+    "excess_shapes": 0.2348976461226495,
+    "face": 0.1275725765153765,
+    "centre": 0.608573358215894,
+    "shower_coupling_unit": 0.6338131744414566,
+    "near_faces": {},
+    "worst_obs": "mult_total"
+   },
+   {
+    "set": "new",
+    "rid": 40517,
+    "generator": "pythia",
+    "held_set": "fresh",
+    "width": 1.0891062130150129,
+    "uniform": 5.08309849852968,
+    "excess_shapes": 0.1430425282850013,
+    "face": 0.0024616666666665843,
+    "centre": 0.8455351395529449,
+    "shower_coupling_unit": 0.7712631578947373,
+    "near_faces": {
+     "alund": 0.026,
+     "blund": 0.998
+    },
+    "worst_obs": "1_minus_thrust"
+   },
+   {
+    "set": "held",
+    "rid": 8204,
+    "generator": "herwig",
+    "held_set": "release",
+    "width": 1.0867834234362876,
+    "uniform": 9.010440964399006,
+    "excess_shapes": 0.027063542492547017,
+    "face": 0.1690018436728033,
+    "centre": 0.5849064563659341,
+    "shower_coupling_unit": 0.5384870075210675,
+    "near_faces": {},
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 7902,
+    "generator": "sherpa",
+    "held_set": "fresh",
+    "width": 1.0867560392862148,
+    "uniform": 7.007256788142166,
+    "excess_shapes": 0.146307274474925,
+    "face": 0.0038673821836708866,
+    "centre": 0.7386220917659646,
+    "shower_coupling_unit": 0.5120771843940023,
+    "near_faces": {
+     "gamma_l": 0.996
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 7216,
+    "generator": "sherpa",
+    "held_set": "v3",
+    "width": 1.078044104522949,
+    "uniform": 12.665742859472095,
+    "excess_shapes": -0.005535139207100498,
+    "face": 0.011296632699668185,
+    "centre": 1.034241805117897,
+    "shower_coupling_unit": 0.8025687588378795,
+    "near_faces": {
+     "alpha_l": 0.067,
+     "gamma_l": 0.979,
+     "strange_fraction": 0.989,
+     "beta_l": 0.913
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 7222,
+    "generator": "sherpa",
+    "held_set": "v3",
+    "width": 1.0754051012828125,
+    "uniform": 12.912942563485878,
+    "excess_shapes": 0.33913431149770745,
+    "face": 0.04715214204043152,
+    "centre": 0.8949332281407981,
+    "shower_coupling_unit": 0.3626906769350169,
+    "near_faces": {
+     "alpha_g": 0.047
+    },
+    "worst_obs": "rho_heavy"
+   },
+   {
+    "set": "held",
+    "rid": 7200,
+    "generator": "sherpa",
+    "held_set": "release",
+    "width": 1.0740184867864406,
+    "uniform": 5.705253483382555,
+    "excess_shapes": -0.04669916624802975,
+    "face": 0.23364543620193245,
+    "centre": 0.5671111518782159,
+    "shower_coupling_unit": 0.7663545637980675,
+    "near_faces": {},
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 7909,
+    "generator": "sherpa",
+    "held_set": "fresh",
+    "width": 1.0716772383626287,
+    "uniform": 14.692497459599942,
+    "excess_shapes": 0.23131158935773888,
+    "face": 0.050682719796896425,
+    "centre": 0.7991119180512142,
+    "shower_coupling_unit": 0.9493172802031036,
+    "near_faces": {
+     "alphas": 0.949,
+     "pt_max": 0.934
+    },
+    "worst_obs": "B_total"
+   },
+   {
+    "set": "held",
+    "rid": 40405,
+    "generator": "pythia",
+    "held_set": "pythia",
+    "width": 1.0701719716951066,
+    "uniform": 11.762213076340501,
+    "excess_shapes": 0.13697680025348014,
+    "face": 0.08809333333333334,
+    "centre": 0.7179588353239631,
+    "shower_coupling_unit": 0.09463157894736816,
+    "near_faces": {
+     "alphas_fsr": 0.095,
+     "meson_ud_vector": 0.088
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 7900,
+    "generator": "sherpa",
+    "held_set": "fresh",
+    "width": 1.0701350162333831,
+    "uniform": 14.18562597963758,
+    "excess_shapes": 0.017628754868358326,
+    "face": 0.03887133114039878,
+    "centre": 0.8285504161026739,
+    "shower_coupling_unit": 0.03887133114039878,
+    "near_faces": {
+     "alphas": 0.039,
+     "beta_l": 0.932
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 40509,
+    "generator": "pythia",
+    "held_set": "fresh",
+    "width": 1.0676734028012025,
+    "uniform": 22.189458135982576,
+    "excess_shapes": -0.1598606458426279,
+    "face": 0.05287272727272718,
+    "centre": 0.8730819330758287,
+    "shower_coupling_unit": 0.8917368421052629,
+    "near_faces": {
+     "prob_qq_q": 0.947,
+     "meson_ud_vector": 0.945
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 8901,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 1.0590021994948617,
+    "uniform": 11.69908681840795,
+    "excess_shapes": 0.06382001427618729,
+    "face": 0.21826688293367622,
+    "centre": 0.5314946571893022,
+    "shower_coupling_unit": 0.6148893609642984,
+    "near_faces": {},
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 8200,
+    "generator": "herwig",
+    "held_set": "release",
+    "width": 1.0583835756906377,
+    "uniform": 8.87982223482423,
+    "excess_shapes": 0.0681592153880056,
+    "face": 0.17753605687025809,
+    "centre": 0.5232918133124852,
+    "shower_coupling_unit": 0.4462345770139796,
+    "near_faces": {},
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 8907,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 1.055037182369708,
+    "uniform": 23.995704973824093,
+    "excess_shapes": 0.11557053523498413,
+    "face": 0.0264258151873944,
+    "centre": 0.7909270923503193,
+    "shower_coupling_unit": 0.0264258151873944,
+    "near_faces": {
+     "alpha_fsr": 0.026,
+     "pwtdiquark": 0.073
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 7915,
+    "generator": "sherpa",
+    "held_set": "fresh",
+    "width": 1.0541342606392283,
+    "uniform": 13.78497905487375,
+    "excess_shapes": 0.21668125800790508,
+    "face": 0.03566707670688628,
+    "centre": 0.9090265411461642,
+    "shower_coupling_unit": 0.1245369724929336,
+    "near_faces": {
+     "gamma_l": 0.915,
+     "strange_fraction": 0.036
+    },
+    "worst_obs": "1_minus_thrust"
+   },
+   {
+    "set": "held",
+    "rid": 40402,
+    "generator": "pythia",
+    "held_set": "pythia",
+    "width": 1.0527836891398696,
+    "uniform": 11.579074211604578,
+    "excess_shapes": 0.18830497012924405,
+    "face": 0.014656666666666651,
+    "centre": 0.9214267083896244,
+    "shower_coupling_unit": 0.18173684210526386,
+    "near_faces": {
+     "meson_ud_vector": 0.985
+    },
+    "worst_obs": "mult_total"
+   },
+   {
+    "set": "held",
+    "rid": 40412,
+    "generator": "pythia",
+    "held_set": "pythia",
+    "width": 1.0527559582230015,
+    "uniform": 22.358921696197655,
+    "excess_shapes": -0.001387132769409799,
+    "face": 0.04649750000000008,
+    "centre": 0.7358793651763109,
+    "shower_coupling_unit": 0.791789473684211,
+    "near_faces": {
+     "alund": 0.954,
+     "prob_qq_q": 0.936
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 40503,
+    "generator": "pythia",
+    "held_set": "fresh",
+    "width": 1.0501674414385505,
+    "uniform": 14.951770162039438,
+    "excess_shapes": 0.08178990327862758,
+    "face": 0.16371999999999998,
+    "centre": 0.6794463295332337,
+    "shower_coupling_unit": 0.4658947368421055,
+    "near_faces": {},
+    "worst_obs": "mult_total"
+   },
+   {
+    "set": "held",
+    "rid": 40413,
+    "generator": "pythia",
+    "held_set": "pythia",
+    "width": 1.04129292719537,
+    "uniform": 13.99252890373087,
+    "excess_shapes": 0.2070167974523683,
+    "face": 0.07895599999999992,
+    "centre": 0.7934640557345559,
+    "shower_coupling_unit": 0.19005263157894764,
+    "near_faces": {
+     "ptmin": 0.921
+    },
+    "worst_obs": "1_minus_thrust"
+   },
+   {
+    "set": "held",
+    "rid": 40423,
+    "generator": "pythia",
+    "held_set": "pythia",
+    "width": 1.04018045731673,
+    "uniform": 15.877756125752574,
+    "excess_shapes": 0.2842148070808588,
+    "face": 0.013523333333333441,
+    "centre": 0.6453401947542873,
+    "shower_coupling_unit": 0.6440526315789477,
+    "near_faces": {
+     "meson_ud_vector": 0.014
+    },
+    "worst_obs": "rho_heavy"
+   },
+   {
+    "set": "new",
+    "rid": 7917,
+    "generator": "sherpa",
+    "held_set": "fresh",
+    "width": 1.0399726977308956,
+    "uniform": 6.796664368761242,
+    "excess_shapes": 0.008176581872537439,
+    "face": 0.12697128672152758,
+    "centre": 0.5536681735624481,
+    "shower_coupling_unit": 0.7635487122461194,
+    "near_faces": {},
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 8209,
+    "generator": "herwig",
+    "held_set": "v3",
+    "width": 1.0393258544135453,
+    "uniform": 4.6253780388027685,
+    "excess_shapes": 0.3581862276626672,
+    "face": 0.048957936465740426,
+    "centre": 0.5253151573060245,
+    "shower_coupling_unit": 0.34723619278520335,
+    "near_faces": {
+     "psplit": 0.951
+    },
+    "worst_obs": "B_total"
+   },
+   {
+    "set": "new",
+    "rid": 7922,
+    "generator": "sherpa",
+    "held_set": "fresh",
+    "width": 1.0282209701636071,
+    "uniform": 10.427276385200045,
+    "excess_shapes": 0.06539708455377054,
+    "face": 0.015554158017039521,
+    "centre": 0.7532077266376712,
+    "shower_coupling_unit": 0.9844458419829605,
+    "near_faces": {
+     "alphas": 0.984
+    },
+    "worst_obs": "rho_heavy"
+   },
+   {
+    "set": "held",
+    "rid": 7215,
+    "generator": "sherpa",
+    "held_set": "v3",
+    "width": 1.0280791052538858,
+    "uniform": 12.483250988192571,
+    "excess_shapes": -0.03801209626023814,
+    "face": 0.05749413464218367,
+    "centre": 0.7331564301711878,
+    "shower_coupling_unit": 0.8497143713757391,
+    "near_faces": {
+     "alpha_g": 0.943
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 40500,
+    "generator": "pythia",
+    "held_set": "fresh",
+    "width": 1.027714250491117,
+    "uniform": 9.133952285891214,
+    "excess_shapes": 0.15216709453106425,
+    "face": 0.012566666666666742,
+    "centre": 0.7854008306288035,
+    "shower_coupling_unit": 0.1640000000000005,
+    "near_faces": {
+     "prob_s_ud": 0.013
+    },
+    "worst_obs": "strange"
+   },
+   {
+    "set": "new",
+    "rid": 7921,
+    "generator": "sherpa",
+    "held_set": "fresh",
+    "width": 1.0239807332786814,
+    "uniform": 7.415032181464177,
+    "excess_shapes": -0.18388023106067378,
+    "face": 0.02555674873292446,
+    "centre": 0.9837487855465611,
+    "shower_coupling_unit": 0.6463047405704857,
+    "near_faces": {
+     "gamma_l": 0.079,
+     "strange_fraction": 0.082,
+     "baryon_fraction": 0.942,
+     "beta_l": 0.026
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 7903,
+    "generator": "sherpa",
+    "held_set": "fresh",
+    "width": 1.0236562704106371,
+    "uniform": 10.60288631642795,
+    "excess_shapes": -0.01586279109036264,
+    "face": 0.016183847561478615,
+    "centre": 0.9129750855560774,
+    "shower_coupling_unit": 0.3145126132294536,
+    "near_faces": {
+     "pt_max": 0.984,
+     "strange_fraction": 0.95
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 7911,
+    "generator": "sherpa",
+    "held_set": "fresh",
+    "width": 1.0220882752317877,
+    "uniform": 4.256296663361385,
+    "excess_shapes": 0.02146799919562778,
+    "face": 0.03249600250273942,
+    "centre": 0.7475466364154433,
+    "shower_coupling_unit": 0.4761114194989205,
+    "near_faces": {
+     "alpha_l": 0.032,
+     "beta_l": 0.053
+    },
+    "worst_obs": "1_minus_thrust"
+   },
+   {
+    "set": "held",
+    "rid": 7204,
+    "generator": "sherpa",
+    "held_set": "release",
+    "width": 1.0172955303525681,
+    "uniform": 7.957238431794604,
+    "excess_shapes": 0.0444860272223532,
+    "face": 0.22299351707250137,
+    "centre": 0.5567114051598593,
+    "shower_coupling_unit": 0.7770064829274986,
+    "near_faces": {},
+    "worst_obs": "rho_heavy"
+   },
+   {
+    "set": "held",
+    "rid": 40404,
+    "generator": "pythia",
+    "held_set": "pythia",
+    "width": 1.016621637317924,
+    "uniform": 19.422808724676553,
+    "excess_shapes": 0.06080807910066241,
+    "face": 0.11652631578947337,
+    "centre": 0.7621428592915763,
+    "shower_coupling_unit": 0.8834736842105266,
+    "near_faces": {},
+    "worst_obs": "B_total"
+   },
+   {
+    "set": "held",
+    "rid": 40401,
+    "generator": "pythia",
+    "held_set": "pythia",
+    "width": 1.0161151380131666,
+    "uniform": 8.683586790750507,
+    "excess_shapes": 0.1346315902275445,
+    "face": 0.05190769230769212,
+    "centre": 0.5803311488204866,
+    "shower_coupling_unit": 0.49036842105263145,
+    "near_faces": {
+     "sigma_pt": 0.052
+    },
+    "worst_obs": "B_total"
+   },
+   {
+    "set": "held",
+    "rid": 8222,
+    "generator": "herwig",
+    "held_set": "v3",
+    "width": 1.0130623015655118,
+    "uniform": 14.745747281869754,
+    "excess_shapes": 0.1317657927535022,
+    "face": 0.03961199335753929,
+    "centre": 0.7722020140093249,
+    "shower_coupling_unit": 0.26343407947570074,
+    "near_faces": {
+     "clsmr": 0.96
+    },
+    "worst_obs": "mult_total"
+   },
+   {
+    "set": "held",
+    "rid": 7201,
+    "generator": "sherpa",
+    "held_set": "release",
+    "width": 1.0129339933243098,
+    "uniform": 10.525690127224806,
+    "excess_shapes": -0.04706070779846675,
+    "face": 0.1855537293515075,
+    "centre": 0.5964075596093955,
+    "shower_coupling_unit": 0.5302554265021742,
+    "near_faces": {},
+    "worst_obs": "strange"
+   },
+   {
+    "set": "held",
+    "rid": 8202,
+    "generator": "herwig",
+    "held_set": "release",
+    "width": 1.0060773517567185,
+    "uniform": 15.867788572979157,
+    "excess_shapes": 0.21285417557225053,
+    "face": 0.12350790990049731,
+    "centre": 0.6943316867369503,
+    "shower_coupling_unit": 0.16618748741975226,
+    "near_faces": {},
+    "worst_obs": "B_total"
+   },
+   {
+    "set": "new",
+    "rid": 7918,
+    "generator": "sherpa",
+    "held_set": "fresh",
+    "width": 0.9976760731631346,
+    "uniform": 4.856250798713952,
+    "excess_shapes": -0.14178675994419013,
+    "face": 0.010000522248446941,
+    "centre": 0.8237541935464456,
+    "shower_coupling_unit": 0.6016761716455219,
+    "near_faces": {
+     "alpha_l": 0.024,
+     "beta_l": 0.99
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 7913,
+    "generator": "sherpa",
+    "held_set": "fresh",
+    "width": 0.9965900295527913,
+    "uniform": 7.498595341963948,
+    "excess_shapes": -0.11013217577552155,
+    "face": 0.072464732453227,
+    "centre": 0.6850961066554648,
+    "shower_coupling_unit": 0.5821172297000884,
+    "near_faces": {
+     "alpha_g": 0.072
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 40419,
+    "generator": "pythia",
+    "held_set": "pythia",
+    "width": 0.9892703205816851,
+    "uniform": 7.608614267393441,
+    "excess_shapes": -0.01760415765357773,
+    "face": 0.057207692307692515,
+    "centre": 0.7045786522523346,
+    "shower_coupling_unit": 0.7551578947368425,
+    "near_faces": {
+     "sigma_pt": 0.943
+    },
+    "worst_obs": "mult_total"
+   },
+   {
+    "set": "held",
+    "rid": 40415,
+    "generator": "pythia",
+    "held_set": "pythia",
+    "width": 0.9817725045160409,
+    "uniform": 6.681395427934369,
+    "excess_shapes": 0.08618946662802347,
+    "face": 0.10285454545454549,
+    "centre": 0.769329806517303,
+    "shower_coupling_unit": 0.6005263157894742,
+    "near_faces": {},
+    "worst_obs": "B_total"
+   },
+   {
+    "set": "held",
+    "rid": 7217,
+    "generator": "sherpa",
+    "held_set": "v3",
+    "width": 0.9753519634888925,
+    "uniform": 6.013592641492331,
+    "excess_shapes": -0.1774878718368408,
+    "face": 0.028799534775316722,
+    "centre": 0.7588718774915209,
+    "shower_coupling_unit": 0.41694562602788204,
+    "near_faces": {
+     "strange_fraction": 0.029
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 7920,
+    "generator": "sherpa",
+    "held_set": "fresh",
+    "width": 0.974005665857763,
+    "uniform": 7.554836579831619,
+    "excess_shapes": -0.0454937674159285,
+    "face": 0.05627807043492783,
+    "centre": 0.6121965339940578,
+    "shower_coupling_unit": 0.4643651079386471,
+    "near_faces": {
+     "gamma_l": 0.944
+    },
+    "worst_obs": "mult_total"
+   },
+   {
+    "set": "held",
+    "rid": 7205,
+    "generator": "sherpa",
+    "held_set": "release",
+    "width": 0.9633909593945654,
+    "uniform": 10.356752252471773,
+    "excess_shapes": -0.09515417700347269,
+    "face": 0.15371762656594495,
+    "centre": 0.5769488491963628,
+    "shower_coupling_unit": 0.26388803461817234,
+    "near_faces": {},
+    "worst_obs": "B_total"
+   },
+   {
+    "set": "held",
+    "rid": 8201,
+    "generator": "herwig",
+    "held_set": "release",
+    "width": 0.9601645716262236,
+    "uniform": 10.271792961941077,
+    "excess_shapes": 0.07307751706316223,
+    "face": 0.15077211444183747,
+    "centre": 0.5644044407557803,
+    "shower_coupling_unit": 0.23392273640923386,
+    "near_faces": {},
+    "worst_obs": "rho_heavy"
+   },
+   {
+    "set": "held",
+    "rid": 40417,
+    "generator": "pythia",
+    "held_set": "pythia",
+    "width": 0.9544908629985742,
+    "uniform": 21.83928035830427,
+    "excess_shapes": -0.04144531208475916,
+    "face": 0.01880000000000015,
+    "centre": 0.9161666174081263,
+    "shower_coupling_unit": 0.4074210526315791,
+    "near_faces": {
+     "alund": 0.058,
+     "blund": 0.958,
+     "prob_qq_q": 0.981
+    },
+    "worst_obs": "rho_heavy"
+   },
+   {
+    "set": "held",
+    "rid": 7209,
+    "generator": "sherpa",
+    "held_set": "v3",
+    "width": 0.9491431909979701,
+    "uniform": 10.268055473681875,
+    "excess_shapes": 0.046684675399595484,
+    "face": 0.06871239561587572,
+    "centre": 0.8002278987875079,
+    "shower_coupling_unit": 0.28189940471202146,
+    "near_faces": {
+     "strange_fraction": 0.931
+    },
+    "worst_obs": "rho_heavy"
+   },
+   {
+    "set": "held",
+    "rid": 7211,
+    "generator": "sherpa",
+    "held_set": "v3",
+    "width": 0.9452667048708054,
+    "uniform": 10.091017304082461,
+    "excess_shapes": -0.15518945798230407,
+    "face": 0.013132664375007158,
+    "centre": 0.688991667203632,
+    "shower_coupling_unit": 0.6621390683576462,
+    "near_faces": {
+     "beta_l": 0.013
+    },
+    "worst_obs": "B_total"
+   },
+   {
+    "set": "held",
+    "rid": 7220,
+    "generator": "sherpa",
+    "held_set": "v3",
+    "width": 0.9384530185303465,
+    "uniform": 7.105780578898799,
+    "excess_shapes": -0.24871562970284447,
+    "face": 0.03315924480557438,
+    "centre": 0.7241926278069611,
+    "shower_coupling_unit": 0.7400240181013944,
+    "near_faces": {
+     "gamma_l": 0.033
+    },
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 8206,
+    "generator": "herwig",
+    "held_set": "release",
+    "width": 0.9363787171352894,
+    "uniform": 15.1508469548408,
+    "excess_shapes": -0.1483700330962394,
+    "face": 0.1723197606300003,
+    "centre": 0.6025183235591418,
+    "shower_coupling_unit": 0.21577804468931186,
+    "near_faces": {},
+    "worst_obs": "mult_total"
+   },
+   {
+    "set": "new",
+    "rid": 40520,
+    "generator": "pythia",
+    "held_set": "fresh",
+    "width": 0.9257364724077214,
+    "uniform": 17.838912632842447,
+    "excess_shapes": -0.06189914787130376,
+    "face": 0.11505454545454541,
+    "centre": 0.6953173895820022,
+    "shower_coupling_unit": 0.2701052631578948,
+    "near_faces": {},
+    "worst_obs": "mult_total"
+   },
+   {
+    "set": "held",
+    "rid": 7207,
+    "generator": "sherpa",
+    "held_set": "release",
+    "width": 0.917763673916907,
+    "uniform": 8.550572873662361,
+    "excess_shapes": -0.11915257243019521,
+    "face": 0.21431198628939285,
+    "centre": 0.556251339899958,
+    "shower_coupling_unit": 0.37548855618077476,
+    "near_faces": {},
+    "worst_obs": "rho_heavy"
+   },
+   {
+    "set": "new",
+    "rid": 40518,
+    "generator": "pythia",
+    "held_set": "fresh",
+    "width": 0.9078338668513714,
+    "uniform": 15.597116223340725,
+    "excess_shapes": -0.17912270932468247,
+    "face": 0.04110250000000004,
+    "centre": 0.7265739125519698,
+    "shower_coupling_unit": 0.6086315789473683,
+    "near_faces": {
+     "alund": 0.959
+    },
+    "worst_obs": "strange"
+   },
+   {
+    "set": "held",
+    "rid": 7206,
+    "generator": "sherpa",
+    "held_set": "release",
+    "width": 0.9011687113076384,
+    "uniform": 7.375596207706097,
+    "excess_shapes": -0.1372031334542372,
+    "face": 0.19072205742135628,
+    "centre": 0.5468528346013019,
+    "shower_coupling_unit": 0.46492109573689405,
+    "near_faces": {},
+    "worst_obs": "mult_total"
+   },
+   {
+    "set": "held",
+    "rid": 8207,
+    "generator": "herwig",
+    "held_set": "release",
+    "width": 0.8902459429525268,
+    "uniform": 12.094402287438102,
+    "excess_shapes": -0.11486482695125062,
+    "face": 0.1657202097578922,
+    "centre": 0.5544755218656763,
+    "shower_coupling_unit": 0.338765601129454,
+    "near_faces": {},
+    "worst_obs": "strange"
+   }
+  ],
+  "top3_share_of_excess": {
+   "new_sherpa": 0.52,
+   "held_sherpa": 0.589,
+   "new_herwig": 0.551,
+   "held_herwig": 0.591,
+   "new_pythia": 0.362,
+   "held_pythia": 0.456
+  }
+ },
+ "notes": "G = 3 independent-point test (Sec. 3.4). 72 new points (48 Sherpa/Herwig of lmx_runs/fresh + 24 new Pythia 40500-40523, 5 x 8e4 events each) and the 72 held-out points (original run + k1..k4 pooled), 2e5 report events per point, G3X9s0-2 factorized, strict, kappa 1, widths divided by B; G = 2 values in g2_value. New 1.197 (seed sd 0.016) vs held 1.137; spread held-out (56 points: 16+16 v3 and 24 Pythia) 1.168 (Sherpa/Herwig only 1.205), inner (8+8) 1.028. Per generator, new / spread / inner: Sherpa 1.12/1.11/1.01, Herwig 1.33/1.30/1.04, Pythia 1.14/1.12/- (all Pythia held-out points are uniformly spread, so Pythia has no inner group; its new and held-out points close alike, the direct check that the gap is placement). Uniform weights: new 13.4, inner 10.0, all held 12.6, spread 13.3. Selection events: 9.1% of the pooled held-out report events (exact, 9.1% for each generator; 20% of the report events come from the original run, half of whose events formed the stop half). Placement: new points within 0.1 of a face 88/83/88% (S/H/P), held-out 58/67/92%; Spearman of the event-shape excess against the distance from the box centre 0.39 (p 0.006), 0.34 (0.02), 0.32 (0.03). Largest residuals: 9 of the 10 largest are Herwig; the two largest (new 8918 2.55, held 8208 2.20) at shower couplings 0.82 and 0.91 of the range, driven by the event shapes; over all Herwig points the width rises with the shower coupling (Spearman 0.36, p 0.01); most others are baryon-count residuals near the cluster-model faces. Pythia shows no shower-coupling trend. Text: every claim of the G3CHECK paragraphs holds; 'about a tenth' stays (9.1%); '83%' stays; 'a third of their points in the inner part' becomes about a fifth (16 of 72) if Tab. accuracy is the G = 3 held-out set.",
+ "largest_check": {
+  "sherpa": {
+   "n": 48,
+   "width_vs_shower": [
+    -0.121,
+    0.4066
+   ],
+   "shapes_excess_vs_shower": [
+    -0.2,
+    0.1704
+   ],
+   "top5": [
+    [
+     "new",
+     7908,
+     1.324,
+     "nbaryon",
+     0.13
+    ],
+    [
+     "new",
+     7904,
+     1.309,
+     "nbaryon",
+     0.44
+    ],
+    [
+     "held",
+     7214,
+     1.295,
+     "nbaryon",
+     0.49
+    ],
+    [
+     "held",
+     7223,
+     1.278,
+     "nbaryon",
+     0.98
+    ],
+    [
+     "held",
+     7218,
+     1.276,
+     "nbaryon",
+     0.18
+    ]
+   ],
+   "top5_shapes": [
+    [
+     "new",
+     7904,
+     0.723,
+     0.44
+    ],
+    [
+     "new",
+     7916,
+     0.563,
+     0.07
+    ],
+    [
+     "new",
+     7923,
+     0.434,
+     0.19
+    ],
+    [
+     "held",
+     7214,
+     0.418,
+     0.49
+    ],
+    [
+     "held",
+     7223,
+     0.386,
+     0.98
+    ]
+   ]
+  },
+  "herwig": {
+   "n": 48,
+   "width_vs_shower": [
+    0.36,
+    0.012
+   ],
+   "shapes_excess_vs_shower": [
+    0.345,
+    0.0175
+   ],
+   "top5": [
+    [
+     "new",
+     8918,
+     2.546,
+     "B_total",
+     0.82
+    ],
+    [
+     "held",
+     8208,
+     2.196,
+     "nbaryon",
+     0.91
+    ],
+    [
+     "held",
+     8217,
+     1.619,
+     "nbaryon",
+     0.4
+    ],
+    [
+     "held",
+     8215,
+     1.615,
+     "1_minus_thrust",
+     0.8
+    ],
+    [
+     "new",
+     8908,
+     1.592,
+     "nbaryon",
+     0.12
+    ]
+   ],
+   "top5_shapes": [
+    [
+     "new",
+     8918,
+     8.512,
+     0.82
+    ],
+    [
+     "held",
+     8208,
+     4.449,
+     0.91
+    ],
+    [
+     "held",
+     8215,
+     2.069,
+     0.8
+    ],
+    [
+     "new",
+     8908,
+     1.435,
+     0.12
+    ],
+    [
+     "new",
+     8909,
+     1.289,
+     0.64
+    ]
+   ]
+  },
+  "pythia": {
+   "n": 48,
+   "width_vs_shower": [
+    -0.183,
+    0.2114
+   ],
+   "shapes_excess_vs_shower": [
+    -0.356,
+    0.0148
+   ],
+   "top5": [
+    [
+     "held",
+     40420,
+     1.476,
+     "mult_total",
+     0.97
+    ],
+    [
+     "held",
+     40409,
+     1.343,
+     "nbaryon",
+     0.33
+    ],
+    [
+     "new",
+     40523,
+     1.336,
+     "rho_heavy",
+     0.11
+    ],
+    [
+     "new",
+     40508,
+     1.313,
+     "nbaryon",
+     0.08
+    ],
+    [
+     "held",
+     40414,
+     1.267,
+     "nbaryon",
+     0.39
+    ]
+   ],
+   "top5_shapes": [
+    [
+     "held",
+     40420,
+     1.784,
+     0.97
+    ],
+    [
+     "new",
+     40523,
+     1.17,
+     0.11
+    ],
+    [
+     "held",
+     40409,
+     0.708,
+     0.33
+    ],
+    [
+     "held",
+     40421,
+     0.682,
+     0.05
+    ],
+    [
+     "new",
+     40516,
+     0.594,
+     0.21
+    ]
+   ]
+  }
+ },
+ "control": {
+  "file": "run/output/score_ctrl_G3X9s0_f320.json",
+  "master": 1.1820219217908463,
+  "published_master": 1.1820253708954356,
+  "max_per_point_difference": 0.00037,
+  "note": "this folder's code on CPU against lmx_runs/pythia's own scoring on GPU (cuda); same 72 points, same N_ref 1724760"
+ }
+}

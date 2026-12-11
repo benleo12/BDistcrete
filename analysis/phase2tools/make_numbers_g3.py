@@ -418,6 +418,7 @@ ObsDensePythiaStrangeStrict ObsThreeMixThrustStrict ObsThreeMixMultStrict ObsThr
 ObsThreeMixNbStrict ObsThreeMixStrangeStrict BaryonShiftErrors HerwigShowerShiftRatio WidthBinPercent
 WidthMeanPercentMin WidthMeanPercentMax TruncMaxPercent RefPassesThreeMix RefPassesWide AccFinalFacStrictMin
 AccFinalFacStrictMax AccFinalUniStrictMin AccFinalUniStrictMax
+IndepMixFac IndepHeldMixFac IndepSpreadMixFac IndepInnerMixFac IndepUniNew IndepUniInner IndepNewPythia IndepHeldPythia
 """.split())
 written = {re.match(r'\\newcommand\{\\([A-Za-z]+)\}', m).group(1) for m in macros}
 missing = sorted(EXPECTED - written)

@@ -422,6 +422,7 @@ IndepMixFac IndepHeldMixFac IndepSpreadMixFac IndepInnerMixFac IndepUniNew Indep
 WifiLossMeanOne WifiLossMeanTwo WifiLossMeanThree WifiLossFitOne WifiLossFitTwo WifiLossFitThree WifiWidthMeanOne
 WifiWidthMeanTwo WifiWidthMeanThree WifiWidthFitOne WifiWidthFitTwo WifiWidthFitThree WifiOwnGenMin WifiOwnGenMax
 WifiOutlierLogRatio BandThrustOne BandThrustFour BandThrustBigMin BandThrustBigMax LearnErrThrust
+CovFreshFourSherpa CovFreshFourHerwig CovFreshFourPythia CovFreshEightSherpa CovFreshEightHerwig CovFreshEightPythia
 """.split())
 written = {re.match(r'\\newcommand\{\\([A-Za-z]+)\}', m).group(1) for m in macros}
 missing = sorted(EXPECTED - written)

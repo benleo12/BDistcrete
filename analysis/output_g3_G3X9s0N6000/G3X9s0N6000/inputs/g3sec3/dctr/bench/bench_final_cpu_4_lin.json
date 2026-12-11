@@ -1,0 +1,121 @@
+{
+ "mix": "linear",
+ "generators": 3,
+ "device": "cpu",
+ "threads": 4,
+ "reps": 5,
+ "early_reps": 1,
+ "early_warmup": false,
+ "host": "cn085",
+ "model": "MIXG3X9s0",
+ "export": "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/run/output/models/MIXG3X9s0_cond.npz",
+ "ref": "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/app/inputs/reference_G3X9s0.npz",
+ "particles": "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/run/output/models/MIXG3X9s0_ref.npz",
+ "grid": "/mnt/beegfs/bassi/reweighting/lmx_runs/maxent_code/output/thrust_targets_nlo_point.npz",
+ "skip": [
+  "b_early"
+ ],
+ "torch": "2.7.1+cu126",
+ "cpu": "AMD EPYC 7532 32-Core Processor",
+ "n_events": 1724760,
+ "n_particles": 72286887,
+ "prep_seconds": 24.99568542605266,
+ "weights_per_network": {
+  "concatenation": 83857,
+  "late": 83857,
+  "separate": [
+   83557,
+   83557,
+   83557
+  ]
+ },
+ "one_time_seconds": {
+  "factorized": 347.6851403657347,
+  "late": 345.8022759091109,
+  "concatenation": 0.0,
+  "separate": 0.0
+ },
+ "store_GB": {
+  "factorized": 1.32461568,
+  "late": 7.06461696,
+  "concatenation_particles": 2.6023279319999997,
+  "concatenation_kept_features": 21.19385088
+ },
+ "a_weights_seconds": {
+  "factorized": 0.33335865708068013,
+  "late": 34.915074759628624,
+  "concatenation": 1057.2341287611052,
+  "separate": 1055.4420847841538
+ },
+ "a_all": {
+  "factorized": [
+   0.33388339588418603,
+   0.33508485089987516,
+   0.3329284247010946,
+   0.3333574030548334,
+   0.33335865708068013
+  ],
+  "late": [
+   35.504828130826354,
+   34.77952995803207,
+   34.915074759628624,
+   35.439412034116685,
+   34.80790746072307
+  ],
+  "concatenation": [
+   1057.2341287611052
+  ],
+  "separate": [
+   1055.4420847841538
+  ]
+ },
+ "n_network_step_seconds": {
+  "factorized": 0.6817399659194052,
+  "late": 69.11056396178901,
+  "concatenation": 3963.676331785042,
+  "separate": 4019.9106270321645
+ },
+ "n_all": {
+  "factorized": [
+   0.6794681516475976,
+   0.6817399659194052,
+   0.6733941901475191,
+   0.7116431449539959,
+   0.6979569508694112
+  ],
+  "late": [
+   69.11056396178901,
+   69.07409929903224,
+   69.4729640269652,
+   69.32142740767449,
+   68.98723515635356
+  ],
+  "concatenation": [
+   3963.676331785042
+  ],
+  "separate": [
+   4019.9106270321645
+  ]
+ },
+ "b_fit_step_seconds": {
+  "factorized": 3.079475593753159,
+  "late": 75.41682378808036
+ },
+ "b_all": {
+  "factorized": [
+   3.08873622585088,
+   3.06859132880345,
+   3.114102926105261,
+   3.079475593753159,
+   3.039090601261705
+  ],
+  "late": [
+   75.41301572090015,
+   75.49832803895697,
+   75.25662374217063,
+   75.41682378808036,
+   75.6698671109043
+  ]
+ },
+ "b_tilt_and_chi2_seconds": 2.362934756092727
+}

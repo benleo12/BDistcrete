@@ -1,0 +1,149 @@
+{
+ "mix": "linear",
+ "generators": 3,
+ "device": "cuda",
+ "threads": 12,
+ "reps": 5,
+ "early_reps": 5,
+ "early_warmup": true,
+ "host": "cn111",
+ "model": "MIXG3X9s0",
+ "export": "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/run/output/models/MIXG3X9s0_cond.npz",
+ "ref": "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/app/inputs/reference_G3X9s0.npz",
+ "particles": "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/run/output/models/MIXG3X9s0_ref.npz",
+ "grid": "/mnt/beegfs/bassi/reweighting/lmx_runs/maxent_code/output/thrust_targets_nlo_point.npz",
+ "skip": [
+  "b_early"
+ ],
+ "torch": "2.7.1+cu126",
+ "gpu": "NVIDIA H200",
+ "n_events": 1724760,
+ "n_particles": 72286887,
+ "prep_seconds": 22.779894665814936,
+ "weights_per_network": {
+  "concatenation": 83857,
+  "late": 83857,
+  "separate": [
+   83557,
+   83557,
+   83557
+  ]
+ },
+ "one_time_seconds": {
+  "factorized": 1.3984449608251452,
+  "late": 1.37171776778996,
+  "concatenation": 0.0,
+  "separate": 0.0
+ },
+ "store_GB": {
+  "factorized": 1.32461568,
+  "late": 7.06461696,
+  "concatenation_particles": 2.6023279319999997,
+  "concatenation_kept_features": 21.19385088
+ },
+ "a_weights_seconds": {
+  "factorized": 0.0047066714614629745,
+  "late": 0.10423665679991245,
+  "concatenation": 4.357835597358644,
+  "separate": 4.305552766658366
+ },
+ "a_all": {
+  "factorized": [
+   0.004827211610972881,
+   0.004746628925204277,
+   0.004697207361459732,
+   0.0047066714614629745,
+   0.004701077006757259
+  ],
+  "late": [
+   0.10442673228681087,
+   0.10423665679991245,
+   0.10419002920389175,
+   0.10406173020601273,
+   0.10449214652180672
+  ],
+  "concatenation": [
+   4.359051109291613,
+   4.359157797880471,
+   4.357759804464877,
+   4.357835597358644,
+   4.357596823014319
+  ],
+  "separate": [
+   4.30534658767283,
+   4.305179652757943,
+   4.305668811313808,
+   4.305552766658366,
+   4.3072648318484426
+  ]
+ },
+ "n_network_step_seconds": {
+  "factorized": 0.008035088889300823,
+  "late": 0.2029009899124503,
+  "concatenation": 12.895895330235362,
+  "separate": 12.795458828099072
+ },
+ "n_all": {
+  "factorized": [
+   0.008313877508044243,
+   0.008048739284276962,
+   0.008002459071576595,
+   0.008027438074350357,
+   0.008035088889300823
+  ],
+  "late": [
+   0.2029009899124503,
+   0.20245352387428284,
+   0.20265116728842258,
+   0.21348649263381958,
+   0.20649628899991512
+  ],
+  "concatenation": [
+   12.89362926222384,
+   12.89364460669458,
+   12.896314552985132,
+   12.89876866247505,
+   12.895895330235362
+  ],
+  "separate": [
+   12.795458828099072,
+   12.794760633260012,
+   12.790081033483148,
+   12.79626568686217,
+   12.795680947601795
+  ]
+ },
+ "gradcheck": {
+  "factorized": {
+   "gradient": 520.0225552088193,
+   "finite_difference": 520.0225552022554,
+   "rel_diff": 1.2622408170314834e-11,
+   "passes": true
+  },
+  "late": {
+   "gradient": -16.4698657606619,
+   "finite_difference": -16.46986572829216,
+   "rel_diff": 1.9653918981298565e-09,
+   "passes": true
+  },
+  "concatenation": {
+   "gradient": -997.7442560965901,
+   "finite_difference": -997.744256182159,
+   "rel_diff": 8.576235742917852e-11,
+   "passes": true
+  },
+  "control_concatenation_one_network_left_out": {
+   "gradient": -2926.1245324840756,
+   "finite_difference": -997.744256182159,
+   "rel_diff": 1.9327400427047416,
+   "passes": false
+  },
+  "separate": {
+   "gradient": 1353.0658340312111,
+   "finite_difference": 1353.0658343030761,
+   "rel_diff": 2.009251970548913e-10,
+   "passes": true
+  }
+ },
+ "gradcheck_ok": true
+}

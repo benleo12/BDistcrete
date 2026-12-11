@@ -419,6 +419,9 @@ ObsThreeMixNbStrict ObsThreeMixStrangeStrict BaryonShiftErrors HerwigShowerShift
 WidthMeanPercentMin WidthMeanPercentMax TruncMaxPercent RefPassesThreeMix RefPassesWide AccFinalFacStrictMin
 AccFinalFacStrictMax AccFinalUniStrictMin AccFinalUniStrictMax
 IndepMixFac IndepHeldMixFac IndepSpreadMixFac IndepInnerMixFac IndepUniNew IndepUniInner IndepNewPythia IndepHeldPythia
+WifiLossMeanOne WifiLossMeanTwo WifiLossMeanThree WifiLossFitOne WifiLossFitTwo WifiLossFitThree WifiWidthMeanOne
+WifiWidthMeanTwo WifiWidthMeanThree WifiWidthFitOne WifiWidthFitTwo WifiWidthFitThree WifiOwnGenMin WifiOwnGenMax
+WifiOutlierLogRatio BandThrustOne BandThrustFour BandThrustBigMin BandThrustBigMax LearnErrThrust
 """.split())
 written = {re.match(r'\\newcommand\{\\([A-Za-z]+)\}', m).group(1) for m in macros}
 missing = sorted(EXPECTED - written)

@@ -1,0 +1,139 @@
+--- ../../dctr/code/r2_ladder.py.v1	2026-12-10 18:08:47.000000000 -0500
++++ ../../dctr/code/r2_ladder.py	2026-12-10 18:08:45.000000000 -0500
+@@ -575,6 +575,24 @@
+ # that finds the file continues from its last checkpoint. A budget longer than one queue slot
+ # then runs as a chain of jobs and trains as one job would. Unset, nothing is written or read.
+ RESUME = '' if SCORE_FROM else os.environ.get('LADDER_RESUME', '')
++# g3sec3/dctr (h200preq preempts with requeue, 30 s grace): with LADDER_RESUME, LADDER_RESUME_EVERY=<n> also writes
++# the file every n steps of a member inside a segment (the members of a segment train one after another), and SIGTERM
++# writes it at the next step and exits (code 75); before training starts SIGTERM exits at once. The file then records
++# each member's own step in the segment (mstep), and a job that finds it continues every member from there without
++# repeating the segment's revive check, so the training is the one an uninterrupted job makes. The file is also
++# written once a segment is trained, before its closure check. LADDER_TEST_STOP=<member>:<step> stops there as
++# SIGTERM would (the smoke test of the resume). LADDER_STAGE_THREADS=<n> stages n runs at once (_stage_one).
++RESUME_EVERY = int(os.environ.get('LADDER_RESUME_EVERY', '0'))
++TEST_STOP = os.environ.get('LADDER_TEST_STOP', '')
++STAGE_THREADS = int(os.environ.get('LADDER_STAGE_THREADS', '1'))
++_STOP, _TRAINING = [], []
++if RESUME:
++    import signal as _signal
++    def _on_term(signum, frame):
++        if not _TRAINING:
++            print('SIGTERM before training: exit', flush=True); os._exit(143)
++        _STOP.append(signum)
++    _signal.signal(_signal.SIGTERM, _on_term)
+ # LADDER_GPU_FETCH=1 (with LADDER_MMAP=1) moves each gathered float16 batch to the device before
+ # the float32 standardization instead of after it. The arithmetic is the same and the result is
+ # bitwise equal to the CPU path (checked on an H200), only faster when the CPU is the bottleneck.
+@@ -1103,7 +1121,10 @@
+     _nref_per = NREF_TOTAL // len(_ref_from) if NREF_TOTAL else NREF_PER
+     if REF_RUNS or NREF_TOTAL:
+         print(f'[{tag}] reference: {_nref_per} events from each of {len(_ref_from)} training runs', flush=True)
+-    for rid in list(cfg['train']) + list(cfg['held']):
++    # g3sec3/dctr: the staging of one run (formerly the body of a loop over the runs), so that LADDER_STAGE_THREADS
++    # can run several at once; each run's work depends on that run alone, and the dictionaries are put back in run
++    # order afterwards, so the result is the serial one
++    def _stage_one(rid):
+         d = np.load(f'{DATA}/particles_full_{rid:04d}.npz')
+         part, msk = d['particles'], d['mask']
+         _csv = f'{DATA}/shapes_run_{rid:04d}.csv'
+@@ -1166,6 +1187,21 @@
+         else:
+             P[rid] = (part, msk)
+         del part, msk, d
++    _order = list(cfg['train']) + list(cfg['held'])
++    if STAGE_THREADS > 1:
++        from concurrent.futures import ThreadPoolExecutor
++        if _remove:
++            _SO._bp()                       # import the beam-photon rule once, before the threads
++        _t0s = _time.time()
++        with ThreadPoolExecutor(STAGE_THREADS) as _ex:
++            for _ in _ex.map(_stage_one, _order):
++                pass
++        for _D in (P, SH, NB, STR, tf, tm, Psub, SUBIDX, HEAD, FITIDX, TRAINIDX, REFROWS):
++            _it = [(r, _D[r]) for r in _order if r in _D]; _D.clear(); _D.update(_it)
++        print(f'[{tag}] staged {len(_order)} runs with {STAGE_THREADS} threads in {_time.time() - _t0s:.0f} s', flush=True)
++    else:
++        for rid in _order:
++            _stage_one(rid)
+     def obsvals(rid, o, idx=None):
+         v = (SH[rid][o].values if o in cfg['obs'] else (NB[rid] if o == 'nbaryon' else STR[rid]))
+         return v if idx is None else v[idx]
+@@ -1411,6 +1447,7 @@
+ 
+     step = 0; best = None; traj = []
+     revived = {}
++    MSTEP = {}                         # g3sec3/dctr: each member's step inside the current segment (resume)
+     SCORE_T = None
+     if SCORE_FROM:
+         _sv = torch.load(SCORE_FROM, map_location=DEV, weights_only=False)
+@@ -1435,10 +1472,12 @@
+             opts[mi].load_state_dict(_rs['opts'][mi]); schs[mi].load_state_dict(_rs['schs'][mi])
+             gens[mi].set_state(_rs['gens'][mi])
+         step, traj, revived, best = _rs['step'], _rs['traj'], _rs['revived'], _rs['best']
+-        print(f'[{tag}] RESUMED from {RESUME} at step {step} (best so far step {best[1] if best else None})', flush=True)
++        MSTEP.update(_rs.get('mstep', {}))
++        print(f'[{tag}] RESUMED from {RESUME} at step {step} (best so far step {best[1] if best else None})'
++              + (f', members inside the next segment at steps {dict(MSTEP)}' if MSTEP else ''), flush=True)
+ 
+     def save_resume():
+-        torch.save(dict(steps=STEPS, ens=len(models), ckpts=CKPTS, step=step, traj=traj, revived=revived,
++        torch.save(dict(steps=STEPS, ens=len(models), ckpts=CKPTS, step=step, traj=traj, revived=revived, mstep=dict(MSTEP),
+                         best=best, models=[m.state_dict() for m in models],
+                         emb_scale=[m.emb_scale for m in models],
+                         opts=[o.state_dict() for o in opts], schs=[s.state_dict() for s in schs],
+@@ -1469,7 +1508,7 @@
+         _ta = _atime()
+         # revive BEFORE the segment, so a fresh member always trains before it is judged,
+         # with a cosine over its REMAINING budget so it actually learns
+-        if REVIVE and step > 0:
++        if REVIVE and step > 0 and not MSTEP:          # MSTEP: resumed inside a segment, checked when it began
+             for mi in range(ENS):
+                 sd_i = member_sd(mi)
+                 if sd_i < 1e-3:
+@@ -1486,9 +1525,12 @@
+                     print(f'[{tag}] member {mi} COLLAPSED by step {step} '
+                           f'(logit sd {sd_i:.1e}); reinitialized with seed {ns}', flush=True)
+         _tb = _atime(); _nst = ck - step
++        _nms = sum(ck - MSTEP.get(mi, step) for mi in range(len(models)))     # member steps this job runs
++        _TRAINING.append(True)
+         for mi, m in enumerate(models):
+             opt, sch, g = opts[mi], schs[mi], gens[mi]
+-            for _ in range(ck - step):
++            _s0 = MSTEP.get(mi, step)
++            for _k in range(ck - _s0):
+                 if POINT_SAMPLING:
+                     # one draw per theta LABEL, then a run at that label: a label carried by
+                     # many runs (the 20 Herwig pseudo-runs) no longer dominates the draws
+@@ -1506,9 +1548,22 @@
+                 fb = torch.cat([ref_f[ir], _fj.to(DEV)]); mb = torch.cat([ref_m[ir], _mj.to(DEV)])
+                 th = torch.tensor(tn(cfg['train'][j]), device=DEV).float().expand(2048, cfg['ntheta'])
+                 loss = bce(m.f_from(m.emb(fb, mb), th), lab); opt.zero_grad(); loss.backward(); opt.step(); sch.step()
++                if RESUME:
++                    _cur = _s0 + _k + 1
++                    _halt = bool(_STOP) or TEST_STOP == f'{mi}:{_cur}'
++                    if _halt or (RESUME_EVERY and _cur % RESUME_EVERY == 0 and _cur < ck):
++                        MSTEP[mi] = _cur; save_resume()
++                        if _halt:
++                            print(f'[{tag}] STOPPED at member {mi} step {_cur} of segment {step}-{ck}: resume '
++                                  f'written', flush=True)
++                            os._exit(75)
++            MSTEP[mi] = ck
+         _tc = _atime()
++        if RESUME and RESUME_EVERY:
++            save_resume()              # the segment trained, its closure check pending
+         step = ck
+         ms = master(closure('stop'))
++        MSTEP.clear()
+         _td = _atime()
+         traj.append((ck, ms))
+         # select on |width - 1|: the null is 1, and minimizing the width itself would reward
+@@ -1524,7 +1579,7 @@
+         if ARCH_TIME:
+             _te = _atime()
+             print(f'[{tag}] time at step {ck}: {_nst} steps x {len(models)} members {_tc - _tb:.2f} s '
+-                  f'({1e3*(_tc - _tb)/max(_nst*len(models), 1):.4f} ms per member step), revive check '
++                  f'({1e3*(_tc - _tb)/max(_nms, 1):.4f} ms per member step), revive check '
+                   f'{_tb - _ta:.2f} s, stop eval {_td - _tc:.2f} s, save {_te - _td:.2f} s', flush=True)
+         if PATIENCE and best is not None and ck - best[1] >= PATIENCE:
+             print(f'[{tag}] stopping at step {ck}: the stop width has not improved for {PATIENCE} steps '

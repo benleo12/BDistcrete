@@ -1,7 +1,7 @@
-# Three generators: the code of the paper's last chapter
+# Three generators: the code of the paper's mixture
 
-The paper's three-generator chapter mixes Sherpa, Herwig and Pythia. Its network, G3X9s0, is
-released as `MIX26` (`analysis/release`). This folder holds the code of that chapter as it ran on
+The paper's mixture is the one of Sherpa, Herwig and Pythia, from Sec. 3 on. Its network, G3X9s0,
+is released as `MIX26` (`analysis/release`). This folder holds the code of that mixture as it ran on
 the Symmetry cluster at Perimeter in November and December 2026, in the folder
 `/mnt/beegfs/bassi/reweighting/lmx_runs/pythia`. `docs/REPRODUCE.md` (Three generators) gives the
 commands in order. The scripts keep the cluster paths of that run, as the two-generator scripts of
@@ -13,10 +13,13 @@ commands in order. The scripts keep the cluster paths of that run, as the two-ge
 | `designs/` | `pythia/designs` | the 384 Pythia parameter points (360 for training, 24 held out) |
 | `app/` | `pythia/app` | the application: inputs, learning uncertainty, the bands of Sec. 5, App. C |
 | `release/` | `pythia/run`, `pythia/run/release_g3` | the release of `MIX26` |
+| `sec3/` | `g3sec3` | Sec. 3 and the appendices at three generators: DCTR, late fusion, the learning band against the number of members, the independent points, the cost (`sec3/README.md`) |
 
 The numbers and the figures of the chapter are made on a laptop by `app/finish_g3.sh` from the
 cluster's outputs, with `analysis/phase2tools/make_numbers_g3.py` and `analysis/figs_g3.py`.
-`analysis/output_g3_G3X9s0N6000` holds what it wrote for the paper.
+`analysis/output_g3_G3X9s0N6000` holds what it wrote for the paper. The numbers of Sec. 3 and the
+appendices come from the four `results.json` of `sec3/`, which `make_numbers_g3.py` reads from
+`output_g3_G3X9s0N6000/G3X9s0N6000/inputs/g3sec3`.
 
 ## scripts
 

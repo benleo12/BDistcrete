@@ -14,8 +14,9 @@ box of parameters. The paper's classifier is factorized: its log weight is an in
 learned functions of the event and of the parameters, so a new point does not need the particles
 again. The paper compares it with the DCTR network, which appends the parameters to every particle.
 Generators mix linearly: a prediction is the sum of each generator's prediction times its share.
-The paper builds this up with Sherpa and Herwig, seventeen parameters (eight of each and the share
-of Herwig), and then adds Pythia, twenty-six parameters. From the same events every prediction gets
+The paper builds this up from one to three parameters of Sherpa, through each generator alone with
+eight, to the mixture of Sherpa, Herwig and Pythia, twenty-six parameters (eight of each and the shares
+of Herwig and Pythia). From the same events every prediction gets
 its bands: the generator band, its spread when every parameter, the shares included, is drawn from
 its prior; the learning band, the uncertainty of the trained weights themselves; and the theory
 band, from the variations of an NNLL+NLO thrust calculation that a maximum-entropy weight imposes

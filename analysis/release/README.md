@@ -476,7 +476,7 @@ The paper's central point is every generator at its own defaults with equal shar
 this on the deposited files, the central predictions before and after the calculation with
 their statistical errors, learning bands and theory band, and the generator band over the 2000
 points before and after, and compares every number with the paper's (`examples/paper_numbers_MIX26.json`
-for the three generators and `examples/paper_numbers.json` for two, generated from the rate-and-shape
+for the paper's three generators and `examples/paper_numbers.json` for the earlier mixture of two, generated from the rate-and-shape
 outputs of the paper's code):
 
 ```
@@ -728,8 +728,8 @@ are released as `E` and `F`.
 |---|---|---|---|---|
 | `E` | Sherpa 3 | 8 | the shower coupling and seven Ahadic hadronization parameters, among them the strange and the baryon fraction. Trained on 352 runs, closure measured at 24 held-out points | Stage D |
 | `F` | Herwig 7.3 | 8 | the shower coupling, the shower cutoff and six cluster hadronization parameters, among them the diquark weight that sets baryon production. Trained on 368 runs, closure measured at 24 held-out points | Stage E |
-| `MIX17` | Sherpa and Herwig | 17 | the `E` box, the `F` box, and the mixing fraction, 0 for Sherpa alone and 1 for Herwig alone. Reference sample of 1,149,840 events, closure measured at the 48 held-out points of both generators | the seventeen-parameter mixture |
-| `MIX26` | Sherpa, Herwig and Pythia 8.3 | 26 | the `E` box, the `F` box, a box of the Pythia shower and string parameters, and the shares of Herwig and Pythia. Reference sample of 1,724,760 events, closure measured at the 72 held-out points of the three generators | the three-generator mixture of the last chapter |
+| `MIX17` | Sherpa and Herwig | 17 | the `E` box, the `F` box, and the mixing fraction, 0 for Sherpa alone and 1 for Herwig alone. Reference sample of 1,149,840 events, closure measured at the 48 held-out points of both generators | an earlier mixture of two generators, no longer in the paper |
+| `MIX26` | Sherpa, Herwig and Pythia 8.3 | 26 | the `E` box, the `F` box, a box of the Pythia shower and string parameters, and the shares of Herwig and Pythia. Reference sample of 1,724,760 events, closure measured at the 72 held-out points of the three generators | the mixture |
 
 `E`, `F`, `MIX17` and `MIX26` are the networks of the paper. The networks of the paper's Stages A, B and C
 (one, two and three parameters) are not here, and neither are those of an earlier draft, which the

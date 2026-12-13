@@ -1,0 +1,366 @@
+{
+ "macros": {
+  "AccPFacStrict": {
+   "value": "1.075",
+   "source": "g3sec3/misc/tables.json (tables.py: strict fresh-only, T = 1, widths / B, mean and sd over seeds 0-2), PS9s0-2 (data_p_f320_nb)"
+  },
+  "AccPFacStrictSd": {
+   "value": "0.003",
+   "source": "g3sec3/misc/tables.json (tables.py: strict fresh-only, T = 1, widths / B, mean and sd over seeds 0-2)"
+  },
+  "AccPUniStrict": {
+   "value": "10.9",
+   "source": "g3sec3/misc/tables.json (tables.py: strict fresh-only, T = 1, widths / B, mean and sd over seeds 0-2)"
+  },
+  "AccThreeMixFacStrict": {
+   "value": "1.120",
+   "source": "g3sec3/misc/tables.json (tables.py: strict fresh-only, T = 1, widths / B, mean and sd over seeds 0-2), G3X9s0-2 (data_g3_f320_nb); = numbers_g3.tex",
+   "g2": "AccDenseMixFacStrict 1.096"
+  },
+  "AccThreeMixFacStrictSd": {
+   "value": "0.020",
+   "source": "g3sec3/misc/tables.json (tables.py: strict fresh-only, T = 1, widths / B, mean and sd over seeds 0-2)",
+   "g2": "0.019"
+  },
+  "AccThreeMixUniStrict": {
+   "value": "11.5",
+   "source": "g3sec3/misc/tables.json (tables.py: strict fresh-only, T = 1, widths / B, mean and sd over seeds 0-2)",
+   "g2": "10.8"
+  },
+  "AccFinalFacStrictMin": {
+   "value": "1.04",
+   "source": "unchanged: Stage P (1.075) and the G = 3 mixture (1.120) lie inside the published range of Stages A-E and the G = 2 mixture, whose ends are Stages D and B",
+   "g2": 1.04
+  },
+  "AccFinalFacStrictMax": {
+   "value": "1.20",
+   "source": "unchanged: Stage P (1.075) and the G = 3 mixture (1.120) lie inside the published range of Stages A-E and the G = 2 mixture, whose ends are Stages D and B",
+   "g2": 1.2
+  },
+  "AccFinalUniStrictMin": {
+   "value": "5.3",
+   "source": "unchanged: Stage P (10.9) and the G = 3 mixture (11.5) lie inside the published range, whose ends are Stages A and E",
+   "g2": 5.3
+  },
+  "AccFinalUniStrictMax": {
+   "value": "12.2",
+   "source": "unchanged: Stage P (10.9) and the G = 3 mixture (11.5) lie inside the published range, whose ends are Stages A and E",
+   "g2": 12.2
+  },
+  "ObsDensePythiaThrustStrict": {
+   "value": "1.10",
+   "source": "g3sec3/misc/tables.json (tables.py: strict fresh-only, T = 1, widths / B, mean and sd over seeds 0-2) per observable, Stage P"
+  },
+  "ObsThreeMixThrustStrict": {
+   "value": "1.10",
+   "source": "g3sec3/misc/tables.json (tables.py: strict fresh-only, T = 1, widths / B, mean and sd over seeds 0-2) per observable, G = 3 mixture",
+   "g2": "ObsDenseMixThrustStrict"
+  },
+  "ObsDensePythiaMultStrict": {
+   "value": "1.03",
+   "source": "g3sec3/misc/tables.json (tables.py: strict fresh-only, T = 1, widths / B, mean and sd over seeds 0-2) per observable, Stage P"
+  },
+  "ObsThreeMixMultStrict": {
+   "value": "1.05",
+   "source": "g3sec3/misc/tables.json (tables.py: strict fresh-only, T = 1, widths / B, mean and sd over seeds 0-2) per observable, G = 3 mixture",
+   "g2": "ObsDenseMixMultStrict"
+  },
+  "ObsDensePythiaBtotStrict": {
+   "value": "1.09",
+   "source": "g3sec3/misc/tables.json (tables.py: strict fresh-only, T = 1, widths / B, mean and sd over seeds 0-2) per observable, Stage P"
+  },
+  "ObsThreeMixBtotStrict": {
+   "value": "1.15",
+   "source": "g3sec3/misc/tables.json (tables.py: strict fresh-only, T = 1, widths / B, mean and sd over seeds 0-2) per observable, G = 3 mixture",
+   "g2": "ObsDenseMixBtotStrict"
+  },
+  "ObsDensePythiaRhoHStrict": {
+   "value": "1.09",
+   "source": "g3sec3/misc/tables.json (tables.py: strict fresh-only, T = 1, widths / B, mean and sd over seeds 0-2) per observable, Stage P"
+  },
+  "ObsThreeMixRhoHStrict": {
+   "value": "1.14",
+   "source": "g3sec3/misc/tables.json (tables.py: strict fresh-only, T = 1, widths / B, mean and sd over seeds 0-2) per observable, G = 3 mixture",
+   "g2": "ObsDenseMixRhoHStrict"
+  },
+  "ObsDensePythiaNbStrict": {
+   "value": "1.14",
+   "source": "g3sec3/misc/tables.json (tables.py: strict fresh-only, T = 1, widths / B, mean and sd over seeds 0-2) per observable, Stage P"
+  },
+  "ObsThreeMixNbStrict": {
+   "value": "1.27",
+   "source": "g3sec3/misc/tables.json (tables.py: strict fresh-only, T = 1, widths / B, mean and sd over seeds 0-2) per observable, G = 3 mixture",
+   "g2": "ObsDenseMixNbStrict"
+  },
+  "ObsDensePythiaStrangeStrict": {
+   "value": "1.00",
+   "source": "g3sec3/misc/tables.json (tables.py: strict fresh-only, T = 1, widths / B, mean and sd over seeds 0-2) per observable, Stage P"
+  },
+  "ObsThreeMixStrangeStrict": {
+   "value": "1.03",
+   "source": "g3sec3/misc/tables.json (tables.py: strict fresh-only, T = 1, widths / B, mean and sd over seeds 0-2) per observable, G = 3 mixture",
+   "g2": "ObsDenseMixStrangeStrict"
+  },
+  "ThreeMixSherpaPointsStrict": {
+   "value": "1.06",
+   "source": "g3sec3/misc/tables.json (tables.py: strict fresh-only, T = 1, widths / B, mean and sd over seeds 0-2) per generator (= numbers_g3.tex)"
+  },
+  "ThreeMixHerwigPointsStrict": {
+   "value": "1.18",
+   "source": "g3sec3/misc/tables.json (tables.py: strict fresh-only, T = 1, widths / B, mean and sd over seeds 0-2) per generator (= numbers_g3.tex)"
+  },
+  "ThreeMixPythiaPointsStrict": {
+   "value": "1.11",
+   "source": "g3sec3/misc/tables.json (tables.py: strict fresh-only, T = 1, widths / B, mean and sd over seeds 0-2) per generator (= numbers_g3.tex)"
+  },
+  "BaryonShiftErrors": {
+   "value": "80",
+   "source": "resp_fit3.json: largest |linear slope over the half-range| of the mean baryon count, in per-run (80k) errors: S baryon_fraction 79.1, H pwtdiquark 81.6, P prob_qq_q 84.4",
+   "g2": "80 (S BARYON_FRACTION 79.1, H PwtDIquark 81.6)"
+  },
+  "HerwigShowerShiftRatio": {
+   "value": "2",
+   "source": "resp_fit3.json: shower-coupling slope on 1-T, B_T, rho_H relative to Sherpa: {\"H\": {\"1_minus_thrust\": 1.89, \"B_total\": 1.83, \"rho_heavy\": 2.34}, \"P\": {\"1_minus_thrust\": 0.85, \"B_total\": 0.87, \"rho_heavy\": 1.0}}",
+   "g2": "2"
+  },
+  "PythiaShowerShiftRatio": {
+   "value": "0.9",
+   "source": "resp_fit3.json, as HerwigShowerShiftRatio for Pythia (mean over the three shapes)"
+  },
+  "WidthBinPercent": {
+   "value": "1",
+   "source": "tables.json perbin: G = 3 mixture at its Herwig points (widths 1.16-1.24), 25-bin shapes 0.86-1.19 percent per bin",
+   "g2": "1 (0.85-1.13)"
+  },
+  "WidthMeanPercentMin": {
+   "value": "0.3",
+   "source": "means_noise.json: rms relative error of the means at the Herwig points, shapes and n_ch, raw 0.27-0.66 percent",
+   "g2": "0.3"
+  },
+  "WidthMeanPercentMax": {
+   "value": "0.7",
+   "source": "means_noise.json, as above",
+   "g2": "0.5"
+  },
+  "TruncMaxPercent": {
+   "value": "0.045",
+   "source": "resp_p.json truncation (Pythia 360 runs, input count = photon-free mult_total + beam photons) and truncation_fraction.json: Stage A 0.0447%, Stage B 0.0375%, Stage C 0.0379%, Stage P (360 runs) 0.0207%, three-generator mixture (1080 runs) 0.0372%",
+   "g2": "0.046"
+  },
+  "TruncMinPercent": {
+   "value": "0.021",
+   "source": "as TruncMaxPercent",
+   "g2": "0.037"
+  },
+  "TruncNchFortySixEstPercent": {
+   "value": "1.0",
+   "source": "central_nch.json: fraction with n_ch >= 46 at the G = 3 default point, dropped particles charged as the ten softest stored",
+   "g2": "1.1 (paper: about one percent)"
+  },
+  "TruncNchFortySixBoundPercent": {
+   "value": "15",
+   "source": "central_nch.json: same, every dropped particle charged",
+   "g2": "15 (paper: about fifteen percent)"
+  },
+  "TruncNchMeanBoundPercent": {
+   "value": "0.012",
+   "source": "central_nch.json: mean n_ch, all dropped charged",
+   "g2": "0.016 (paper: less than 0.02 percent)"
+  },
+  "RefPassesThreeMix": {
+   "value": "385",
+   "source": "1024 reference events per step and member (r2_ladder.py): G = 3 mixture (648000 steps, 1724760 events) 385, G = 2 mixture (324000, 1149840) 289, wide scan (18000, 63000) 293, toy (28000, 100000) 287, Stage D (324000, 4224000) 79, Stage E (324000, 4416000) 75, Stage P (324000, 4320000) 77"
+  },
+  "RefPassesWide": {
+   "value": "293",
+   "source": "as RefPassesThreeMix"
+  },
+  "RankKTwoThree": {
+   "value": "135",
+   "source": "3 K_2, K_2 = 1 + d + d(d+1)/2 = 45 at d = 8",
+   "g2": "2K_2 = 90"
+  },
+  "RankLeadThree": {
+   "value": "27",
+   "source": "3(d + 1) at d = 8, within K = 48",
+   "g2": "2(d + 1) = 18"
+  }
+ },
+ "notes": {
+  "selection": "Repeating the checkpoint choice with the expected no-difference width (1.0144 for G3X9, 1.0130 for PS9) as target leaves every choice unchanged (G3X9s0-2: 600k, 612k, 642k; PS9s0-2: 306k, 282k, 312k): {\"G3X9s0\": false, \"G3X9s1\": false, \"G3X9s2\": false, \"PS9s0\": false, \"PS9s1\": false, \"PS9s2\": false}",
+  "largest_observable": {
+   "ThreeMix": "nbaryon",
+   "P": "nbaryon"
+  },
+  "stages": "Stage P: Pythia, d = 8, shower coupling and cutoff, six string parameters, 360 training runs, 24 held-out points. Mixture: all three generators, d = 26, those of Stages D, E and P and two fractions, 1080 training runs, 72 held-out points (+ 72 independent points once fork C has the 24 Pythia ones).",
+  "baryon_range": "baryon-count widths of the larger models: D 1.18, E 1.26 (numbers.tex), P 1.14, G = 3 mixture 1.27: range 1.14 to 1.27",
+  "tune_ranges": {
+   "alphas_fsr": {
+    "range": [
+     0.13333333333333336,
+     0.13966666666666666
+    ],
+    "ratio_lep": 2.5333333333333297,
+    "ratio_all": 0.527777777777777
+   },
+   "ptmin": {
+    "range": [
+     0.4166666666666667,
+     0.5833333333333334
+    ],
+    "ratio_lep": 1.666666666666667,
+    "ratio_all": 1.666666666666667
+   },
+   "alund": {
+    "range": [
+     0.6133333333333334,
+     0.7466666666666667
+    ],
+    "ratio_lep": 0.35087719298245607,
+    "ratio_all": 0.2898550724637681
+   },
+   "blund": {
+    "range": [
+     0.88,
+     1.08
+    ],
+    "ratio_lep": 1.1111111111111116,
+    "ratio_all": 0.39999999999999997
+   },
+   "sigma_pt": {
+    "range": [
+     0.31333333333333335,
+     0.3566666666666667
+    ],
+    "ratio_lep": 0.8333333333333326,
+    "ratio_all": 0.5627705627705627
+   },
+   "prob_s_ud": {
+    "range": [
+     0.197,
+     0.237
+    ],
+    "ratio_lep": 1.481481481481482,
+    "ratio_all": 0.36363636363636376
+   },
+   "prob_qq_q": {
+    "range": [
+     0.07183333333333333,
+     0.09016666666666667
+    ],
+    "ratio_lep": 2.0370370370370385,
+    "ratio_all": 0.9166666666666665
+   },
+   "meson_ud_vector": {
+    "range": [
+     0.45,
+     0.55
+    ],
+    "ratio_lep": 0.8333333333333335,
+    "ratio_all": 0.18181818181818185
+   }
+  },
+  "central_nch": {
+   "g3": {
+    "nch": {
+     "as_used": 18.00739825112224,
+     "est": 18.007678183915168,
+     "bound": 18.00964432261823,
+     "rel_shift_est": 1.5545432439756368e-05,
+     "rel_shift_bound": 0.00012473048380812202
+    },
+    "b46": {
+     "as_used": 0.0005214385567633699,
+     "est": 0.0005266140150893428,
+     "bound": 0.0005994518945710899,
+     "rel_est": 0.009925346445605276,
+     "rel_bound": 0.14961175539445692
+    },
+    "trunc_w": 0.00035633600637856967
+   },
+   "g2_check": {
+    "nch": {
+     "as_used": 17.778125691431143,
+     "est": 17.77848418293059,
+     "bound": 17.780894092114046,
+     "rel_shift_est": 2.016475221688907e-05,
+     "rel_shift_bound": 0.00015571949096071513
+    },
+    "b46": {
+     "as_used": 0.000613848052374673,
+     "est": 0.0006207643942838666,
+     "bound": 0.0007068798503823139,
+     "rel_est": 0.011267188813970597,
+     "rel_bound": 0.15155509192828287
+    }
+   }
+  },
+  "pythia_curvature": {
+   "1_minus_thrust": {
+    "nl_frac": 0.0008106532453795583,
+    "top": [
+     [
+      "blund",
+      0.5328257573789456
+     ],
+     [
+      "sigma_pt",
+      0.22457141924996876
+     ]
+    ]
+   },
+   "mult_total": {
+    "nl_frac": 0.005468043041713339,
+    "top": [
+     [
+      "blund",
+      0.28154842987355866
+     ],
+     [
+      "alphas_fsr",
+      0.180237018867087
+     ]
+    ]
+   },
+   "B_total": {
+    "nl_frac": 0.0010437492971042616,
+    "top": [
+     [
+      "blund",
+      0.5120809710472419
+     ],
+     [
+      "sigma_pt",
+      0.17667836662138575
+     ]
+    ]
+   },
+   "rho_heavy": {
+    "nl_frac": 0.0004049910514764396,
+    "top": [
+     [
+      "blund",
+      0.5434289443567498
+     ],
+     [
+      "alphas_fsr",
+      0.1439908566852869
+     ]
+    ]
+   },
+   "nbaryon": {
+    "nl_frac": 0.004380221765197202,
+    "top": [
+     [
+      "prob_qq_q",
+      0.5161160648457148
+     ],
+     [
+      "blund",
+      0.14005655864518393
+     ]
+    ]
+   }
+  }
+ }
+}

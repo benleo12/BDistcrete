@@ -5,9 +5,10 @@ that make it. The paper's numbers come from one complete run of the scripts of `
 Symmetry cluster at Perimeter, in November 2026, and the commands below are those of that run.
 Three later steps changed the numbers of Tables 2 and 3: the strict test on fresh events only, the
 checkpoint selection with the photon-free observables, and the division of the closure width by B
-(Fresh events, photon-free selection and the division by B, below). From Sec. 4 on, the paper's
-mixture also contains Pythia: Figs. 7 to 9 and 11 to 14 and the macros of `numbers_g3.tex` come
-from a later run with three generators (Three generators, below). The run scored every trained
+(Fresh events, photon-free selection and the division by B, below). The paper's mixture is the one
+of Sherpa, Herwig and Pythia: its rows of Tables 2, 3 and 8, Stage P, Figs. 4, 6, 7 to 9 and 11 to
+14 and the macros of `numbers_g3.tex` come from later runs with three generators (Three generators,
+below). The two-generator mixture of this run is no longer in the paper. The run scored every trained
 network again and propagated every uncertainty, with three choices that run through everything:
 
 - **The two generators mix linearly.** A prediction at the fraction xi of Herwig is
@@ -119,8 +120,8 @@ and command remain available below.
 
 ## Figures
 
-Figs. 7 to 9 and 11 to 14 are drawn by `figs_g3.py` from the three-generator chain (Three
-generators, below). The table also names the commands of their two-generator versions, which use
+Figs. 4, 6, 7 to 9 and 11 to 14 are drawn from the three-generator runs (Three generators,
+below). The table also names the commands of their two-generator versions, which use
 the same renderers.
 
 The current paper uses **rate-and-shape matching** for the QCD application.
@@ -138,9 +139,9 @@ canvases, included at full paper width. Explanations are in captions.
 | 1 | overview | TikZ in `main.tex` |
 | 2 | factorized network | TikZ in `main.tex` |
 | 3 | Stage C closure map | `figs_r8.py map`, `valid_map_C_P2augfullfac0_report.json`, `xp_null.json`, the files in `$L/stats/farm_reselB/output`, divided by B; how the figure was drawn from them is not recorded |
-| 4 | learning residuals, split by generator | `figs_r8.py coverage`, the three `output/oos/wifi_coverage_MIXGEOV3S9*.json` files; how the figure was drawn from them is not recorded |
+| 4 | learning residuals, split by generator | `figs_g3.py coverage` (`analysis/g3/sec3/build/build.sbatch`), the three `output_g3_G3X9s0N6000/G3X9s0N6000/inputs/wifi_coverage_G3X9s{0,1,2}.json` files (Three generators, below). Two generators: `figs_r8.py coverage`, `output/oos/wifi_coverage_MIXGEOV3S9*.json` |
 | 5 | rank scan at 160,000 comparison events | `figs_r8.py kscan`, the `rank_scan_final.json` of `$L/stats/farm_reselB/output`, `scan_strict`; how the figure was drawn from it is not recorded |
-| 6 | computational cost | `figs_r8.py cost`, the CPU/GPU `_lin` benchmark files |
+| 6 | computational cost | `figs_r8.py cost` with `BENCH_DIR=output_g3_G3X9s0N6000/G3X9s0N6000/inputs/g3sec3/dctr/bench` (`analysis/g3/sec3/build/costfig.sbatch`), the three-generator CPU and GPU benchmark files. Two generators: the `_lin` benchmark files of `output/` |
 | 7 | thrust and multiplicity, before and after QCD matching | `figs_g3.py before_after`. Two generators: `rate_matching_paper.py`, `rate_matching_outputs.py`, then `plot_before_after_distributions.py` below |
 | 8 | thrust-bin rates over DELPHI's in the window, before and after matching | `figs_g3.py window`. Two generators: `rate_matching_outputs.py`, `output/rate_shape/rate_shape.npz` |
 | 9 | thrust at the central point over DELPHI, the generators alone and with the calculation imposed, with their bands | `figs_g3.py bands`. Two generators: `rate_matching_outputs.py`, rate-matched `three_bands_MIXGEOV3S9_lin.npz/json` and `theory_variations_MIX_lin.json` |
@@ -210,13 +211,13 @@ itself remains NNLL+NLO; this update changes which of its information is imposed
 | table | what it shows | from (`output/` unless stated) | made by |
 |---|---|---|---|
 | 1 | the models, their numbers of parameters, training runs and held-out points | the designs and the data sets of App. A.1 | typed in `main.tex` |
-| 2 | closure widths of every model, both networks, three ensembles, using 160,000 comparison events per point | Stages A to C: `p2augfullstrict_<S>_<net>_s<k>.json`, with `p2augstrict_<S>_<net>_s<k>.json` where the training uses that prefix. Stages D and E: `p2v3fullstrict_{E,F}_<net>_s<k>.json`. Mixture: `p2v3fullstrict_MIX_{fac,cat}_s<k>.json`. Here `fac` is factorized and `cat` is conventional DCTR. The files are those of `output/oos/`, written by the fresh-only test; `p2augstrict_B_fac_s{1,2}.json` and `p2v3fullstrict_E_fac_s0.json` come from `resel/rescore/results` | the fresh-only test and the photon-free selection **(data, GPU)**, `make_farm_freshB.py`, then `make_numbers.py` with `NUMBERS_TEST=1` (`\Acc{Aug,Dense}*Strict*`) |
-| 3 | closure widths per observable, Stages D and E and the mixture, using 160,000 comparison events per point | as Table 2 | as Table 2 (`\ObsDense*Strict`) |
+| 2 | closure widths of every model, both networks, three ensembles, using 160,000 comparison events per point | Stages A to C: `p2augfullstrict_<S>_<net>_s<k>.json`, with `p2augstrict_<S>_<net>_s<k>.json` where the training uses that prefix. Stages D and E: `p2v3fullstrict_{E,F}_<net>_s<k>.json`. Stage P and the mixture of three generators: the three-generator runs, `analysis/g3/sec3` (`misc`, `dctr`; `\AccDensePythia*`, `\AccThreeMix*`). Here `fac` is factorized and `cat` is conventional DCTR. The files are those of `output/oos/`, written by the fresh-only test; `p2augstrict_B_fac_s{1,2}.json` and `p2v3fullstrict_E_fac_s0.json` come from `resel/rescore/results` | the fresh-only test and the photon-free selection **(data, GPU)**, `make_farm_freshB.py`, then `make_numbers.py` with `NUMBERS_TEST=1` (`\Acc{Aug,Dense}*Strict*`) |
+| 3 | closure widths per observable, Stages D, E and P and the mixture, using 160,000 comparison events per point | as Table 2 | as Table 2 (`\ObsDense*Strict`); Stage P and the mixture: `analysis/g3/sec3/misc` (`\ObsDensePythia*`, `\ObsThreeMix*`) |
 | 4 | the four uncertainty components of the matched thrust prediction and how each is evaluated | | typed in `main.tex`, with `\TbNodes` |
 | 5 | parameters of Stages A to C | the designs `gen/designs/stage{A,B,C}_design_aug.csv` (App. A.1) | typed in `main.tex` |
 | 6 | parameters of Stage P (Pythia) | the design `analysis/release/generators/stageP_design.csv` and the box in `analysis/release/STAGES.md` | typed in `main.tex` |
 | 7 | parameters of Stages D and E | the designs `analysis/release/generators/stage{E,F}_design_v3all.csv` and the boxes in `analysis/release/STAGES.md` | typed in `main.tex` |
-| 8 | loss and closure width of the ensemble average and of the fitted combination, using 40,000 comparison events per point | `wifi_MIXGEOV3S9{,s1,s2}_diag.json`, `wifi_MIXGEOV3S9{,s1,s2}_fit.json` | `symmetry/rerun/wifi_cov_lmx.sbatch` **(data)**, then `make_numbers.py` (`\Wifi{Loss,Width}*`) |
+| 8 | loss and closure width of the ensemble average and of the fitted combination, using 40,000 comparison events per point | the three-generator trainings G3X9s0-2 | `analysis/g3/sec3/nconv3` (`code/collect3.py`), then `make_numbers_g3.py` (`\Wifi{Loss,Width}*`) **(data)** |
 
 The macro generator still reads both historical sample sizes and writes both
 `Std` and `Strict` families. Only the `Strict` closure results appear in Tables 2
@@ -245,7 +246,10 @@ into `output/published_copies`, and any macro of its list that it did not write.
 `lmx_figs_cost` writes the file again with all of them. That `numbers_lin.tex` was the paper's
 `numbers.tex` until the three later steps. The paper's file is now `make_numbers.py` with
 `NUMBERS_TEST=1` on `$L/stats/farm_reselB/output`, `stats/numbers_test_reselB_k1.tex` (Fresh events,
-photon-free selection and the division by B, below). The macros come in families:
+photon-free selection and the division by B, below). The paper reads `numbers_g3.tex` after it
+(Three generators, below), which redefines every number of the mixture and adds Stage P, so for the
+mixture the rows below give the sources of two-generator values that the paper no longer shows. The
+macros come in families:
 
 | macros | where in the paper | read from (`output/`) | made by |
 |---|---|---|---|
@@ -790,14 +794,14 @@ fourth point, so `NTASK=4`), into `stats/out/bias_{0..3}.npz`. Its submission li
 recorded. The step from these files to `\WidthBinPercent` and `\WidthMeanPercent{Min,Max}` in the
 paper's `review_numbers.tex` is not recorded in these folders.
 
-## Three generators (the last chapter)
+## Three generators
 
-From Sec. 4 on, the paper's mixture is that of Sherpa, Herwig and Pythia: the closure at three
-generators at the start of Sec. 4, the propagation of Secs. 4.2 and 4.3 and App. C.1, the
-application of Sec. 5 and the parts of Apps. B and C that predict thrust. Secs. 2 and 3 and their
-tables stay at two generators. Its code is in
-`analysis/g3`, whose README maps each folder to the cluster folder it ran in,
-`/mnt/beegfs/bassi/reweighting/lmx_runs/pythia` (`$P` below), in November and December 2026.
+The paper's mixture is that of Sherpa, Herwig and Pythia, twenty-six parameters: its rows of
+Tables 2, 3 and 8 and every mixture number of Sec. 3 and the appendices, Stage P, the propagation of
+Secs. 4.2 and 4.3 and App. C.1, the application of Sec. 5 and the parts of Apps. B and C that
+predict thrust. Its code is in `analysis/g3`, whose README maps each folder to the cluster folder it
+ran in, `/mnt/beegfs/bassi/reweighting/lmx_runs/pythia` (`$P` below) and, for the numbers of
+Sec. 3 and the appendices, `lmx_runs/g3sec3`, in November and December 2026.
 
 **Pythia runs (data).** The design is `designs/stageP_design.csv` (`scripts/make_design_p.py`): 360
 training points and 24 held out, with run ids 40000-40359 and 40400-40423. `scripts/make_tasks_p.py`
@@ -834,12 +838,12 @@ done
 
 Each job trains, exports `run/output/models/MIXG3X9s<k>_*` and scores the network on the strict
 test, `run/output/score_G3X9s<k>_strict.json`. On the cluster, `python3 app/g3_closure.py` turns
-these into `app/inputs/g3_closure.json`, the closure sentences at the start of Sec. 4
+these into `app/inputs/g3_closure.json`, the mixture row of Table 2 and the closure sentences of Sec. 3.3
 (`\AccThreeMix*`, `\ThreeMix*PointsStrict`); its check on the two-generator files reproduces
 `numbers.tex`. Once `app/wifi.sbatch` (below) has fitted the learning band of each training,
 `sbatch --array=0-3 app/cov_g3.sbatch` repeats the test of Sec. 3.5 on the same held-out points with
 all 320,000 events of each (`app/wifi_coverage_g3.py`, `app/output/wifi_coverage_G3X9s<k>.json`), the
-sentences on the learning band at the start of Sec. 4 (`\CovThree*`). Its fourth element runs the
+sentences on the learning band of Sec. 3.5 (`\CovThree*`). Its fourth element runs the
 same code on the released `MIX17` files and must reproduce the paper's
 `wifi_coverage_MIXGEOV3S9.json` (`app/val_g2/wifi_coverage_MIX17.json`: the means to 7e-9 and the
 pulls with the band to 4e-4, the published band having been computed in single precision).

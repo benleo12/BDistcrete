@@ -1,0 +1,14 @@
+[
+{"label": "X0_0", "export": "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/run/output/models/MIXG3X9s0_cond.npz", "trunk": "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/run/output/models/MIXG3X9s0_trunk.pt", "index": 0},
+{"label": "X0_1", "export": "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/run/output/models/MIXG3X9s0_cond.npz", "trunk": "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/run/output/models/MIXG3X9s0_trunk.pt", "index": 1},
+{"label": "X0_2", "export": "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/run/output/models/MIXG3X9s0_cond.npz", "trunk": "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/run/output/models/MIXG3X9s0_trunk.pt", "index": 2},
+{"label": "X0_3", "export": "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/run/output/models/MIXG3X9s0_cond.npz", "trunk": "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/run/output/models/MIXG3X9s0_trunk.pt", "index": 3},
+{"label": "X1_0", "export": "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/run/output/models/MIXG3X9s1_cond.npz", "trunk": "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/run/output/models/MIXG3X9s1_trunk.pt", "index": 0},
+{"label": "X1_1", "export": "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/run/output/models/MIXG3X9s1_cond.npz", "trunk": "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/run/output/models/MIXG3X9s1_trunk.pt", "index": 1},
+{"label": "X1_2", "export": "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/run/output/models/MIXG3X9s1_cond.npz", "trunk": "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/run/output/models/MIXG3X9s1_trunk.pt", "index": 2},
+{"label": "X1_3", "export": "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/run/output/models/MIXG3X9s1_cond.npz", "trunk": "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/run/output/models/MIXG3X9s1_trunk.pt", "index": 3},
+{"label": "X2_0", "export": "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/run/output/models/MIXG3X9s2_cond.npz", "trunk": "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/run/output/models/MIXG3X9s2_trunk.pt", "index": 0},
+{"label": "X2_1", "export": "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/run/output/models/MIXG3X9s2_cond.npz", "trunk": "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/run/output/models/MIXG3X9s2_trunk.pt", "index": 1},
+{"label": "X2_2", "export": "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/run/output/models/MIXG3X9s2_cond.npz", "trunk": "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/run/output/models/MIXG3X9s2_trunk.pt", "index": 2},
+{"label": "X2_3", "export": "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/run/output/models/MIXG3X9s2_cond.npz", "trunk": "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/run/output/models/MIXG3X9s2_trunk.pt", "index": 3}
+]

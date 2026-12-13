@@ -1,0 +1,3 @@
+{"name": "N04_X0", "members": ["X0_0","X0_1","X0_2","X0_3"], "loss": "mlc", "pair": "all"}
+{"name": "N04_X0_own", "members": ["X0_0","X0_1","X0_2","X0_3"], "loss": "mlc", "pair": "own"}
+{"name": "N01_X0_0", "members": ["X0_0"], "loss": "bce", "pair": "all"}

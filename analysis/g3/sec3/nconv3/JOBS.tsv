@@ -1,0 +1,24 @@
+name	job	partition	what	after
+lmx_g3_ncv	633021	h200preq	NCV3M8: eight-member G3X9 recipe, seed offset 0, then strict score [CANCELLED Dec 10 20:40: no step trained in 8 preempted starts; resubmitted with the patch]	-
+lmx_g3_ncv	633022	h200preq	NCV3T3: eight-member G3X9 recipe, seed offset 3000, then strict score [CANCELLED Dec 10 20:40: no step trained in 8 preempted starts; resubmitted with the patch]	-
+lmx_g3_ncv	633023	h200preq	NCV3T4: eight-member G3X9 recipe, seed offset 4000, then strict score [CANCELLED Dec 10 20:40: no step trained in 8 preempted starts; resubmitted with the patch]	-
+lmx_g3_ncvc	633025	gpupreq CPU	diag_outlier.py G3X9s0: why 40410 dominates the held-out loss	-
+lmx_g3_ncvc	633047	gpupreq,preq,amdpreq	CPU test of nconv3_analyze.py (NCONV_TEST=2, specs/test.jsonl -> out/test) [CANCELLED: CPU queue until Dec 11 03:00; the GPU job runs the wave directly]	-
+lmx_g3_ncvc	633052	preq,amdpreq	joint numerator-denominator covariance on wifi_G3X9s{0,1,2} (code/joint.sh -> out/joint)	-
+lmx_g3_ncva	633054	h200preq	nconv3_analyze wave 1 (12 G3X9 members: N04 x3 with own/bce variants, N01, N02, N08_X1X2, N12) -> out/an	- (dependency removed)
+lmx_g3_ncvc	633303	preq,amdpreq	truths at the 72 independent points (fork C data_g3indep_h400_nb) and the 72 strict points (check) -> out/fresh_truth.json, out/strict_truth.json	-
+lmx_g3_ncvc	633340	amdpreq,preq CPU 64	nconv3_analyze wave 1 on CPU (h200preq preempts 633054 within minutes; whichever runs first, done specs are skipped) [CANCELLED Dec 10 19:56: the GPU job 633054 finished all 32 specs]	-
+lmx_g3_ncvc	633372	preq,amdpreq	diag_ablate.py: particle ablation of event 71328 (run 40410), its inputs vs training, counts of log ratio < -10 -> out/diag_ablate.json	-
+lmx_g3_ncvf	633677	CPU fresh coverage at the 72 independent points (data_g3indep_h400_nb), wave-1 sets -> out/fresh/	-
+lmx_g3_ncvs	633678	CPU strict check of nconv3_fresh on data_g3_f320_nb, N04_X0-2 -> out/strict/ (compare wifi_coverage_G3X9s*.json)	-
+lmx_g3_ncv	633690	h200preq	NCV3M8: eight-member G3X9 recipe, seed offset 0, then strict score; resubmitted Dec 10 with the g3sec3/dctr preemption patch (resume every 2000 member steps and on SIGTERM, staging 8 threads) [CANCELLED Dec 11 12:10 at resume step 150000; continued as 635121 with the snapshot]	-
+lmx_g3_ncv	633691	h200preq	NCV3T3: eight-member G3X9 recipe, seed offset 3000, then strict score; resubmitted Dec 10 with the g3sec3/dctr preemption patch (resume every 2000 member steps and on SIGTERM, staging 8 threads)	-
+lmx_g3_ncv	633692	h200preq	NCV3T4: eight-member G3X9 recipe, seed offset 4000, then strict score; resubmitted Dec 10 with the g3sec3/dctr preemption patch (resume every 2000 member steps and on SIGTERM, staging 8 threads)	-
+lmx_g3_ncv	635121	h200preq	NCV3M8 continued from its resume file (step 150000) with SNAPSHOT_STEPS=600000: member weights at G3X9s0 best step, for the members 0-3 check	-
+lmx_g3_ncvt	635168	preq,amdpreq,gpupreq CPU	map cache + stop/restart test of the nconv3 code on the smoke set (code/test_cache3.sh)	-
+lmx_g3_ncvt	635178	preq,amdpreq,gpupreq CPU	the same test again, snapshot at step 40 and named MIX<suffix>_step<n>.pt (635168: all widths equal, snapshot case misconfigured)	-
+lmx_g3_ncvc	637025	preq,amdpreq CPU 64	nconv3_analyze wave 2a (N08_T3, N08_T4, N16_T3T4) -> out/an	-
+lmx_g3_ncvf	637026	preq,amdpreq CPU 16	fresh coverage of the new sets at the 72 independent points (after 637025) -> out/fresh	-
+lmx_g3_ncva	637212	h200preq GPU	nconv3_analyze wave 2b (21 specs incl. N16-N32; after NCV3M8 export 635121) -> out/an	-
+lmx_g3_ncvc	637213	amdpreq CPU 64, 240G	the same specs in reverse order (whichever reaches a spec first does it; done specs are skipped)	-
+lmx_g3_ncvf	637214	preq,amdpreq CPU 16	fresh coverage of the wave-2b sets (after 637212 or 637213)	-

@@ -80,7 +80,7 @@ Effective sample fraction across the held points: 0.29 to 0.92.
 - 17 parameters, mixture head (`geometric`, above), rank 48, 4 ensemble members. The paper evaluates it at the fraction 0, where it is Sherpa alone, and at 1, where it is Herwig alone, and mixes the two predictions, (1 - xi) <O>_S + xi <O>_H (`README.md`)
 - reference sample 1,149,840 events, calibration temperature 1.000
 - own events supported: yes
-- Sherpa 3.0.4 and Herwig 7.3.0. In the paper: the seventeen-parameter mixture
+- Sherpa 3.0.4 and Herwig 7.3.0. Not in the paper: an earlier mixture of two generators
 
 | parameter | name | setting | low | high | centre | default |
 |---|---|---|---|---|---|---|
@@ -120,7 +120,7 @@ Effective sample fraction across the held points: 0.17 to 0.58.
 - 26 parameters, mixture head (`geometric3`, above), rank 48, 4 ensemble members. The paper evaluates it at the three corners of the shares, (x_H, x_P) = (0, 0) where it is Sherpa alone, (1, 0) Herwig alone and (0, 1) Pythia alone, and mixes the three predictions, (1 - x_H - x_P) <O>_S + x_H <O>_H + x_P <O>_P (`README.md`)
 - reference sample 1,724,760 events, calibration temperature 1.000
 - own events supported: yes
-- Sherpa 3.0.4, Herwig 7.3.0 and Pythia 8.317. In the paper: the three-generator mixture of its last chapter
+- Sherpa 3.0.4, Herwig 7.3.0 and Pythia 8.317. In the paper: the mixture
 
 The Sherpa and Herwig blocks have the boxes of `MIX17`. The Pythia block has the box of its training design, `generators/stageP_design.csv`, around the Monash 2013 tune. Each share runs over [0, 1], and a point has x_H + x_P <= 1.
 

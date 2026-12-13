@@ -1,0 +1,10 @@
+job	id	partition	what	after
+lmx_g3_indgen	633020	gpupreq cn078 CPU only, 16 cpus	generate the 24 independent Pythia points 40500-40523, k = 0..4, 8e4 events each (tasks/gen.txt, 120 runs)	-
+lmx_g3_indbuild	633028	h200preq CPU only, 6 cpus, 80G	merge the 24 Pythia held-out runs k0..k4 -> merged_held/ (4e5 events)	-
+lmx_g3_indscore	633034	gpupreq,amdpreq,preq CPU, 16 cpus, 120G	control: G3X9s0 rescored on data_g3_f320_nb by this folder code, must equal lmx_runs/pythia score_G3X9s0_strict.json	-
+lmx_g3_indbuild	633049	h200preq,gpupreq,amdpreq,preq CPU, 8 cpus, 96G	merge the 24 new Pythia points (k0..k4 -> merged/, per-k files deleted after the check), build run/data_g3indep_h400_nb and run/data_g3held_h400_nb, write READY_indep.json	afterok:633020:633028
+lmx_g3_indscore	633050_[1-6]	gpupreq,amdpreq,preq,h200preq CPU, 16 cpus, 120G	G3X9s0-2 on data_g3indep_h400_nb (1-3) and data_g3held_h400_nb (4-6), per-point dumps	afterok:633049
+lmx_g3_indgen	633051 (cancelled: --exclusive) -> 633053	h200preq/amdpreq/preq CPU, 16 cpus	helper: the same 120 runs in reverse order (tasks/gen_rev.txt); gen_one_p.sh locks keep one writer per run	-
+lmx_g3_indgen	633166	preq exclusive, 80 cpu, 200G	helper 2, first try: rejected at submission (memory above the preq nodes), never ran	-
+lmx_g3_indgen	633169	preq shared, 56 cpus, 140G	helper 2: tasks/gen_rev.txt (reverse order), replaces 633053 (preempted, cancelled, its 17 locks removed). 65 runs done; exit 1 only because the last 6 runs were held by 633020 (busy), all 120 complete	-
+lmx_g3_indscore	633347_[1-6]	preq,amdpreq,h200preq CPU, 16 cpus, 120G	rerun of 633050_[1-6] (1-3 failed at score_obs.check_csv: merged/ not an _nb folder; 4-6 cancelled; folders renamed merged_nb, merged_held_nb with links under the old names) (first resubmission 633346 cancelled: no -c/--mem)	-

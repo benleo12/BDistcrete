@@ -112,7 +112,7 @@ error to this band.
 
 ## Three generators
 
-The paper's last chapter mixes Sherpa, Herwig and Pythia with `MIX26`. The code
+The paper mixes Sherpa, Herwig and Pythia with `MIX26`. The code
 above runs unchanged on its files, `models/MIX26_head.npz`,
 `models/MIX26_wifi.npz` and `reference_MIX26.npz` (1,724,760 events, joined from
 `../../deposit/reference_MIX26.npz.part-*` and checked as above with

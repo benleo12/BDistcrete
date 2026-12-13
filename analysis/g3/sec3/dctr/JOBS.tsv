@@ -1,0 +1,52 @@
+job	name	mode	seed	steps	partition	submitted	note
+633035	G3CAT9s0	g3cat	0	648000	h200preq	2026-12-10_15:39	labelled DCTR, 3 generators, std+strict
+633036	G3CAT9s1	g3cat	1	648000	h200preq	2026-12-10_15:39	labelled DCTR, 3 generators, std+strict
+633037	G3CAT9s2	g3cat	2	648000	h200preq	2026-12-10_15:39	labelled DCTR, 3 generators, std+strict
+633038	PCAT9s0	pcat	0	324000	h200preq	2026-12-10_15:39	stage P DCTR, std+strict
+633039	PCAT9s1	pcat	1	324000	h200preq	2026-12-10_15:39	stage P DCTR, std+strict
+633040	PCAT9s2	pcat	2	324000	h200preq	2026-12-10_15:39	stage P DCTR, std+strict
+633026	smoke	all	-	300	gpupreq	2026-12-10_15:31	cancelled (no CPU slot until tomorrow); smoke now runs inside each training job
+633040	PCAT9s2	pcat	2	324000	h200preq	2026-12-10_15:39	cancelled before start to give its GPU slot to the short cost job; resubmit when a slot frees
+633055	G3COST	bench+g3fac	0	12000	h200preq	2026-12-10_15:47	GPU cost benchmark (bench_cost_g3.py) and factorized timing run G3FACT
+633056	BCPU	bench	-	-	preq	2026-12-10_15:47	CPU cost benchmark, 4 threads, exclusive node (G2 control if not Gold 6148)
+633035	-	-	-	-	h200preq	-	FAILED at the smoke test in 10 s: score_obs.py not importable (python resolves the linked script to code/); fixed with PYTHONPATH=work
+633036	-	-	-	-	h200preq	-	FAILED at the smoke test in 10 s: score_obs.py not importable (python resolves the linked script to code/); fixed with PYTHONPATH=work
+633037	-	-	-	-	h200preq	-	FAILED at the smoke test in 10 s: score_obs.py not importable (python resolves the linked script to code/); fixed with PYTHONPATH=work
+633038	-	-	-	-	h200preq	-	FAILED at the smoke test in 10 s: score_obs.py not importable (python resolves the linked script to code/); fixed with PYTHONPATH=work
+633039	-	-	-	-	h200preq	-	FAILED at the smoke test in 10 s: score_obs.py not importable (python resolves the linked script to code/); fixed with PYTHONPATH=work
+633351	G3CAT9s0	g3cat	0	648000	h200preq	2026-12-10_17:34	labelled DCTR, 3 generators, std+strict (resubmitted)
+633352	G3CAT9s1	g3cat	1	648000	h200preq	2026-12-10_17:34	labelled DCTR, 3 generators, std+strict (resubmitted)
+633353	G3CAT9s2	g3cat	2	648000	h200preq	2026-12-10_17:34	labelled DCTR, 3 generators, std+strict (resubmitted)
+633354	PCAT9s0	pcat	0	324000	h200preq	2026-12-10_17:34	stage P DCTR, std+strict (resubmitted)
+633355	PCAT9s1	pcat	1	324000	h200preq	2026-12-10_17:34	stage P DCTR, std+strict (resubmitted)
+633055	G3COST	bench+g3fac	0	12000	h200preq	-	bench test (20000 events) passed with the gradient check OK; preempted during the full benchmark (no requeue)
+633407	G3COST	bench+g3fac	0	12000	h200preq	2026-12-10_17:55	resubmitted with --requeue
+633407	G3COST	-	-	-	h200preq	-	cancelled at once: 633055 had been requeued by the preemption itself (h200preq preempts with requeue), so 633055 stays
+633055	G3COST	-	-	-	h200preq	-	preempted twice in the full benchmark; cancelled for a version that skips completed parts on requeue
+633432	G3COST	bench+g3fac	0	12000	h200preq	2026-12-10_18:02	GPU benchmark + G3FACT, skips completed parts on requeue, log appended
+633351-633355	G3CAT9s0-2,PCAT9s0-1	-	-	-	h200preq	-	cancelled: preempted every 4-16 min while staging (no step reached; resume only every 6000 steps); resubmitted with threaded staging, resume every 2000 member steps and on SIGTERM
+633443	G3CAT9s0	g3cat	0	648000	h200preq	2026-12-10_18:08	labelled DCTR (preemption-proof version)
+633444	G3CAT9s1	g3cat	1	648000	h200preq	2026-12-10_18:08	labelled DCTR (preemption-proof version)
+633445	G3CAT9s2	g3cat	2	648000	h200preq	2026-12-10_18:08	labelled DCTR (preemption-proof version)
+633446	PCAT9s0	pcat	0	324000	h200preq	2026-12-10_18:08	stage P DCTR (preemption-proof version)
+633447	PCAT9s1	pcat	1	324000	h200preq	2026-12-10_18:08	stage P DCTR (preemption-proof version)
+633443	G3CAT9s0	-	-	-	h200preq	2026-12-10_18:29	scontrol requeue as a preemption test of the resume
+633432	G3COST	-	-	-	h200preq	2026-12-11_12:04	cancelled: benchmarks done, G3FACT timing already logged (4.4 ms, 40 s); frees a slot
+635125	PCAT9s1	pcat	1	324000	h200preq	2026-12-11_12:07	resubmitted (was 633447, pending) to run jobs/g3dctr_body.sh: lost-map requeue, stale /dev/shm cleanup
+635126	G3CAT9s0	g3cat	0	648000	h200preq	2026-12-11_12:07	resubmitted (was 633443, pending) to run jobs/g3dctr_body.sh: lost-map requeue, stale /dev/shm cleanup
+635127	G3CAT9s1	g3cat	1	648000	h200preq	2026-12-11_12:07	resubmitted (was 633444, pending) to run jobs/g3dctr_body.sh: lost-map requeue, stale /dev/shm cleanup
+635128	G3CAT9s2	g3cat	2	648000	h200preq	2026-12-11_12:07	resubmitted (was 633445, pending) to run jobs/g3dctr_body.sh: lost-map requeue, stale /dev/shm cleanup
+635129	PCAT9s0	pcat	0	324000	h200preq	2026-12-11_12:07	resubmitted (was 633446, pending) to run jobs/g3dctr_body.sh: lost-map requeue, stale /dev/shm cleanup
+635130	G3LATE9s0	g3late	0	648000	h200preq	2026-12-11_12:07	recipe
+635137	CTEST	-	-	-	preq,amdpreq	2026-12-11_12:17	map cache test (CPU, smoke set): build/wait/reuse/invalid/killed build, widths equal to no cache
+635150	CTEST_OLD	-	-	-	gpupreq	2026-12-11_12:22	same smoke training A with the code before the cache (width must be 3.2008220508065257)
+635155	CTEST_OLDNEW	-	-	-	gpupreq	2026-12-11_12:25	smoke training A on the CPU with the old and the new r2_ladder.py: widths must be equal
+636096	CTEST_SCORE	-	-	-	preq,amdpreq,gpupreq	2026-12-12_01:33	scoring from the map cache (CPU, smoke set): four scorings bit for bit equal
+636149	PCAT9s2	pcat	2	324000	h200preq	2026-12-12_03:59	recipe
+636210	G3LATE9s1	g3late	1	648000	h200preq	2026-12-12_07:20	recipe
+637021	G3LATE9s2	g3late	2	648000	h200preq	2026-12-13_01:25	recipe
+637022	PCATR9s0	pcat	0	324000	h200preq	2026-12-13_01:25	NREF_TOTAL=574920
+637023	SUMMARIZE	-	-	-	preq,amdpreq	2026-12-13_01:26	code/summarize.py (CPU, GPUs hidden)
+637023	SUMMARIZE	-	-	-	preq,amdpreq	2026-12-13_03:46	cancelled: summarize.py ran on the login node instead (JSON and logs only, 1 s; coordinator ok)
+637524	CLEAN_cn111	clean	-	-	h200preq	2026-12-13_15:29	map-cache cleanup on cn111 (coordinator ok, option a): MAPCACHE.md flock loop, 1 GPU, -c 1, 5 min
+637525	CLEAN_cn113	clean	-	-	h200preq	2026-12-13_15:29	map-cache cleanup on cn113 (coordinator ok, option a): MAPCACHE.md flock loop, 1 GPU, -c 1, 5 min

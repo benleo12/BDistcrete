@@ -1,0 +1,227 @@
+--- ../../dctr/code/r2_ladder.py.v2	2026-12-10 18:08:45.000000000 -0500
++++ ../../dctr/code/r2_ladder.py	2026-12-11 12:30:18.000000000 -0500
+@@ -593,6 +593,111 @@
+             print('SIGTERM before training: exit', flush=True); os._exit(143)
+         _STOP.append(signum)
+     _signal.signal(_signal.SIGTERM, _on_term)
++# g3sec3/dctr map cache, LADDER_MAP_CACHE=ROOT (with LADDER_MMAP=1 and LADDER_LOWMEM=1; never in a scoring): what the
++# staging keeps of each TRAINING run (its float16 feature map and mask, its reference draw with the draw's particles,
++# its observables) and the pooled feature standardization are stored once per node under ROOT/KEY, where KEY is the
++# sha256 of everything the staging of those runs reads or is told (the event and shapes files by path, size and
++# mtime, the training runs in order, flavour, observables, the beam-photon rule and its code, the reference draw
++# sizes, the code of the features). A later start with the same KEY reads that instead of staging the training runs
++# again; the held runs are staged as before. The first start builds it into ROOT/KEY.tmp.JOB holding an exclusive
++# flock on ROOT/KEY.lock, writes FOOTER.json (every file with its size) last, renames the directory to ROOT/KEY and
++# keeps a shared lock while it trains; others wait for the exclusive lock, then reuse. Reuse needs the footer and
++# every file at its recorded size, else the copy is rebuilt (only under the exclusive lock, so never while in use).
++# LADDER_MAP_CACHE_NEED_GB is the map's size and LADDER_MAP_CACHE_CAP_GB the most ROOT may hold: when the disk has
++# less than NEED + 20 GB free or ROOT would pass CAP, nothing is cached and the run stages into LADDER_MMAP_DIR as
++# before. The result of a training is the same bit for bit with or without the cache (jobs/test_mapcache.sh).
++MAP_CACHE = os.environ.get('LADDER_MAP_CACHE', '')
++MAP_CACHE_NEED_GB = float(os.environ.get('LADDER_MAP_CACHE_NEED_GB', '150'))
++MAP_CACHE_CAP_GB = float(os.environ.get('LADDER_MAP_CACHE_CAP_GB', '300'))
++MAP_CACHE_FORMAT = 1
++
++
++class MapCache:
++    """One cached staging, ROOT/KEY (see LADDER_MAP_CACHE). acquire() returns 'reuse' (shared lock held), 'build'
++    (exclusive lock held; write into self.tmp, then commit()) or None (no cache)."""
++
++    def __init__(self, root, key, tag):
++        self.root, self.key, self.tag = root, key, tag
++        self.dir = f'{root}/{key}'; self.tmp = None; self.fd = None
++
++    def valid(self):
++        try:
++            ft = json.load(open(f'{self.dir}/FOOTER.json'))
++            if ft.get('key') != self.key or ft.get('format') != MAP_CACHE_FORMAT:
++                return False
++            return all(os.path.getsize(f'{self.dir}/{n}') == s for n, s in ft['files'].items())
++        except (OSError, ValueError, KeyError):
++            return False
++
++    def acquire(self):
++        import fcntl, shutil, glob as _glob
++        os.makedirs(self.root, exist_ok=True)
++        self.fd = os.open(f'{self.dir}.lock', os.O_RDWR | os.O_CREAT, 0o600)
++        t0 = _time.time()
++        fcntl.flock(self.fd, fcntl.LOCK_SH)           # waits while another job builds it
++        if self.valid():
++            print(f'[{self.tag}] map cache: reusing {self.dir} (waited {_time.time() - t0:.0f} s)', flush=True)
++            return 'reuse'
++        fcntl.flock(self.fd, fcntl.LOCK_EX)           # converting drops the shared lock first, so check again
++        if self.valid():
++            fcntl.flock(self.fd, fcntl.LOCK_SH)
++            print(f'[{self.tag}] map cache: reusing {self.dir}, built meanwhile (waited {_time.time() - t0:.0f} s)',
++                  flush=True)
++            return 'reuse'
++        # this job alone holds the lock: an invalid copy and the temporaries of builds that died go
++        for x in [self.dir] + _glob.glob(f'{self.dir}.tmp.*'):
++            if os.path.exists(x):
++                print(f'[{self.tag}] map cache: removing {x} (incomplete or invalid)', flush=True)
++                shutil.rmtree(x, ignore_errors=True)
++        st = os.statvfs(self.root); free = st.f_bavail*st.f_frsize/1e9
++        used = sum(os.path.getsize(os.path.join(a, f)) for a, _, fs in os.walk(self.root) for f in fs)/1e9
++        if free < MAP_CACHE_NEED_GB + 20 or used + MAP_CACHE_NEED_GB > MAP_CACHE_CAP_GB:
++            print(f'[{self.tag}] map cache: not cached ({self.root}: {free:.0f} GB free, holds {used:.0f} GB; '
++                  f'the map needs {MAP_CACHE_NEED_GB:.0f} GB + 20, cap {MAP_CACHE_CAP_GB:.0f} GB)', flush=True)
++            fcntl.flock(self.fd, fcntl.LOCK_UN); os.close(self.fd); self.fd = None
++            return None
++        self.tmp = f'{self.dir}.tmp.{os.environ.get("SLURM_JOB_ID", "x")}_{os.getpid()}'
++        os.makedirs(self.tmp)
++        print(f'[{self.tag}] map cache: building {self.dir} ({free:.0f} GB free, root holds {used:.0f} GB)', flush=True)
++        return 'build'
++
++    def commit(self):
++        import fcntl
++        files = {n: os.path.getsize(f'{self.tmp}/{n}') for n in sorted(os.listdir(self.tmp))}
++        for n in files:                              # the data on disk before the footer that vouches for it
++            _fd = os.open(f'{self.tmp}/{n}', os.O_RDONLY); os.fsync(_fd); os.close(_fd)
++        with open(f'{self.tmp}/FOOTER.json.part', 'w') as fh:
++            json.dump(dict(key=self.key, format=MAP_CACHE_FORMAT, files=files, total_bytes=sum(files.values()),
++                           job=os.environ.get('SLURM_JOB_ID'), host=os.uname().nodename,
++                           made=_time.strftime('%Y-%m-%d %H:%M:%S')), fh)
++            fh.flush(); os.fsync(fh.fileno())
++        os.rename(f'{self.tmp}/FOOTER.json.part', f'{self.tmp}/FOOTER.json')
++        os.rename(self.tmp, self.dir)
++        _dfd = os.open(self.root, os.O_RDONLY); os.fsync(_dfd); os.close(_dfd)
++        fcntl.flock(self.fd, fcntl.LOCK_SH)
++        print(f'[{self.tag}] map cache: built {self.dir}, {len(files)} files, {sum(files.values())/1e9:.1f} GB',
++              flush=True)
++        print(f'[{self.tag}] memory map in {self.dir}', flush=True)
++
++
++def map_cache_key(cfg, data, ref_from, nref_per, remove):
++    """sha256 of everything the staging of the training runs depends on (MapCache)."""
++    import hashlib, inspect
++    def st(p):
++        s = os.stat(p); return [os.path.realpath(p), s.st_size, s.st_mtime_ns]
++    _so = None
++    if _SO is not None:
++        _so = hashlib.sha256(open(_SO.__file__, 'rb').read()).hexdigest()
++    spec = dict(format=MAP_CACHE_FORMAT, data=os.path.realpath(data), train=[int(r) for r in cfg['train']],
++                files=[st(f'{data}/particles_full_{r:04d}.npz') + st(f'{data}/shapes_run_{r:04d}.csv')
++                       for r in cfg['train']],
++                flavor=bool(cfg['flavor']), feats=FEATS, obs=list(cfg['obs']), flav_obs=list(cfg['flav_obs']),
++                remove=bool(remove), score_obs=_so, ref_from=[int(r) for r in ref_from], nref_per=int(nref_per),
++                code=[inspect.getsource(f) for f in (build_feats, strange_frac, fit_feature_norm)],
++                numpy=np.__version__)
++    return hashlib.sha256(json.dumps(spec, sort_keys=True).encode()).hexdigest()[:32]
++
++
+ # LADDER_GPU_FETCH=1 (with LADDER_MMAP=1) moves each gathered float16 batch to the device before
+ # the float32 standardization instead of after it. The arithmetic is the same and the result is
+ # bitwise equal to the CPU path (checked on an H200), only faster when the CPU is the bottleneck.
+@@ -1121,6 +1226,35 @@
+     _nref_per = NREF_TOTAL // len(_ref_from) if NREF_TOTAL else NREF_PER
+     if REF_RUNS or NREF_TOTAL:
+         print(f'[{tag}] reference: {_nref_per} events from each of {len(_ref_from)} training runs', flush=True)
++    # g3sec3/dctr map cache (LADDER_MAP_CACHE, MapCache): 'reuse' reads the training runs from the cache, 'build'
++    # stages them into its temporary directory and commits it once the standardization is written, None stages into
++    # LADDER_MMAP_DIR as before
++    _mc, _mode, _mdir = None, None, MMAP_DIR
++    if MAP_CACHE and MMAP and LOWMEM and not SCORE_LIGHT:
++        _mc = MapCache(MAP_CACHE, map_cache_key(cfg, DATA, _ref_from, _nref_per, _remove), tag)
++        _mode = _mc.acquire()
++        if _mode == 'build':
++            _mdir = _mc.tmp
++        elif _mode is None:
++            _mc = None
++    if MMAP and LOWMEM and not SCORE_LIGHT:
++        print(f'[{tag}] memory map in {_mc.dir if _mode == "reuse" else _mdir}', flush=True)
++
++    def _load_one(rid):
++        """a training run as its staging left it, from the map cache"""
++        d = np.load(f'{_mc.dir}/aux_{rid}.npz')
++        n = int(d['n']); idx = d['idx']
++        tf[rid] = np.load(f'{_mc.dir}/f_{rid}.npy', mmap_mode='r')
++        tm[rid] = np.load(f'{_mc.dir}/m_{rid}.npy', mmap_mode='r')
++        assert len(tf[rid]) == n == len(tm[rid]), f'map cache {_mc.dir}: run {rid} has {len(tf[rid])} events, not {n}'
++        SH[rid] = pd.DataFrame({c: d[f'sh_{c}'] for c in cfg['obs']})
++        if 'nb' in d.files: NB[rid] = d['nb']
++        if 'str' in d.files: STR[rid] = d['str']
++        SUBIDX[rid] = idx
++        Psub[rid] = (d['psub_p'], d['psub_m'])
++        if FIT_FRAC > 0:
++            FITIDX[rid], TRAINIDX[rid] = fit_split(rid, n, idx, FIT_FRAC)
++
+     # g3sec3/dctr: the staging of one run (formerly the body of a loop over the runs), so that LADDER_STAGE_THREADS
+     # can run several at once; each run's work depends on that run alone, and the dictionaries are put back in run
+     # order afterwards, so the result is the serial one
+@@ -1172,36 +1306,50 @@
+         elif LOWMEM and rid in cfg['train']:
+             tf[rid], tm[rid] = build_feats(part, msk, cfg['flavor'])
+             if MMAP:
+-                os.makedirs(MMAP_DIR, exist_ok=True)
++                os.makedirs(_mdir, exist_ok=True)
+                 HEAD[rid] = (tf[rid][:4000].clone(), tm[rid][:4000].clone())
+-                np.save(f'{MMAP_DIR}/f_{rid}.npy', tf[rid].numpy().astype(np.float16))
+-                np.save(f'{MMAP_DIR}/m_{rid}.npy', tm[rid].numpy().astype(np.uint8))
+-                tf[rid] = np.load(f'{MMAP_DIR}/f_{rid}.npy', mmap_mode='r')
+-                tm[rid] = np.load(f'{MMAP_DIR}/m_{rid}.npy', mmap_mode='r')
++                np.save(f'{_mdir}/f_{rid}.npy', tf[rid].numpy().astype(np.float16))
++                np.save(f'{_mdir}/m_{rid}.npy', tm[rid].numpy().astype(np.uint8))
++                tf[rid] = np.load(f'{_mdir}/f_{rid}.npy', mmap_mode='r')
++                tm[rid] = np.load(f'{_mdir}/m_{rid}.npy', mmap_mode='r')
+             n = len(tf[rid])
+             idx = np.random.default_rng(50000 + rid).choice(n, min(_nref_per if rid in _ref_from else 0, n), replace=False)
+             SUBIDX[rid] = idx
+             Psub[rid] = (part[idx].copy(), msk[idx].copy())
+             if FIT_FRAC > 0:
+                 FITIDX[rid], TRAINIDX[rid] = fit_split(rid, n, idx, FIT_FRAC)
++            if _mode == 'build':
++                # everything else of this run that the training reads, for _load_one
++                np.savez(f'{_mdir}/aux_{rid}.npz', n=np.int64(n), idx=idx, psub_p=Psub[rid][0], psub_m=Psub[rid][1],
++                         **{f'sh_{c}': SH[rid][c].values for c in cfg['obs']},
++                         **({'nb': NB[rid]} if rid in NB else {}), **({'str': STR[rid]} if rid in STR else {}))
+         else:
+             P[rid] = (part, msk)
+         del part, msk, d
+     _order = list(cfg['train']) + list(cfg['held'])
++    _todo = list(cfg['held']) if _mode == 'reuse' else _order
++    if _mode == 'reuse':
++        from concurrent.futures import ThreadPoolExecutor
++        _t0s = _time.time()
++        with ThreadPoolExecutor(max(STAGE_THREADS, 1)) as _ex:
++            for _ in _ex.map(_load_one, cfg['train']):
++                pass
++        print(f'[{tag}] map cache: read {len(cfg["train"])} training runs in {_time.time() - _t0s:.0f} s', flush=True)
+     if STAGE_THREADS > 1:
+         from concurrent.futures import ThreadPoolExecutor
+         if _remove:
+             _SO._bp()                       # import the beam-photon rule once, before the threads
+         _t0s = _time.time()
+         with ThreadPoolExecutor(STAGE_THREADS) as _ex:
+-            for _ in _ex.map(_stage_one, _order):
++            for _ in _ex.map(_stage_one, _todo):
+                 pass
+-        for _D in (P, SH, NB, STR, tf, tm, Psub, SUBIDX, HEAD, FITIDX, TRAINIDX, REFROWS):
+-            _it = [(r, _D[r]) for r in _order if r in _D]; _D.clear(); _D.update(_it)
+-        print(f'[{tag}] staged {len(_order)} runs with {STAGE_THREADS} threads in {_time.time() - _t0s:.0f} s', flush=True)
++        print(f'[{tag}] staged {len(_todo)} runs with {STAGE_THREADS} threads in {_time.time() - _t0s:.0f} s', flush=True)
+     else:
+-        for rid in _order:
++        for rid in _todo:
+             _stage_one(rid)
++    if STAGE_THREADS > 1 or _mode == 'reuse':
++        for _D in (P, SH, NB, STR, tf, tm, Psub, SUBIDX, HEAD, FITIDX, TRAINIDX, REFROWS):
++            _it = [(r, _D[r]) for r in _order if r in _D]; _D.clear(); _D.update(_it)
+     def obsvals(rid, o, idx=None):
+         v = (SH[rid][o].values if o in cfg['obs'] else (NB[rid] if o == 'nbaryon' else STR[rid]))
+         return v if idx is None else v[idx]
+@@ -1210,9 +1358,14 @@
+         for rid in cfg['train']:
+             tf[rid], tm[rid] = build_feats(*P[rid], cfg['flavor'])
+     # standardize with statistics pooled over all training runs (see fit_feature_norm)
+-    if MMAP:
++    if MMAP and _mode == 'reuse':
++        FMU = torch.from_numpy(np.load(f'{_mc.dir}/norm_mu.npy')); FSD = torch.from_numpy(np.load(f'{_mc.dir}/norm_sd.npy'))
++    elif MMAP:
+         FMU, FSD = fit_feature_norm([HEAD[r][0] for r in cfg['train']], [HEAD[r][1] for r in cfg['train']])
+         HEAD.clear()
++        if _mode == 'build':
++            np.save(f'{_mc.tmp}/norm_mu.npy', FMU.numpy()); np.save(f'{_mc.tmp}/norm_sd.npy', FSD.numpy())
++            _mc.commit()
+     else:
+         FMU, FSD = fit_feature_norm([tf[r] for r in cfg['train']], [tm[r] for r in cfg['train']])
+         for rid in cfg['train']:

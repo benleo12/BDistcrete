@@ -1,0 +1,25 @@
+{
+ "scramble": 83,
+ "sobol_seed": 1070083,
+ "n": 24,
+ "run_ids": [
+  40500,
+  40523
+ ],
+ "min_distance_to_existing": 0.3942813333900202,
+ "nearest_training_point": {
+  "new_median": 0.4868037365135487,
+  "held_median": 0.45254819122575596
+ },
+ "distance_to_nearest_face": {
+  "new_mean": 0.05093948383970807,
+  "new_lt_0p1": 21,
+  "held_mean": 0.03870345849691242,
+  "held_lt_0p1": 22
+ },
+ "distance_from_centre": {
+  "new_mean": 0.8078098854305148,
+  "held_mean": 0.8191192430347624
+ },
+ "note": "unit-box coordinates over the Stage P box"
+}

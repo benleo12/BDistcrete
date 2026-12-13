@@ -1,5 +1,131 @@
 {
  "macros": {
+  "AccMixCatStrict": {
+   "value": "1.349",
+   "source": "PARTIAL: 2 of 3 seeds; 2 trainings: g3sec3/dctr/work/output/score_G3CAT9s1_strict.json, g3sec3/dctr/work/output/score_G3CAT9s2_strict.json",
+   "g2": 1.261,
+   "partial": "PARTIAL: 2 of 3 seeds"
+  },
+  "AccMixCatStrictSd": {
+   "value": "0.025",
+   "source": "PARTIAL: 2 of 3 seeds; 2 trainings: g3sec3/dctr/work/output/score_G3CAT9s1_strict.json, g3sec3/dctr/work/output/score_G3CAT9s2_strict.json",
+   "g2": 0.012,
+   "partial": "PARTIAL: 2 of 3 seeds"
+  },
+  "AccMixCatStrictN": {
+   "value": 2,
+   "source": "PARTIAL: 2 of 3 seeds; 2 trainings: g3sec3/dctr/work/output/score_G3CAT9s1_strict.json, g3sec3/dctr/work/output/score_G3CAT9s2_strict.json",
+   "partial": "PARTIAL: 2 of 3 seeds"
+  },
+  "MixCatSherpaPointsStrict": {
+   "value": "1.23",
+   "source": "PARTIAL: 2 of 3 seeds; 2 trainings: g3sec3/dctr/work/output/score_G3CAT9s1_strict.json, g3sec3/dctr/work/output/score_G3CAT9s2_strict.json (24 Sherpa points; sd over seeds 0.001)",
+   "partial": "PARTIAL: 2 of 3 seeds"
+  },
+  "MixCatHerwigPointsStrict": {
+   "value": "1.49",
+   "source": "PARTIAL: 2 of 3 seeds; 2 trainings: g3sec3/dctr/work/output/score_G3CAT9s1_strict.json, g3sec3/dctr/work/output/score_G3CAT9s2_strict.json (24 Herwig points; sd over seeds 0.061)",
+   "partial": "PARTIAL: 2 of 3 seeds"
+  },
+  "MixCatPythiaPointsStrict": {
+   "value": "1.32",
+   "source": "PARTIAL: 2 of 3 seeds; 2 trainings: g3sec3/dctr/work/output/score_G3CAT9s1_strict.json, g3sec3/dctr/work/output/score_G3CAT9s2_strict.json (24 Pythia points; sd over seeds 0.015)",
+   "partial": "PARTIAL: 2 of 3 seeds"
+  },
+  "AccMixCatStd": {
+   "value": "1.115",
+   "source": "PARTIAL: 2 of 3 seeds; 2 trainings: g3sec3/dctr/work/output/score_G3CAT9s1_std.json, g3sec3/dctr/work/output/score_G3CAT9s2_std.json",
+   "g2": 1.083,
+   "partial": "PARTIAL: 2 of 3 seeds"
+  },
+  "AccMixCatStdSd": {
+   "value": "0.002",
+   "source": "PARTIAL: 2 of 3 seeds; 2 trainings: g3sec3/dctr/work/output/score_G3CAT9s1_std.json, g3sec3/dctr/work/output/score_G3CAT9s2_std.json",
+   "g2": 0.002,
+   "partial": "PARTIAL: 2 of 3 seeds"
+  },
+  "AccMixCatStdN": {
+   "value": 2,
+   "source": "PARTIAL: 2 of 3 seeds; 2 trainings: g3sec3/dctr/work/output/score_G3CAT9s1_std.json, g3sec3/dctr/work/output/score_G3CAT9s2_std.json",
+   "partial": "PARTIAL: 2 of 3 seeds"
+  },
+  "MixCatSherpaPointsStd": {
+   "value": "1.10",
+   "source": "PARTIAL: 2 of 3 seeds; 2 trainings: g3sec3/dctr/work/output/score_G3CAT9s1_std.json, g3sec3/dctr/work/output/score_G3CAT9s2_std.json (24 Sherpa points; sd over seeds 0.002)",
+   "partial": "PARTIAL: 2 of 3 seeds"
+  },
+  "MixCatHerwigPointsStd": {
+   "value": "1.14",
+   "source": "PARTIAL: 2 of 3 seeds; 2 trainings: g3sec3/dctr/work/output/score_G3CAT9s1_std.json, g3sec3/dctr/work/output/score_G3CAT9s2_std.json (24 Herwig points; sd over seeds 0.012)",
+   "partial": "PARTIAL: 2 of 3 seeds"
+  },
+  "MixCatPythiaPointsStd": {
+   "value": "1.11",
+   "source": "PARTIAL: 2 of 3 seeds; 2 trainings: g3sec3/dctr/work/output/score_G3CAT9s1_std.json, g3sec3/dctr/work/output/score_G3CAT9s2_std.json (24 Pythia points; sd over seeds 0.004)",
+   "partial": "PARTIAL: 2 of 3 seeds"
+  },
+  "AccMixLateStrict": {
+   "value": "1.356",
+   "source": "PARTIAL: 2 of 3 seeds; 2 trainings: g3sec3/dctr/work/output/score_G3LATE9s0_strict.json, g3sec3/dctr/work/output/score_G3LATE9s1_strict.json",
+   "partial": "PARTIAL: 2 of 3 seeds",
+   "g2": "1.285"
+  },
+  "AccMixLateStrictSd": {
+   "value": "0.020",
+   "source": "PARTIAL: 2 of 3 seeds; 2 trainings: g3sec3/dctr/work/output/score_G3LATE9s0_strict.json, g3sec3/dctr/work/output/score_G3LATE9s1_strict.json",
+   "partial": "PARTIAL: 2 of 3 seeds",
+   "g2": "0.019"
+  },
+  "AccMixLateStrictN": {
+   "value": 2,
+   "source": "PARTIAL: 2 of 3 seeds; 2 trainings: g3sec3/dctr/work/output/score_G3LATE9s0_strict.json, g3sec3/dctr/work/output/score_G3LATE9s1_strict.json",
+   "partial": "PARTIAL: 2 of 3 seeds"
+  },
+  "MixLateSherpaPointsStrict": {
+   "value": "1.25",
+   "source": "PARTIAL: 2 of 3 seeds; 2 trainings: g3sec3/dctr/work/output/score_G3LATE9s0_strict.json, g3sec3/dctr/work/output/score_G3LATE9s1_strict.json (24 Sherpa points; sd over seeds 0.047)",
+   "partial": "PARTIAL: 2 of 3 seeds"
+  },
+  "MixLateHerwigPointsStrict": {
+   "value": "1.55",
+   "source": "PARTIAL: 2 of 3 seeds; 2 trainings: g3sec3/dctr/work/output/score_G3LATE9s0_strict.json, g3sec3/dctr/work/output/score_G3LATE9s1_strict.json (24 Herwig points; sd over seeds 0.030)",
+   "partial": "PARTIAL: 2 of 3 seeds"
+  },
+  "MixLatePythiaPointsStrict": {
+   "value": "1.27",
+   "source": "PARTIAL: 2 of 3 seeds; 2 trainings: g3sec3/dctr/work/output/score_G3LATE9s0_strict.json, g3sec3/dctr/work/output/score_G3LATE9s1_strict.json (24 Pythia points; sd over seeds 0.018)",
+   "partial": "PARTIAL: 2 of 3 seeds"
+  },
+  "AccMixLateStd": {
+   "value": "1.132",
+   "source": "PARTIAL: 2 of 3 seeds; 2 trainings: g3sec3/dctr/work/output/score_G3LATE9s0_std.json, g3sec3/dctr/work/output/score_G3LATE9s1_std.json",
+   "partial": "PARTIAL: 2 of 3 seeds"
+  },
+  "AccMixLateStdSd": {
+   "value": "0.006",
+   "source": "PARTIAL: 2 of 3 seeds; 2 trainings: g3sec3/dctr/work/output/score_G3LATE9s0_std.json, g3sec3/dctr/work/output/score_G3LATE9s1_std.json",
+   "partial": "PARTIAL: 2 of 3 seeds"
+  },
+  "AccMixLateStdN": {
+   "value": 2,
+   "source": "PARTIAL: 2 of 3 seeds; 2 trainings: g3sec3/dctr/work/output/score_G3LATE9s0_std.json, g3sec3/dctr/work/output/score_G3LATE9s1_std.json",
+   "partial": "PARTIAL: 2 of 3 seeds"
+  },
+  "MixLateSherpaPointsStd": {
+   "value": "1.11",
+   "source": "PARTIAL: 2 of 3 seeds; 2 trainings: g3sec3/dctr/work/output/score_G3LATE9s0_std.json, g3sec3/dctr/work/output/score_G3LATE9s1_std.json (24 Sherpa points; sd over seeds 0.022)",
+   "partial": "PARTIAL: 2 of 3 seeds"
+  },
+  "MixLateHerwigPointsStd": {
+   "value": "1.18",
+   "source": "PARTIAL: 2 of 3 seeds; 2 trainings: g3sec3/dctr/work/output/score_G3LATE9s0_std.json, g3sec3/dctr/work/output/score_G3LATE9s1_std.json (24 Herwig points; sd over seeds 0.014)",
+   "partial": "PARTIAL: 2 of 3 seeds"
+  },
+  "MixLatePythiaPointsStd": {
+   "value": "1.10",
+   "source": "PARTIAL: 2 of 3 seeds; 2 trainings: g3sec3/dctr/work/output/score_G3LATE9s0_std.json, g3sec3/dctr/work/output/score_G3LATE9s1_std.json (24 Pythia points; sd over seeds 0.020)",
+   "partial": "PARTIAL: 2 of 3 seeds"
+  },
   "AccMixFacStrict": {
    "value": "1.120",
    "source": "3 trainings: pythia/run/output/score_G3X9s0_strict.json, pythia/run/output/score_G3X9s1_strict.json, pythia/run/output/score_G3X9s2_strict.json",
@@ -21,17 +147,17 @@
   },
   "MixFacSherpaPointsStrict": {
    "value": "1.06",
-   "source": "3 trainings: pythia/run/output/score_G3X9s0_strict.json, pythia/run/output/score_G3X9s1_strict.json, pythia/run/output/score_G3X9s2_strict.json (24 Sherpa points)",
+   "source": "3 trainings: pythia/run/output/score_G3X9s0_strict.json, pythia/run/output/score_G3X9s1_strict.json, pythia/run/output/score_G3X9s2_strict.json (24 Sherpa points; sd over seeds 0.018)",
    "g2": 1.03
   },
   "MixFacHerwigPointsStrict": {
    "value": "1.18",
-   "source": "3 trainings: pythia/run/output/score_G3X9s0_strict.json, pythia/run/output/score_G3X9s1_strict.json, pythia/run/output/score_G3X9s2_strict.json (24 Herwig points)",
+   "source": "3 trainings: pythia/run/output/score_G3X9s0_strict.json, pythia/run/output/score_G3X9s1_strict.json, pythia/run/output/score_G3X9s2_strict.json (24 Herwig points; sd over seeds 0.046)",
    "g2": 1.16
   },
   "MixFacPythiaPointsStrict": {
    "value": "1.11",
-   "source": "3 trainings: pythia/run/output/score_G3X9s0_strict.json, pythia/run/output/score_G3X9s1_strict.json, pythia/run/output/score_G3X9s2_strict.json (24 Pythia points)"
+   "source": "3 trainings: pythia/run/output/score_G3X9s0_strict.json, pythia/run/output/score_G3X9s1_strict.json, pythia/run/output/score_G3X9s2_strict.json (24 Pythia points; sd over seeds 0.004)"
   },
   "AccMixFacStd": {
    "value": "1.039",
@@ -54,17 +180,57 @@
   },
   "MixFacSherpaPointsStd": {
    "value": "1.02",
-   "source": "3 trainings: pythia/run/output/score_G3X9s0_std.json, pythia/run/output/score_G3X9s1_std.json, pythia/run/output/score_G3X9s2_std.json (24 Sherpa points)",
+   "source": "3 trainings: pythia/run/output/score_G3X9s0_std.json, pythia/run/output/score_G3X9s1_std.json, pythia/run/output/score_G3X9s2_std.json (24 Sherpa points; sd over seeds 0.012)",
    "g2": 1.02
   },
   "MixFacHerwigPointsStd": {
    "value": "1.05",
-   "source": "3 trainings: pythia/run/output/score_G3X9s0_std.json, pythia/run/output/score_G3X9s1_std.json, pythia/run/output/score_G3X9s2_std.json (24 Herwig points)",
+   "source": "3 trainings: pythia/run/output/score_G3X9s0_std.json, pythia/run/output/score_G3X9s1_std.json, pythia/run/output/score_G3X9s2_std.json (24 Herwig points; sd over seeds 0.028)",
    "g2": 1.04
   },
   "MixFacPythiaPointsStd": {
    "value": "1.04",
-   "source": "3 trainings: pythia/run/output/score_G3X9s0_std.json, pythia/run/output/score_G3X9s1_std.json, pythia/run/output/score_G3X9s2_std.json (24 Pythia points)"
+   "source": "3 trainings: pythia/run/output/score_G3X9s0_std.json, pythia/run/output/score_G3X9s1_std.json, pythia/run/output/score_G3X9s2_std.json (24 Pythia points; sd over seeds 0.011)"
+  },
+  "AccDensePythiaCatStrict": {
+   "value": "1.091",
+   "source": "3 trainings: g3sec3/dctr/work/output/score_PCAT9s0_strict.json, g3sec3/dctr/work/output/score_PCAT9s1_strict.json, g3sec3/dctr/work/output/score_PCAT9s2_strict.json"
+  },
+  "AccDensePythiaCatStrictSd": {
+   "value": "0.011",
+   "source": "3 trainings: g3sec3/dctr/work/output/score_PCAT9s0_strict.json, g3sec3/dctr/work/output/score_PCAT9s1_strict.json, g3sec3/dctr/work/output/score_PCAT9s2_strict.json"
+  },
+  "AccDensePythiaCatStrictN": {
+   "value": 3,
+   "source": "3 trainings: g3sec3/dctr/work/output/score_PCAT9s0_strict.json, g3sec3/dctr/work/output/score_PCAT9s1_strict.json, g3sec3/dctr/work/output/score_PCAT9s2_strict.json"
+  },
+  "AccDensePythiaCatStd": {
+   "value": "1.019",
+   "source": "3 trainings: g3sec3/dctr/work/output/score_PCAT9s0_std.json, g3sec3/dctr/work/output/score_PCAT9s1_std.json, g3sec3/dctr/work/output/score_PCAT9s2_std.json"
+  },
+  "AccDensePythiaCatStdSd": {
+   "value": "0.004",
+   "source": "3 trainings: g3sec3/dctr/work/output/score_PCAT9s0_std.json, g3sec3/dctr/work/output/score_PCAT9s1_std.json, g3sec3/dctr/work/output/score_PCAT9s2_std.json"
+  },
+  "AccDensePythiaCatStdN": {
+   "value": 3,
+   "source": "3 trainings: g3sec3/dctr/work/output/score_PCAT9s0_std.json, g3sec3/dctr/work/output/score_PCAT9s1_std.json, g3sec3/dctr/work/output/score_PCAT9s2_std.json"
+  },
+  "AccDensePythiaCatRefStrict": {
+   "value": "1.391",
+   "source": "1 trainings: g3sec3/dctr/work/output/score_PCATR9s0_strict.json"
+  },
+  "AccDensePythiaCatRefStrictN": {
+   "value": 1,
+   "source": "1 trainings: g3sec3/dctr/work/output/score_PCATR9s0_strict.json"
+  },
+  "AccDensePythiaCatRefStd": {
+   "value": "1.160",
+   "source": "1 trainings: g3sec3/dctr/work/output/score_PCATR9s0_std.json"
+  },
+  "AccDensePythiaCatRefStdN": {
+   "value": 1,
+   "source": "1 trainings: g3sec3/dctr/work/output/score_PCATR9s0_std.json"
   },
   "AccPFacStrict": {
    "value": "1.075",
@@ -98,9 +264,14 @@
    "value": "5.6",
    "source": "3 trainings: pythia/run/output/score_PS9s0_std.json, pythia/run/output/score_PS9s1_std.json, pythia/run/output/score_PS9s2_std.json (uniform weights)"
   },
+  "RefPerRunMix": {
+   "value": "1597",
+   "source": "DM_REF_TOTAL 1725000 over 1080 training runs = 1597.2; N_ref of the scores [1724760]",
+   "g2": "1597"
+  },
   "CostTrainStep": {
    "value": "4\\,ms",
-   "source": "common time per member step of factorized (G3FACT: 4.39 ms) and labelled DCTR (G3CAT9s0, G3CAT9s1, G3CAT9s2: 3.76 ms), medians over checkpoint segments of the ARCH_TIME lines",
+   "source": "common time per member step of factorized (G3FACT: 4.39 ms) and labelled DCTR (G3CAT9s0, G3CAT9s1, G3CAT9s2: 3.78 ms), medians over checkpoint segments of the ARCH_TIME lines",
    "g2": "4\\,ms"
   },
   "CostTrainStepFac": {
@@ -109,12 +280,16 @@
   },
   "CostTrainStepLabel": {
    "value": "3.8\\,ms",
-   "source": "median over checkpoint segments, ARCH_TIME lines of G3CAT9s0, G3CAT9s1, G3CAT9s2: 3.758 ms",
+   "source": "median over checkpoint segments, ARCH_TIME lines of G3CAT9s0, G3CAT9s1, G3CAT9s2: 3.782 ms",
    "g2": "6\\,ms"
+  },
+  "CostTrainStepLate": {
+   "value": "3.9\\,ms",
+   "source": "median over checkpoint segments, ARCH_TIME lines of G3LATE9s0, G3LATE9s1, G3LATE9s2: 3.912 ms"
   },
   "CostTrainStepP": {
    "value": "3.4\\,ms",
-   "source": "median over checkpoint segments, ARCH_TIME lines of PCAT9s0, PCAT9s1: 3.385 ms"
+   "source": "median over checkpoint segments, ARCH_TIME lines of PCAT9s0, PCAT9s1, PCAT9s2: 3.373 ms"
   },
   "CostStopFac": {
    "value": "40\\,s",
@@ -123,12 +298,16 @@
   },
   "CostStopSep": {
    "value": "256\\,s",
-   "source": "median over checkpoint segments, ARCH_TIME lines of G3CAT9s0, G3CAT9s1, G3CAT9s2: 255.6 s",
+   "source": "median over checkpoint segments, ARCH_TIME lines of G3CAT9s0, G3CAT9s1, G3CAT9s2: 256 s",
    "g2": "100\\,s"
+  },
+  "CostStopLate": {
+   "value": "38\\,s",
+   "source": "median over checkpoint segments, ARCH_TIME lines of G3LATE9s0, G3LATE9s1, G3LATE9s2: 37.95 s"
   },
   "CostStopP": {
    "value": "210\\,s",
-   "source": "median over checkpoint segments, ARCH_TIME lines of PCAT9s0, PCAT9s1: 210.2 s"
+   "source": "median over checkpoint segments, ARCH_TIME lines of PCAT9s0, PCAT9s1, PCAT9s2: 210 s"
   },
   "CostNref": {
    "value": "1.72\\times10^{6}",
@@ -270,12 +449,14 @@
   }
  },
  "notes": [
-  "missing: g3sec3/dctr/work/output/score_G3CAT9s0_strict.json, g3sec3/dctr/work/output/score_G3CAT9s1_strict.json, g3sec3/dctr/work/output/score_G3CAT9s2_strict.json",
-  "missing: g3sec3/dctr/work/output/score_G3CAT9s0_std.json, g3sec3/dctr/work/output/score_G3CAT9s1_std.json, g3sec3/dctr/work/output/score_G3CAT9s2_std.json",
-  "missing: g3sec3/dctr/work/output/score_G3LATE9s0_strict.json, g3sec3/dctr/work/output/score_G3LATE9s1_strict.json, g3sec3/dctr/work/output/score_G3LATE9s2_strict.json",
-  "missing: g3sec3/dctr/work/output/score_G3LATE9s0_std.json, g3sec3/dctr/work/output/score_G3LATE9s1_std.json, g3sec3/dctr/work/output/score_G3LATE9s2_std.json",
-  "missing: g3sec3/dctr/work/output/score_PCAT9s0_strict.json, g3sec3/dctr/work/output/score_PCAT9s1_strict.json, g3sec3/dctr/work/output/score_PCAT9s2_strict.json",
-  "missing: g3sec3/dctr/work/output/score_PCAT9s0_std.json, g3sec3/dctr/work/output/score_PCAT9s1_std.json, g3sec3/dctr/work/output/score_PCAT9s2_std.json",
+  "missing: g3sec3/dctr/work/output/score_G3CAT9s0_strict.json",
+  "MixCatStrict: PARTIAL: 2 of 3 seeds",
+  "missing: g3sec3/dctr/work/output/score_G3CAT9s0_std.json",
+  "MixCatStd: PARTIAL: 2 of 3 seeds",
+  "missing: g3sec3/dctr/work/output/score_G3LATE9s2_strict.json",
+  "MixLateStrict: PARTIAL: 2 of 3 seeds",
+  "missing: g3sec3/dctr/work/output/score_G3LATE9s2_std.json",
+  "MixLateStd: PARTIAL: 2 of 3 seeds",
   "check MixFacStrict: 1.120130 against g3_closure.json 1.120130 EQUAL",
   "check PFacStrict: 1.074683 against g3_closure.json 1.074683 EQUAL",
   "g2 of AccMixLateStrict: lmx_runs/arch/work/output/arch_LATE324s0-2_f320.json (324k steps, the two-generator late fusion of Sec. 3.7) through the same code",
@@ -285,6 +466,661 @@
   "the CPU benchmark ran on another CPU than the two-generator run; the two-generator benchmark was repeated on the same node: tables.control_g2_cpu"
  ],
  "tables": {
+  "MixCatStrict": {
+   "n": 2,
+   "per_training": [
+    {
+     "file": "/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/dctr/work/output/score_G3CAT9s1_strict.json",
+     "master": 1.3665629539066142,
+     "uniform": 11.462462847625025,
+     "per_gen": {
+      "Sherpa": 1.233633751921505,
+      "Herwig": 1.5371939106988144,
+      "Pythia": 1.3288611990995232
+     },
+     "n_points": {
+      "Sherpa": 24,
+      "Herwig": 24,
+      "Pythia": 24
+     },
+     "per_obs": {
+      "1_minus_thrust": 1.3552156848721686,
+      "mult_total": 1.1606769396151912,
+      "B_total": 1.312129622188128,
+      "rho_heavy": 1.3790680427522353,
+      "nbaryon": 1.94274962239624,
+      "strange": 1.0495378116157217
+     },
+     "per_gen_obs": {
+      "Sherpa": {
+       "1_minus_thrust": 1.1532359974215178,
+       "mult_total": 1.1088784908816232,
+       "B_total": 1.2128238146264205,
+       "rho_heavy": 1.2493769035185114,
+       "nbaryon": 1.6391719636876252,
+       "strange": 1.0383153413933333
+      },
+      "Herwig": {
+       "1_minus_thrust": 1.5543467827511652,
+       "mult_total": 1.2085424396314928,
+       "B_total": 1.4164813305226103,
+       "rho_heavy": 1.5492639321330748,
+       "nbaryon": 2.4487105768210506,
+       "strange": 1.0458184023334913
+      },
+      "Pythia": {
+       "1_minus_thrust": 1.3580642744438236,
+       "mult_total": 1.1646098883324583,
+       "B_total": 1.307083721415353,
+       "rho_heavy": 1.33856329260512,
+       "nbaryon": 1.7403663266800438,
+       "strange": 1.0644796911203402
+      }
+     },
+     "data": "data_g3_f320_nb",
+     "best_step": "loaded",
+     "N_ref": 1724760,
+     "scored_from": "output/models/MIXG3CAT9s1_concat.pt"
+    },
+    {
+     "file": "/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/dctr/work/output/score_G3CAT9s2_strict.json",
+     "master": 1.331038489720247,
+     "uniform": 11.462462847625025,
+     "per_gen": {
+      "Sherpa": 1.2351640077823378,
+      "Herwig": 1.4504519638272881,
+      "Pythia": 1.3074994975511147
+     },
+     "n_points": {
+      "Sherpa": 24,
+      "Herwig": 24,
+      "Pythia": 24
+     },
+     "per_obs": {
+      "1_minus_thrust": 1.3493622910074692,
+      "mult_total": 1.1421383582888915,
+      "B_total": 1.2653803556864764,
+      "rho_heavy": 1.3582816350241753,
+      "nbaryon": 1.8241438578066556,
+      "strange": 1.0469244405078126
+     },
+     "per_gen_obs": {
+      "Sherpa": {
+       "1_minus_thrust": 1.135143139350694,
+       "mult_total": 1.0879098954817312,
+       "B_total": 1.1591140975824281,
+       "rho_heavy": 1.2207684464702429,
+       "nbaryon": 1.776230521745169,
+       "strange": 1.0318179460637618
+      },
+      "Herwig": {
+       "1_minus_thrust": 1.5217607239156046,
+       "mult_total": 1.1860060591498947,
+       "B_total": 1.3361252048657066,
+       "rho_heavy": 1.5114716541980264,
+       "nbaryon": 2.1000809370862394,
+       "strange": 1.0472672037482564
+      },
+      "Pythia": {
+       "1_minus_thrust": 1.3911830097561093,
+       "mult_total": 1.1524991202350483,
+       "B_total": 1.3009017646112941,
+       "rho_heavy": 1.3426048044042567,
+       "nbaryon": 1.596120114588559,
+       "strange": 1.0616881717114204
+      }
+     },
+     "data": "data_g3_f320_nb",
+     "best_step": "loaded",
+     "N_ref": 1724760,
+     "scored_from": "output/models/MIXG3CAT9s2_concat.pt"
+    }
+   ],
+   "master": 1.3488007218134306,
+   "master_sd": 0.025119589524198918,
+   "uniform": 11.462462847625025,
+   "per_gen": {
+    "Sherpa": 1.2343988798519214,
+    "Herwig": 1.4938229372630514,
+    "Pythia": 1.318180348325319
+   },
+   "per_gen_sd": {
+    "Sherpa": 0.0010820542961453125,
+    "Herwig": 0.061335818846179446,
+    "Pythia": 0.015105004022562782
+   },
+   "n_points": {
+    "Sherpa": 24,
+    "Herwig": 24,
+    "Pythia": 24
+   },
+   "per_obs": {
+    "1_minus_thrust": 1.352288987939819,
+    "mult_total": 1.1514076489520413,
+    "B_total": 1.2887549889373022,
+    "rho_heavy": 1.3686748388882053,
+    "nbaryon": 1.8834467401014479,
+    "strange": 1.0482311260617672
+   },
+   "per_gen_obs": {
+    "Sherpa": {
+     "1_minus_thrust": 1.144189568386106,
+     "mult_total": 1.0983941931816772,
+     "B_total": 1.1859689561044244,
+     "rho_heavy": 1.235072674994377,
+     "nbaryon": 1.7077012427163971,
+     "strange": 1.0350666437285474
+    },
+    "Herwig": {
+     "1_minus_thrust": 1.538053753333385,
+     "mult_total": 1.1972742493906936,
+     "B_total": 1.3763032676941584,
+     "rho_heavy": 1.5303677931655506,
+     "nbaryon": 2.274395756953645,
+     "strange": 1.0465428030408739
+    },
+    "Pythia": {
+     "1_minus_thrust": 1.3746236420999665,
+     "mult_total": 1.1585545042837533,
+     "B_total": 1.3039927430133236,
+     "rho_heavy": 1.3405840485046885,
+     "nbaryon": 1.6682432206343014,
+     "strange": 1.0630839314158802
+    }
+   },
+   "N_ref": [
+    1724760
+   ]
+  },
+  "MixCatStd": {
+   "n": 2,
+   "per_training": [
+    {
+     "file": "/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/dctr/work/output/score_G3CAT9s1_std.json",
+     "master": 1.1169277995563776,
+     "uniform": 6.153806386416307,
+     "per_gen": {
+      "Sherpa": 1.0939240444837177,
+      "Herwig": 1.1526830245935233,
+      "Pythia": 1.1041763295918912
+     },
+     "n_points": {
+      "Sherpa": 24,
+      "Herwig": 24,
+      "Pythia": 24
+     },
+     "per_obs": {
+      "1_minus_thrust": 1.1341275646963547,
+      "mult_total": 1.0663941691620424,
+      "B_total": 1.0664462398439385,
+      "rho_heavy": 1.1144527269719848,
+      "nbaryon": 1.3060154040942038,
+      "strange": 1.0141306925697398
+     },
+     "per_gen_obs": {
+      "Sherpa": {
+       "1_minus_thrust": 1.0883360816448935,
+       "mult_total": 1.0541241930507723,
+       "B_total": 1.0329219606170381,
+       "rho_heavy": 1.099809179251463,
+       "nbaryon": 1.2713654793721385,
+       "strange": 1.0169873729660013
+      },
+      "Herwig": {
+       "1_minus_thrust": 1.1497893088183273,
+       "mult_total": 1.074296965621451,
+       "B_total": 1.1408476106223657,
+       "rho_heavy": 1.1327209298628187,
+       "nbaryon": 1.4102383727931762,
+       "strange": 1.0082049598430012
+      },
+      "Pythia": {
+       "1_minus_thrust": 1.1642573036258435,
+       "mult_total": 1.0707613488139043,
+       "B_total": 1.0255691482924114,
+       "rho_heavy": 1.1108280718016725,
+       "nbaryon": 1.2364423601172971,
+       "strange": 1.0171997449002175
+      }
+     },
+     "data": "data_g3_nb",
+     "best_step": "loaded",
+     "N_ref": 1724760,
+     "scored_from": "output/models/MIXG3CAT9s1_concat.pt"
+    },
+    {
+     "file": "/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/dctr/work/output/score_G3CAT9s2_std.json",
+     "master": 1.114045455453783,
+     "uniform": 6.153806386416307,
+     "per_gen": {
+      "Sherpa": 1.096831766780883,
+      "Herwig": 1.1351137049858957,
+      "Pythia": 1.1101908945945704
+     },
+     "n_points": {
+      "Sherpa": 24,
+      "Herwig": 24,
+      "Pythia": 24
+     },
+     "per_obs": {
+      "1_minus_thrust": 1.1395948935083973,
+      "mult_total": 1.0672784839806853,
+      "B_total": 1.0565412510438954,
+      "rho_heavy": 1.112256432452083,
+      "nbaryon": 1.296717672130268,
+      "strange": 1.0118839996073692
+     },
+     "per_gen_obs": {
+      "Sherpa": {
+       "1_minus_thrust": 1.0880459767150763,
+       "mult_total": 1.053396468420521,
+       "B_total": 1.0181199067671072,
+       "rho_heavy": 1.092807333475142,
+       "nbaryon": 1.3158318482135651,
+       "strange": 1.0127890670938862
+      },
+      "Herwig": {
+       "1_minus_thrust": 1.1492073033145516,
+       "mult_total": 1.072350803540769,
+       "B_total": 1.1203079637502038,
+       "rho_heavy": 1.121691147447764,
+       "nbaryon": 1.3420760055569405,
+       "strange": 1.0050490063051447
+      },
+      "Pythia": {
+       "1_minus_thrust": 1.1815314004955642,
+       "mult_total": 1.0760881799807658,
+       "B_total": 1.031195882614375,
+       "rho_heavy": 1.1222708164333433,
+       "nbaryon": 1.2322451626202984,
+       "strange": 1.0178139254230762
+      }
+     },
+     "data": "data_g3_nb",
+     "best_step": "loaded",
+     "N_ref": 1724760,
+     "scored_from": "output/models/MIXG3CAT9s2_concat.pt"
+    }
+   ],
+   "master": 1.1154866275050803,
+   "master_sd": 0.0020381250606576035,
+   "uniform": 6.153806386416307,
+   "per_gen": {
+    "Sherpa": 1.0953779056323003,
+    "Herwig": 1.1438983647897096,
+    "Pythia": 1.1071836120932308
+   },
+   "per_gen_sd": {
+    "Sherpa": 0.0020560701541328264,
+    "Herwig": 0.012423385035387279,
+    "Pythia": 0.0042529396992818
+   },
+   "n_points": {
+    "Sherpa": 24,
+    "Herwig": 24,
+    "Pythia": 24
+   },
+   "per_obs": {
+    "1_minus_thrust": 1.1368612291023759,
+    "mult_total": 1.0668363265713638,
+    "B_total": 1.0614937454439168,
+    "rho_heavy": 1.1133545797120339,
+    "nbaryon": 1.301366538112236,
+    "strange": 1.0130073460885545
+   },
+   "per_gen_obs": {
+    "Sherpa": {
+     "1_minus_thrust": 1.0881910291799848,
+     "mult_total": 1.0537603307356467,
+     "B_total": 1.0255209336920728,
+     "rho_heavy": 1.0963082563633026,
+     "nbaryon": 1.2935986637928518,
+     "strange": 1.0148882200299436
+    },
+    "Herwig": {
+     "1_minus_thrust": 1.1494983060664394,
+     "mult_total": 1.07332388458111,
+     "B_total": 1.1305777871862848,
+     "rho_heavy": 1.1272060386552913,
+     "nbaryon": 1.3761571891750584,
+     "strange": 1.006626983074073
+    },
+    "Pythia": {
+     "1_minus_thrust": 1.1728943520607038,
+     "mult_total": 1.073424764397335,
+     "B_total": 1.0283825154533932,
+     "rho_heavy": 1.116549444117508,
+     "nbaryon": 1.2343437613687978,
+     "strange": 1.017506835161647
+    }
+   }
+  },
+  "MixLateStrict": {
+   "n": 2,
+   "per_training": [
+    {
+     "file": "/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/dctr/work/output/score_G3LATE9s0_strict.json",
+     "master": 1.3698328411987046,
+     "uniform": 11.462462847625025,
+     "per_gen": {
+      "Sherpa": 1.2835646085052443,
+      "Herwig": 1.5661407515958181,
+      "Pythia": 1.259793163495051
+     },
+     "n_points": {
+      "Sherpa": 24,
+      "Herwig": 24,
+      "Pythia": 24
+     },
+     "per_obs": {
+      "1_minus_thrust": 1.2502465568774557,
+      "mult_total": 1.1459810098465406,
+      "B_total": 1.2696806026055796,
+      "rho_heavy": 1.290375258709824,
+      "nbaryon": 2.208769552278079,
+      "strange": 1.0539440668747482
+     },
+     "per_gen_obs": {
+      "Sherpa": {
+       "1_minus_thrust": 1.0633656952360513,
+       "mult_total": 1.0933075855500873,
+       "B_total": 1.1746058946112243,
+       "rho_heavy": 1.1803937532848634,
+       "nbaryon": 2.1541628414630125,
+       "strange": 1.0355518808862276
+      },
+      "Herwig": {
+       "1_minus_thrust": 1.469210070196569,
+       "mult_total": 1.19537613827197,
+       "B_total": 1.3400508867123033,
+       "rho_heavy": 1.4611565083993705,
+       "nbaryon": 2.8748347918926256,
+       "strange": 1.0562161141020694
+      },
+      "Pythia": {
+       "1_minus_thrust": 1.2181639051997466,
+       "mult_total": 1.1492593057175646,
+       "B_total": 1.2943850264932106,
+       "rho_heavy": 1.229575514445239,
+       "nbaryon": 1.597311023478598,
+       "strange": 1.0700642056359475
+      }
+     },
+     "data": "data_g3_f320_nb",
+     "best_step": "loaded",
+     "N_ref": 1724760,
+     "scored_from": "output/models/MIXG3LATE9s0_concat.pt"
+    },
+    {
+     "file": "/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/dctr/work/output/score_G3LATE9s1_strict.json",
+     "master": 1.3421574599010053,
+     "uniform": 11.462462847625025,
+     "per_gen": {
+      "Sherpa": 1.2167331398825472,
+      "Herwig": 1.5241510859838237,
+      "Pythia": 1.2855881538366447
+     },
+     "n_points": {
+      "Sherpa": 24,
+      "Herwig": 24,
+      "Pythia": 24
+     },
+     "per_obs": {
+      "1_minus_thrust": 1.220013183855828,
+      "mult_total": 1.122754735680921,
+      "B_total": 1.2406458283387272,
+      "rho_heavy": 1.2599671438285092,
+      "nbaryon": 2.1501083638434824,
+      "strange": 1.0594555038585638
+     },
+     "per_gen_obs": {
+      "Sherpa": {
+       "1_minus_thrust": 1.0174655048993355,
+       "mult_total": 1.0636517019250962,
+       "B_total": 1.14501973763331,
+       "rho_heavy": 1.14124521899654,
+       "nbaryon": 1.8934186709184726,
+       "strange": 1.0395980049225297
+      },
+      "Herwig": {
+       "1_minus_thrust": 1.3336986753843068,
+       "mult_total": 1.1602518538099764,
+       "B_total": 1.2593776382921777,
+       "rho_heavy": 1.3591695745859085,
+       "nbaryon": 2.970886059015682,
+       "strange": 1.061522714814892
+      },
+      "Pythia": {
+       "1_minus_thrust": 1.3088753712838421,
+       "mult_total": 1.1443606513076905,
+       "B_total": 1.3175401090906929,
+       "rho_heavy": 1.279486637903079,
+       "nbaryon": 1.5860203615962927,
+       "strange": 1.0772457918382703
+      }
+     },
+     "data": "data_g3_f320_nb",
+     "best_step": "loaded",
+     "N_ref": 1724760,
+     "scored_from": "output/models/MIXG3LATE9s1_concat.pt"
+    }
+   ],
+   "master": 1.3559951505498549,
+   "master_sd": 0.019569449787526533,
+   "uniform": 11.462462847625025,
+   "per_gen": {
+    "Sherpa": 1.2501488741938958,
+    "Herwig": 1.5451459187898209,
+    "Pythia": 1.272690658665848
+   },
+   "per_gen_sd": {
+    "Sherpa": 0.04725698465976515,
+    "Herwig": 0.029691177293996868,
+    "Pythia": 0.018239812591182413
+   },
+   "n_points": {
+    "Sherpa": 24,
+    "Herwig": 24,
+    "Pythia": 24
+   },
+   "per_obs": {
+    "1_minus_thrust": 1.2351298703666418,
+    "mult_total": 1.1343678727637307,
+    "B_total": 1.2551632154721535,
+    "rho_heavy": 1.2751712012691665,
+    "nbaryon": 2.1794389580607807,
+    "strange": 1.056699785366656
+   },
+   "per_gen_obs": {
+    "Sherpa": {
+     "1_minus_thrust": 1.0404156000676934,
+     "mult_total": 1.0784796437375919,
+     "B_total": 1.1598128161222672,
+     "rho_heavy": 1.1608194861407017,
+     "nbaryon": 2.0237907561907424,
+     "strange": 1.0375749429043788
+    },
+    "Herwig": {
+     "1_minus_thrust": 1.4014543727904378,
+     "mult_total": 1.1778139960409733,
+     "B_total": 1.2997142625022406,
+     "rho_heavy": 1.4101630414926394,
+     "nbaryon": 2.9228604254541537,
+     "strange": 1.0588694144584807
+    },
+    "Pythia": {
+     "1_minus_thrust": 1.2635196382417944,
+     "mult_total": 1.1468099785126276,
+     "B_total": 1.3059625677919517,
+     "rho_heavy": 1.254531076174159,
+     "nbaryon": 1.5916656925374455,
+     "strange": 1.073654998737109
+    }
+   }
+  },
+  "MixLateStd": {
+   "n": 2,
+   "per_training": [
+    {
+     "file": "/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/dctr/work/output/score_G3LATE9s0_std.json",
+     "master": 1.135729142195145,
+     "uniform": 6.153806386416307,
+     "per_gen": {
+      "Sherpa": 1.1268273795265487,
+      "Herwig": 1.1901558213150107,
+      "Pythia": 1.0902042257438758
+     },
+     "n_points": {
+      "Sherpa": 24,
+      "Herwig": 24,
+      "Pythia": 24
+     },
+     "per_obs": {
+      "1_minus_thrust": 1.1085991977663738,
+      "mult_total": 1.0648827481329757,
+      "B_total": 1.0656006754727014,
+      "rho_heavy": 1.0936206177046501,
+      "nbaryon": 1.467977936802262,
+      "strange": 1.0136936772919078
+     },
+     "per_gen_obs": {
+      "Sherpa": {
+       "1_minus_thrust": 1.0731170860111017,
+       "mult_total": 1.0588512322796777,
+       "B_total": 1.0338997774735248,
+       "rho_heavy": 1.083394963613152,
+       "nbaryon": 1.4965567584007287,
+       "strange": 1.0151444593811083
+      },
+      "Herwig": {
+       "1_minus_thrust": 1.1435435848939888,
+       "mult_total": 1.061891895071937,
+       "B_total": 1.1318970764874032,
+       "rho_heavy": 1.1135466778925571,
+       "nbaryon": 1.681294797823818,
+       "strange": 1.0087608957203609
+      },
+      "Pythia": {
+       "1_minus_thrust": 1.1091369223940306,
+       "mult_total": 1.0739051170473124,
+       "B_total": 1.0310051724571772,
+       "rho_heavy": 1.0839202116082414,
+       "nbaryon": 1.2260822541822396,
+       "strange": 1.0171756767742541
+      }
+     },
+     "data": "data_g3_nb",
+     "best_step": "loaded",
+     "N_ref": 1724760,
+     "scored_from": "output/models/MIXG3LATE9s0_concat.pt"
+    },
+    {
+     "file": "/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/dctr/work/output/score_G3LATE9s1_std.json",
+     "master": 1.1279289112669733,
+     "uniform": 6.153806386416307,
+     "per_gen": {
+      "Sherpa": 1.095718189014469,
+      "Herwig": 1.1702541602630256,
+      "Pythia": 1.1178143845234256
+     },
+     "n_points": {
+      "Sherpa": 24,
+      "Herwig": 24,
+      "Pythia": 24
+     },
+     "per_obs": {
+      "1_minus_thrust": 1.1005045633795827,
+      "mult_total": 1.0541571151865472,
+      "B_total": 1.0542300491928926,
+      "rho_heavy": 1.087549601922697,
+      "nbaryon": 1.4563450228289019,
+      "strange": 1.0147871150912195
+     },
+     "per_gen_obs": {
+      "Sherpa": {
+       "1_minus_thrust": 1.0507159099144934,
+       "mult_total": 1.0416085258008674,
+       "B_total": 1.0141691796092813,
+       "rho_heavy": 1.0681884554064798,
+       "nbaryon": 1.383580490820221,
+       "strange": 1.0160465725354713
+      },
+      "Herwig": {
+       "1_minus_thrust": 1.0857890190173223,
+       "mult_total": 1.046813574051139,
+       "B_total": 1.0937807092914575,
+       "rho_heavy": 1.0801506221153179,
+       "nbaryon": 1.7077117619698978,
+       "strange": 1.0072792751330195
+      },
+      "Pythia": {
+       "1_minus_thrust": 1.1650087612069324,
+       "mult_total": 1.0740492457076352,
+       "B_total": 1.0547402586779386,
+       "rho_heavy": 1.1143097282462937,
+       "nbaryon": 1.2777428156965867,
+       "strange": 1.0210354976051679
+      }
+     },
+     "data": "data_g3_nb",
+     "best_step": "loaded",
+     "N_ref": 1724760,
+     "scored_from": "output/models/MIXG3LATE9s1_concat.pt"
+    }
+   ],
+   "master": 1.1318290267310591,
+   "master_sd": 0.005515596184131265,
+   "uniform": 6.153806386416307,
+   "per_gen": {
+    "Sherpa": 1.1112727842705088,
+    "Herwig": 1.1802049907890182,
+    "Pythia": 1.1040093051336508
+   },
+   "per_gen_sd": {
+    "Sherpa": 0.021997519568315776,
+    "Herwig": 0.01407259948673486,
+    "Pythia": 0.019523330502657
+   },
+   "n_points": {
+    "Sherpa": 24,
+    "Herwig": 24,
+    "Pythia": 24
+   },
+   "per_obs": {
+    "1_minus_thrust": 1.1045518805729784,
+    "mult_total": 1.0595199316597614,
+    "B_total": 1.059915362332797,
+    "rho_heavy": 1.0905851098136736,
+    "nbaryon": 1.462161479815582,
+    "strange": 1.0142403961915636
+   },
+   "per_gen_obs": {
+    "Sherpa": {
+     "1_minus_thrust": 1.0619164979627975,
+     "mult_total": 1.0502298790402724,
+     "B_total": 1.024034478541403,
+     "rho_heavy": 1.075791709509816,
+     "nbaryon": 1.4400686246104748,
+     "strange": 1.0155955159582897
+    },
+    "Herwig": {
+     "1_minus_thrust": 1.1146663019556555,
+     "mult_total": 1.054352734561538,
+     "B_total": 1.1128388928894304,
+     "rho_heavy": 1.0968486500039374,
+     "nbaryon": 1.6945032798968578,
+     "strange": 1.0080200854266903
+    },
+    "Pythia": {
+     "1_minus_thrust": 1.1370728418004816,
+     "mult_total": 1.0739771813774737,
+     "B_total": 1.042872715567558,
+     "rho_heavy": 1.0991149699272675,
+     "nbaryon": 1.2519125349394131,
+     "strange": 1.019105587189711
+    }
+   }
+  },
   "MixFacStrict": {
    "n": 3,
    "per_training": [
@@ -717,6 +1553,416 @@
      "rho_heavy": 1.0436145396504974,
      "nbaryon": 1.093344840385978,
      "strange": 1.0074553812244726
+    }
+   }
+  },
+  "DensePythiaCatStrict": {
+   "n": 3,
+   "per_training": [
+    {
+     "file": "/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/dctr/work/output/score_PCAT9s0_strict.json",
+     "master": 1.091452373276672,
+     "uniform": 10.906327374464075,
+     "per_gen": {
+      "Pythia": 1.091452373276672
+     },
+     "n_points": {
+      "Pythia": 24
+     },
+     "per_obs": {
+      "1_minus_thrust": 1.1288849524725564,
+      "mult_total": 1.032374888198201,
+      "B_total": 1.1058764699450465,
+      "rho_heavy": 1.1100207946151681,
+      "nbaryon": 1.1721871511332904,
+      "strange": 0.9993699832957701
+     },
+     "per_gen_obs": {
+      "Pythia": {
+       "1_minus_thrust": 1.1288849524725568,
+       "mult_total": 1.032374888198201,
+       "B_total": 1.1058764699450465,
+       "rho_heavy": 1.1100207946151681,
+       "nbaryon": 1.1721871511332906,
+       "strange": 0.9993699832957702
+      }
+     },
+     "data": "data_p_f320_nb",
+     "best_step": "loaded",
+     "N_ref": 4320000,
+     "scored_from": "output/models/P_PCAT9s0_concat.pt"
+    },
+    {
+     "file": "/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/dctr/work/output/score_PCAT9s1_strict.json",
+     "master": 1.0797708842778577,
+     "uniform": 10.906327374464075,
+     "per_gen": {
+      "Pythia": 1.0797708842778577
+     },
+     "n_points": {
+      "Pythia": 24
+     },
+     "per_obs": {
+      "1_minus_thrust": 1.1032428182614191,
+      "mult_total": 1.0319463187848303,
+      "B_total": 1.0876639304851365,
+      "rho_heavy": 1.0975624481271413,
+      "nbaryon": 1.159261086842776,
+      "strange": 0.9989487031658435
+     },
+     "per_gen_obs": {
+      "Pythia": {
+       "1_minus_thrust": 1.103242818261419,
+       "mult_total": 1.0319463187848303,
+       "B_total": 1.0876639304851368,
+       "rho_heavy": 1.0975624481271415,
+       "nbaryon": 1.1592610868427757,
+       "strange": 0.9989487031658436
+      }
+     },
+     "data": "data_p_f320_nb",
+     "best_step": "loaded",
+     "N_ref": 4320000,
+     "scored_from": "output/models/P_PCAT9s1_concat.pt"
+    },
+    {
+     "file": "/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/dctr/work/output/score_PCAT9s2_strict.json",
+     "master": 1.1011787176172787,
+     "uniform": 10.906327374464075,
+     "per_gen": {
+      "Pythia": 1.1011787176172787
+     },
+     "n_points": {
+      "Pythia": 24
+     },
+     "per_obs": {
+      "1_minus_thrust": 1.1146278285905364,
+      "mult_total": 1.0526277525218322,
+      "B_total": 1.1231786749790413,
+      "rho_heavy": 1.1157468531588264,
+      "nbaryon": 1.1983545890884562,
+      "strange": 1.0025366073649788
+     },
+     "per_gen_obs": {
+      "Pythia": {
+       "1_minus_thrust": 1.1146278285905367,
+       "mult_total": 1.0526277525218324,
+       "B_total": 1.1231786749790413,
+       "rho_heavy": 1.1157468531588262,
+       "nbaryon": 1.1983545890884562,
+       "strange": 1.0025366073649788
+      }
+     },
+     "data": "data_p_f320_nb",
+     "best_step": "loaded",
+     "N_ref": 4320000,
+     "scored_from": "output/models/P_PCAT9s2_concat.pt"
+    }
+   ],
+   "master": 1.090800658390603,
+   "master_sd": 0.010718786372143503,
+   "uniform": 10.906327374464075,
+   "per_gen": {
+    "Pythia": 1.090800658390603
+   },
+   "per_gen_sd": {
+    "Pythia": 0.010718786372143503
+   },
+   "n_points": {
+    "Pythia": 24
+   },
+   "per_obs": {
+    "1_minus_thrust": 1.1155851997748372,
+    "mult_total": 1.0389829865016211,
+    "B_total": 1.105573025136408,
+    "rho_heavy": 1.1077766986337119,
+    "nbaryon": 1.176600942354841,
+    "strange": 1.0002850979421976
+   },
+   "per_gen_obs": {
+    "Pythia": {
+     "1_minus_thrust": 1.1155851997748374,
+     "mult_total": 1.0389829865016214,
+     "B_total": 1.1055730251364082,
+     "rho_heavy": 1.1077766986337119,
+     "nbaryon": 1.176600942354841,
+     "strange": 1.0002850979421976
+    }
+   },
+   "N_ref": [
+    4320000
+   ]
+  },
+  "DensePythiaCatStd": {
+   "n": 3,
+   "per_training": [
+    {
+     "file": "/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/dctr/work/output/score_PCAT9s0_std.json",
+     "master": 1.0203366969743948,
+     "uniform": 5.597313181767432,
+     "per_gen": {
+      "Pythia": 1.0203366969743948
+     },
+     "n_points": {
+      "Pythia": 24
+     },
+     "per_obs": {
+      "1_minus_thrust": 1.0590833178752794,
+      "mult_total": 1.0333528702539345,
+      "B_total": 0.9717654336009891,
+      "rho_heavy": 1.0372027260105945,
+      "nbaryon": 1.0288253802302927,
+      "strange": 0.9917904538752792
+     },
+     "per_gen_obs": {
+      "Pythia": {
+       "1_minus_thrust": 1.0590833178752792,
+       "mult_total": 1.0333528702539345,
+       "B_total": 0.971765433600989,
+       "rho_heavy": 1.0372027260105943,
+       "nbaryon": 1.0288253802302927,
+       "strange": 0.9917904538752791
+      }
+     },
+     "data": "data_p_nb",
+     "best_step": "loaded",
+     "N_ref": 4320000,
+     "scored_from": "output/models/P_PCAT9s0_concat.pt"
+    },
+    {
+     "file": "/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/dctr/work/output/score_PCAT9s1_std.json",
+     "master": 1.0141321301412392,
+     "uniform": 5.597313181767432,
+     "per_gen": {
+      "Pythia": 1.0141321301412392
+     },
+     "n_points": {
+      "Pythia": 24
+     },
+     "per_obs": {
+      "1_minus_thrust": 1.0418475139745866,
+      "mult_total": 1.032429684512326,
+      "B_total": 0.9660866136552614,
+      "rho_heavy": 1.02360909083355,
+      "nbaryon": 1.0272451211933717,
+      "strange": 0.993574756678339
+     },
+     "per_gen_obs": {
+      "Pythia": {
+       "1_minus_thrust": 1.0418475139745869,
+       "mult_total": 1.0324296845123262,
+       "B_total": 0.9660866136552614,
+       "rho_heavy": 1.02360909083355,
+       "nbaryon": 1.0272451211933717,
+       "strange": 0.9935747566783389
+      }
+     },
+     "data": "data_p_nb",
+     "best_step": "loaded",
+     "N_ref": 4320000,
+     "scored_from": "output/models/P_PCAT9s1_concat.pt"
+    },
+    {
+     "file": "/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/dctr/work/output/score_PCAT9s2_std.json",
+     "master": 1.021187333506117,
+     "uniform": 5.597313181767432,
+     "per_gen": {
+      "Pythia": 1.021187333506117
+     },
+     "n_points": {
+      "Pythia": 24
+     },
+     "per_obs": {
+      "1_minus_thrust": 1.0552208559697738,
+      "mult_total": 1.0385653363196965,
+      "B_total": 0.9808088820165763,
+      "rho_heavy": 1.0338457316596958,
+      "nbaryon": 1.0241264949383735,
+      "strange": 0.9945567001325847
+     },
+     "per_gen_obs": {
+      "Pythia": {
+       "1_minus_thrust": 1.0552208559697738,
+       "mult_total": 1.0385653363196967,
+       "B_total": 0.9808088820165762,
+       "rho_heavy": 1.033845731659696,
+       "nbaryon": 1.0241264949383735,
+       "strange": 0.9945567001325847
+      }
+     },
+     "data": "data_p_nb",
+     "best_step": "loaded",
+     "N_ref": 4320000,
+     "scored_from": "output/models/P_PCAT9s2_concat.pt"
+    }
+   ],
+   "master": 1.0185520535405839,
+   "master_sd": 0.003851322859658724,
+   "uniform": 5.597313181767432,
+   "per_gen": {
+    "Pythia": 1.0185520535405839
+   },
+   "per_gen_sd": {
+    "Pythia": 0.003851322859658724
+   },
+   "n_points": {
+    "Pythia": 24
+   },
+   "per_obs": {
+    "1_minus_thrust": 1.0520505626065466,
+    "mult_total": 1.0347826303619856,
+    "B_total": 0.9728869764242756,
+    "rho_heavy": 1.0315525161679469,
+    "nbaryon": 1.0267323321206794,
+    "strange": 0.9933073035620676
+   },
+   "per_gen_obs": {
+    "Pythia": {
+     "1_minus_thrust": 1.0520505626065466,
+     "mult_total": 1.0347826303619858,
+     "B_total": 0.9728869764242756,
+     "rho_heavy": 1.0315525161679469,
+     "nbaryon": 1.0267323321206794,
+     "strange": 0.9933073035620675
+    }
+   }
+  },
+  "DensePythiaCatRefStrict": {
+   "n": 1,
+   "per_training": [
+    {
+     "file": "/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/dctr/work/output/score_PCATR9s0_strict.json",
+     "master": 1.3910184655588613,
+     "uniform": 9.620985125802447,
+     "per_gen": {
+      "Pythia": 1.3910184655588613
+     },
+     "n_points": {
+      "Pythia": 24
+     },
+     "per_obs": {
+      "1_minus_thrust": 1.4270685743046683,
+      "mult_total": 1.1565329892421468,
+      "B_total": 1.3651499520246435,
+      "rho_heavy": 1.3915108551085378,
+      "nbaryon": 1.9552741988945146,
+      "strange": 1.0505742237786555
+     },
+     "per_gen_obs": {
+      "Pythia": {
+       "1_minus_thrust": 1.4270685743046687,
+       "mult_total": 1.156532989242147,
+       "B_total": 1.3651499520246435,
+       "rho_heavy": 1.3915108551085378,
+       "nbaryon": 1.9552741988945146,
+       "strange": 1.0505742237786555
+      }
+     },
+     "data": "data_p_f320_nb",
+     "best_step": "loaded",
+     "N_ref": 574920,
+     "scored_from": "output/models/P_PCATR9s0_concat.pt"
+    }
+   ],
+   "master": 1.3910184655588613,
+   "master_sd": NaN,
+   "uniform": 9.620985125802447,
+   "per_gen": {
+    "Pythia": 1.3910184655588613
+   },
+   "per_gen_sd": {
+    "Pythia": NaN
+   },
+   "n_points": {
+    "Pythia": 24
+   },
+   "per_obs": {
+    "1_minus_thrust": 1.4270685743046683,
+    "mult_total": 1.1565329892421468,
+    "B_total": 1.3651499520246435,
+    "rho_heavy": 1.3915108551085378,
+    "nbaryon": 1.9552741988945146,
+    "strange": 1.0505742237786555
+   },
+   "per_gen_obs": {
+    "Pythia": {
+     "1_minus_thrust": 1.4270685743046687,
+     "mult_total": 1.156532989242147,
+     "B_total": 1.3651499520246435,
+     "rho_heavy": 1.3915108551085378,
+     "nbaryon": 1.9552741988945146,
+     "strange": 1.0505742237786555
+    }
+   },
+   "N_ref": [
+    574920
+   ]
+  },
+  "DensePythiaCatRefStd": {
+   "n": 1,
+   "per_training": [
+    {
+     "file": "/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/dctr/work/output/score_PCATR9s0_std.json",
+     "master": 1.1601977222452426,
+     "uniform": 5.461011194147343,
+     "per_gen": {
+      "Pythia": 1.1601977222452426
+     },
+     "n_points": {
+      "Pythia": 24
+     },
+     "per_obs": {
+      "1_minus_thrust": 1.168293226842777,
+      "mult_total": 1.0741737615470952,
+      "B_total": 1.0684677710405759,
+      "rho_heavy": 1.1630015251789958,
+      "nbaryon": 1.468462647905361,
+      "strange": 1.0187874009566509
+     },
+     "per_gen_obs": {
+      "Pythia": {
+       "1_minus_thrust": 1.168293226842777,
+       "mult_total": 1.074173761547095,
+       "B_total": 1.0684677710405757,
+       "rho_heavy": 1.1630015251789956,
+       "nbaryon": 1.4684626479053613,
+       "strange": 1.0187874009566509
+      }
+     },
+     "data": "data_p_nb",
+     "best_step": "loaded",
+     "N_ref": 574920,
+     "scored_from": "output/models/P_PCATR9s0_concat.pt"
+    }
+   ],
+   "master": 1.1601977222452426,
+   "master_sd": NaN,
+   "uniform": 5.461011194147343,
+   "per_gen": {
+    "Pythia": 1.1601977222452426
+   },
+   "per_gen_sd": {
+    "Pythia": NaN
+   },
+   "n_points": {
+    "Pythia": 24
+   },
+   "per_obs": {
+    "1_minus_thrust": 1.168293226842777,
+    "mult_total": 1.0741737615470952,
+    "B_total": 1.0684677710405759,
+    "rho_heavy": 1.1630015251789958,
+    "nbaryon": 1.468462647905361,
+    "strange": 1.0187874009566509
+   },
+   "per_gen_obs": {
+    "Pythia": {
+     "1_minus_thrust": 1.168293226842777,
+     "mult_total": 1.074173761547095,
+     "B_total": 1.0684677710405757,
+     "rho_heavy": 1.1630015251789956,
+     "nbaryon": 1.4684626479053613,
+     "strange": 1.0187874009566509
     }
    }
   },
@@ -1185,29 +2431,46 @@
     "logs": [
      "lmx_g3_dctr_633035.out",
      "lmx_g3_dctr_633351.out",
-     "lmx_g3_dctr_633443.out"
+     "lmx_g3_dctr_633443.out",
+     "lmx_g3_dctr_635126.out"
     ],
-    "segments": 15,
-    "ms_per_member_step": 3.7701,
-    "stop_eval_s": 265.24,
+    "segments": 96,
+    "ms_per_member_step": 3.7819000000000003,
+    "stop_eval_s": 256.005,
     "staging_s": [
      568.9,
      467.7,
      440.5,
      607.0,
      451.8,
-     445.5
+     445.5,
+     551.3,
+     59.5,
+     551.6,
+     553.2,
+     61.5,
+     69.6,
+     69.4,
+     64.9,
+     597.5,
+     61.9,
+     60.2,
+     65.0,
+     62.0,
+     559.2,
+     59.2
     ]
    },
    "G3CAT9s1": {
     "logs": [
      "lmx_g3_dctr_633036.out",
      "lmx_g3_dctr_633352.out",
-     "lmx_g3_dctr_633444.out"
+     "lmx_g3_dctr_633444.out",
+     "lmx_g3_dctr_635127.out"
     ],
-    "segments": 20,
-    "ms_per_member_step": 3.74545,
-    "stop_eval_s": 255.555,
+    "segments": 111,
+    "ms_per_member_step": 3.8672,
+    "stop_eval_s": 263.94,
     "staging_s": [
      483.4,
      468.4,
@@ -1215,34 +2478,97 @@
      753.9,
      672.7,
      1109.9,
-     581.4
+     581.4,
+     552.7,
+     446.4,
+     60.7,
+     58.8,
+     550.7,
+     569.5,
+     615.7,
+     569.8,
+     60.9,
+     62.8
     ]
    },
    "G3CAT9s2": {
     "logs": [
      "lmx_g3_dctr_633037.out",
      "lmx_g3_dctr_633353.out",
-     "lmx_g3_dctr_633445.out"
+     "lmx_g3_dctr_633445.out",
+     "lmx_g3_dctr_635128.out"
     ],
-    "segments": 27,
-    "ms_per_member_step": 3.7579,
-    "stop_eval_s": 255.62,
+    "segments": 111,
+    "ms_per_member_step": 3.7806,
+    "stop_eval_s": 255.94,
     "staging_s": [
      452.7,
      477.5,
      613.1,
-     552.1
+     552.1,
+     547.8,
+     59.8,
+     58.9,
+     65.6,
+     582.4,
+     65.5,
+     65.3,
+     62.7
+    ]
+   },
+   "G3LATE9s0": {
+    "logs": [
+     "lmx_g3_dctr_635130.out"
+    ],
+    "segments": 110,
+    "ms_per_member_step": 3.87505,
+    "stop_eval_s": 37.95,
+    "staging_s": [
+     551.4,
+     59.0,
+     60.1,
+     59.4,
+     61.1,
+     65.1
+    ]
+   },
+   "G3LATE9s1": {
+    "logs": [
+     "lmx_g3_dctr_636210.out"
+    ],
+    "segments": 110,
+    "ms_per_member_step": 4.142200000000001,
+    "stop_eval_s": 46.065,
+    "staging_s": [
+     577.7,
+     616.1,
+     65.7,
+     63.4,
+     593.5
+    ]
+   },
+   "G3LATE9s2": {
+    "logs": [
+     "lmx_g3_dctr_637021.out"
+    ],
+    "segments": 14,
+    "ms_per_member_step": 3.91205,
+    "stop_eval_s": 37.78,
+    "staging_s": [
+     59.8,
+     60.4
     ]
    },
    "PCAT9s0": {
     "logs": [
      "lmx_g3_dctr_633038.out",
      "lmx_g3_dctr_633354.out",
-     "lmx_g3_dctr_633446.out"
+     "lmx_g3_dctr_633446.out",
+     "lmx_g3_dctr_635129.out"
     ],
-    "segments": 32,
-    "ms_per_member_step": 3.37365,
-    "stop_eval_s": 210.625,
+    "segments": 57,
+    "ms_per_member_step": 3.3577,
+    "stop_eval_s": 209.96,
     "staging_s": [
      255.5,
      250.2,
@@ -1251,14 +2577,20 @@
      274.8,
      244.9,
      207.8,
-     275.2
+     275.2,
+     241.8,
+     244.3,
+     243.9,
+     35.0,
+     34.8
     ]
    },
    "PCAT9s1": {
     "logs": [
      "lmx_g3_dctr_633039.out",
      "lmx_g3_dctr_633355.out",
-     "lmx_g3_dctr_633447.out"
+     "lmx_g3_dctr_633447.out",
+     "lmx_g3_dctr_635125.out"
     ],
     "segments": 57,
     "ms_per_member_step": 3.3955,
@@ -1270,7 +2602,26 @@
      281.0,
      255.5,
      241.8,
-     211.2
+     211.2,
+     244.4,
+     242.6,
+     204.1,
+     242.8
+    ]
+   },
+   "PCAT9s2": {
+    "logs": [
+     "lmx_g3_dctr_636149.out"
+    ],
+    "segments": 56,
+    "ms_per_member_step": 3.3733,
+    "stop_eval_s": 210.265,
+    "staging_s": [
+     260.9,
+     294.5,
+     40.0,
+     255.9,
+     37.2
     ]
    }
   },

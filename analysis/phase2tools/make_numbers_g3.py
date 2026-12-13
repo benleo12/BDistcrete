@@ -425,6 +425,7 @@ WifiOutlierLogRatio BandThrustOne BandThrustFour BandThrustBigMin BandThrustBigM
 CovFreshFourSherpa CovFreshFourHerwig CovFreshFourPythia CovFreshEightSherpa CovFreshEightHerwig CovFreshEightPythia
 CostFacCpu CostOneTimeCpu CostOneTimeGpu CostRestCpu CostSpeedupCpu CostSpeedupGpu CostStopFac CostStopSep CostTrainStep
 CostVarCatDays CostVarFacSec CostWCatCpuMin CostWCatGpu CostWFacCpu
+AccDensePythiaCatStrict AccDensePythiaCatStrictSd AccThreeMixCatStrict AccThreeMixCatStrictSd AccDensePythiaCatRefStrict AccMixLateStrict
 """.split())
 written = {re.match(r'\\newcommand\{\\([A-Za-z]+)\}', m).group(1) for m in macros}
 missing = sorted(EXPECTED - written)

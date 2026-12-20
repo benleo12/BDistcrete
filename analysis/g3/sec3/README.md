@@ -1,7 +1,7 @@
 # Sec. 3 and the appendices at three generators
 
 Since December 2026 the paper's mixture is the one of Sherpa, Herwig and Pythia everywhere: the
-mixture rows of Tables 2, 3 and 8, Stage P (Pythia alone) next to Stages D and E, Figs. 4 and 6,
+mixture rows of Tables 2, 3 and 7, Stage P (Pythia alone) next to Stages D and E, Figs. 4 and 6,
 and every mixture number of Sec. 3 and the appendices. This folder holds the code of the runs that
 made those numbers, as it ran on the Symmetry cluster at Perimeter on December 10 to 13, 2026, in
 `/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3` (`$S` below). The networks are the paper's

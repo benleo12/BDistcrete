@@ -312,13 +312,15 @@ def map_():
     OBS = [('1_minus_thrust', r'$1-T$'), ('B_total', r'$B_{\rm tot}$'), ('rho_heavy', r'$\rho_H$'),
            ('mult_total', r'$n$'), ('x_p', r'$E_i/E_{\rm vis}$'), ('strange', 'kaons'),
            ('joint_thrust_mult', 'joint'), ('nbaryon', r'$n_{\rm b}$')]
-    fig = plt.figure(figsize=(TW, 3.1))
-    gs = GridSpec(1, 2, figure=fig, width_ratios=[2.2, 1.2], wspace=0.42, left=0.12, right=0.97, top=0.82, bottom=0.25)
+    # One panel (the baryon-mean panel against the distance from the box centre was dropped; the text quotes its
+    # numbers, \Map* of make_numbers). Printed at 0.65\textwidth, so the figure is 0.65 TW wide.
+    fig = plt.figure(figsize=(0.65*TW, 2.9))
+    gs = GridSpec(1, 1, figure=fig, left=0.15, right=0.98, top=0.87, bottom=0.21)
     ax = fig.add_subplot(gs[0, 0]); rng = np.random.default_rng(3)
     for i, (o, lab) in enumerate(OBS):
         va = np.array([p[o] for p in pts.values()]); vb = np.array([p[o] for p in anc.values()])
         ax.scatter(i + rng.uniform(-0.15, 0.15, len(va)), va, s=8, color=METHOD, alpha=0.85, lw=0, zorder=3,
-                   label='New points' if i == 0 else None)
+                   label='Independent points' if i == 0 else None)
         ax.scatter(i + rng.uniform(-0.15, 0.15, len(vb)), vb, s=12, marker='D', facecolor='white', edgecolor=METHOD,
                    lw=0.8, zorder=4, label='Held-out points' if i == 0 else None)
         ax.plot([i - 0.26, i + 0.26], [np.nanmean(va)]*2, color=METHOD_DARK, lw=1.5, zorder=5,
@@ -329,18 +331,9 @@ def map_():
     ax.set_xticks(range(len(OBS))); ax.set_xticklabels([l for _, l in OBS], fontsize=10, rotation=40, ha='right')
     ax.set_xlim(-0.6, len(OBS) - 0.4)
     ax.set_ylabel('Closure width')
-    fig.legend(*ax.get_legend_handles_labels(), loc='upper center', bbox_to_anchor=(0.55, 0.99), ncol=3, fontsize=10)
-    title(ax, '(a) Closure'); trim(ax)
-    bx = fig.add_subplot(gs[0, 1])
-    norm = [(0.120, 0.008), (0.475, 0.175), (1.30, 0.50)]
-    for coll, mk, fc, lab, s in ((pts, 'o', METHOD, 'further runs', 10), (anc, 'D', 'white', 'held-out points', 13)):
-        dd = [max(abs((p['theta'][i] - norm[i][0])/norm[i][1]) for i in range(3)) for p in coll.values()]
-        zz = [abs(p.get('nbaryon_z', np.nan)) for p in coll.values()]
-        bx.scatter(dd, zz, s=s, marker=mk, facecolor=fc, edgecolor=METHOD, lw=0.8, zorder=3, label=lab)
-    bx.axhline(2, color=REF, lw=0.7, ls=(0, (4, 3)))
-    bx.set_xlabel('Distance from\nbox center', labelpad=1.5); bx.set_ylabel(r'$|\Delta\langle n_{\rm b}\rangle|/\sigma$')
-    bx.set_ylim(0, None)
-    title(bx, '(b) Baryon mean'); trim(bx)
+    fig.legend(*ax.get_legend_handles_labels(), loc='upper center', bbox_to_anchor=(0.55, 1.0), ncol=3, fontsize=9,
+               handletextpad=0.3, columnspacing=0.9)
+    trim(ax)
     save(fig, 'map')
 
 

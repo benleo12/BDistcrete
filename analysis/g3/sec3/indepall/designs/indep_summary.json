@@ -1,0 +1,55 @@
+{
+ "A": {
+  "seed": 118,
+  "box": {
+   "alphas": [
+    0.11,
+    0.13
+   ]
+  },
+  "run_ids": [
+   46000,
+   46011
+  ],
+  "nearest_existing_unit": {
+   "min": 0.002812533784285476,
+   "median": 0.004120167091582083,
+   "max": 0.00954855721239034
+  },
+  "held_nearest_train_unit_median": 0.008967418802902055,
+  "within_0p1_of_face": 2,
+  "n_existing": 85
+ },
+ "B": {
+  "seed": 304,
+  "box": {
+   "alphas": [
+    0.11,
+    0.13
+   ],
+   "baryon_fraction": [
+    0.05,
+    0.35
+   ]
+  },
+  "run_ids": [
+   46100,
+   46111
+  ],
+  "nearest_existing_unit": {
+   "min": 0.030682909956138794,
+   "median": 0.039486438591448694,
+   "max": 0.05740194733254499
+  },
+  "held_nearest_train_unit_median": 0.05015524492090994,
+  "within_0p1_of_face": 5,
+  "n_existing": 161
+ },
+ "C": {
+  "run_ids": [
+   6950,
+   6961
+  ],
+  "note": "the paper's twelve; k = 0 exists (gen/data_abc_blind), k = 1..4 new"
+ }
+}

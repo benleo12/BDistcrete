@@ -19,6 +19,7 @@ below).
 | `dctr/` | `$S/dctr` | conventional DCTR and late fusion on the mixture, DCTR on Stage P, the reference-size test, the cost (Sec. 3.7, Fig. 6) |
 | `nconv3/` | `$S/nconv3` | the learning band against the number of members (Sec. 3.5, App. wifi, Table 8) |
 | `indep/` | `$S/indep` | 24 new Pythia points, so that the independent-point test of Sec. 3.4 covers all three generators |
+| `indepall/` | `$S/indepall` | independent points for every row of Table 1 (Stages A to E and P), each scored with its own networks (Dec 19 to 22; own README) |
 | `misc/` | `$S/misc` | the other rows and sentences: Tables 2 and 3 for Stage P and the mixture, responses, truncation, the particle cap |
 | `build/` | `$S/build` | the numbers and Figs. 4 and 6 from the four `results.json` |
 | `MAPCACHE.md` | `$S/MAPCACHE.md` | the cache of staged training data that let preempted trainings restart in a minute |

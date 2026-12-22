@@ -1,0 +1,5 @@
+# controls on the published test sets (calibration constant 1), each against its published result
+OUT=ctrl_A_fac_s0.json STAGE=A NET=fac SEED=0 K=48 MODEL=output/models/A_P2augfullfac0_trunk.pt DATA=/mnt/beegfs/bassi/reweighting/lmx_runs/oos/data/abc_f320_nb ABC=1
+OUT=ctrl_B_fac_s1.json STAGE=B NET=fac SEED=1 K=48 MODEL=/mnt/beegfs/bassi/reweighting/lmx_runs/resel/work/output/models/B_P2augfac1_trunk.pt DATA=/mnt/beegfs/bassi/reweighting/lmx_runs/oos/data/abc_f320_nb ABC=1
+OUT=ctrl_E_fac_s0.json STAGE=E NET=fac SEED=0 K=48 MODEL=/mnt/beegfs/bassi/reweighting/lmx_runs/resel/work/output/models/E_P2v3fullfac0_trunk.pt DATA=/mnt/beegfs/bassi/reweighting/lmx_runs/oos/data/v3_f320_nb E_CSV=stageE_design_v3all.csv F_CSV=stageF_design_v3all.csv
+OUT=ctrl_C_fac_s0_blindk0.json STAGE=C NET=fac SEED=0 K=48 MODEL=output/models/C_P2augfullfac0_trunk.pt DATA=/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/indepall/sets/abcblind_k0_nb ABC=1 HELD_CSV=/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/indepall/designs/indep_C.csv

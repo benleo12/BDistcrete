@@ -1,0 +1,788 @@
+{
+ "conventions": "Collect the independent-point test of every Table 1 stage (g3sec3/indepall) into results.json and summary.md.",
+ "stages": {
+  "A": {
+   "code": "A",
+   "ind": {
+    "master": 1.068373418431029,
+    "sd": 0.01067689551284047,
+    "by_seed": [
+     1.072613922725013,
+     1.0562277141599858,
+     1.076278618408088
+    ],
+    "per_obs": {
+     "1_minus_thrust": 1.0600018539208211,
+     "mult_total": 1.0906868245837253,
+     "B_total": 1.009356519489436,
+     "rho_heavy": 1.1134484757301326
+    },
+    "uniform": 5.778688308169822,
+    "n_points": 12,
+    "held_events": [
+     400000
+    ],
+    "T": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "held": {
+    "master": 1.1653194210273787,
+    "sd": 0.015891598111048216,
+    "by_seed": [
+     1.1507344456724298,
+     1.162968166643562,
+     1.1822556507661446
+    ],
+    "per_obs": {
+     "1_minus_thrust": 1.2054806699244374,
+     "mult_total": 1.155392949121242,
+     "B_total": 1.1343422929397784,
+     "rho_heavy": 1.1660617721240574
+    },
+    "uniform": 5.826833181005594,
+    "n_points": 6,
+    "held_events": [
+     400000
+    ],
+    "T": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "table2": {
+    "master": 1.1152399117193494,
+    "sd": 0.020082261130870444,
+    "by_seed": [
+     1.0964551955122164,
+     1.1128573795944863,
+     1.136407160051346
+    ],
+    "per_obs": {
+     "1_minus_thrust": 1.058835830344323,
+     "mult_total": 1.0596721507775728,
+     "B_total": 1.052811398554725,
+     "rho_heavy": 1.2896402672007772
+    },
+    "uniform": 5.294728303587659,
+    "n_points": 6,
+    "held_events": [
+     320000
+    ],
+    "T": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "B": {
+   "code": "B",
+   "ind": {
+    "master": 1.1979741879413115,
+    "sd": 0.047038381434283336,
+    "by_seed": [
+     1.2032443469421523,
+     1.1485226754708695,
+     1.2421555414109127
+    ],
+    "per_obs": {
+     "1_minus_thrust": 0.9878938333336129,
+     "mult_total": 1.0623596633247308,
+     "B_total": 1.0132654143301068,
+     "rho_heavy": 0.9674372637263522,
+     "nbaryon": 1.9589147649917544
+    },
+    "uniform": 12.82791668890946,
+    "n_points": 12,
+    "held_events": [
+     400000
+    ],
+    "T": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "held": {
+    "master": 1.1952082480520876,
+    "sd": 0.01156635446236669,
+    "by_seed": [
+     1.2001674795018227,
+     1.2034680491233072,
+     1.181989215531133
+    ],
+    "per_obs": {
+     "1_minus_thrust": 1.1003626967723472,
+     "mult_total": 0.9705863113799943,
+     "B_total": 1.0662856870425084,
+     "rho_heavy": 1.146417548304396,
+     "nbaryon": 1.6923889967611927
+    },
+    "uniform": 11.952184027017813,
+    "n_points": 5,
+    "held_events": [
+     400000
+    ],
+    "T": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "table2": {
+    "master": 1.1962738924978806,
+    "sd": 0.010752200993290705,
+    "by_seed": [
+     1.2084910061739982,
+     1.1920801271024446,
+     1.1882505442171996
+    ],
+    "per_obs": {
+     "1_minus_thrust": 0.9978580239871097,
+     "mult_total": 1.0075658403370735,
+     "B_total": 0.9802735693633928,
+     "rho_heavy": 1.085388730770004,
+     "nbaryon": 1.9102832980318238
+    },
+    "uniform": 10.819433054683822,
+    "n_points": 5,
+    "held_events": [
+     320000
+    ],
+    "T": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "C": {
+   "code": "C",
+   "ind": {
+    "master": 1.1537519462792882,
+    "sd": 0.07173198142568613,
+    "by_seed": [
+     1.1641009570167826,
+     1.219747312638832,
+     1.07740756918225
+    ],
+    "per_obs": {
+     "1_minus_thrust": 1.119174367385132,
+     "mult_total": 1.0499439469634557,
+     "B_total": 1.0393639277035158,
+     "rho_heavy": 1.0749780963743907,
+     "nbaryon": 1.593328626866964,
+     "strange": 1.0457227123822719
+    },
+    "uniform": 7.1013125913851,
+    "n_points": 12,
+    "held_events": [
+     400000
+    ],
+    "T": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "held": {
+    "master": 1.0782453162731696,
+    "sd": 0.06680051887530296,
+    "by_seed": [
+     1.0750699487021007,
+     1.1465768919335502,
+     1.0130891081838578
+    ],
+    "per_obs": {
+     "1_minus_thrust": 0.9478409587309294,
+     "mult_total": 0.9323844196995318,
+     "B_total": 0.8985318031811659,
+     "rho_heavy": 1.0343153389313224,
+     "nbaryon": 1.5766961379635074,
+     "strange": 1.0797032391325603
+    },
+    "uniform": 7.133469276552758,
+    "n_points": 5,
+    "held_events": [
+     400000
+    ],
+    "T": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "table2": {
+    "master": 1.093835141485502,
+    "sd": 0.05844994494228369,
+    "by_seed": [
+     1.0841893459516563,
+     1.1565079747333349,
+     1.0408081037715153
+    ],
+    "per_obs": {
+     "1_minus_thrust": 0.8633530954426941,
+     "mult_total": 1.045006656175317,
+     "B_total": 0.9982542359624303,
+     "rho_heavy": 1.0100124668505852,
+     "nbaryon": 1.5341959459364674,
+     "strange": 1.1121884485455178
+    },
+    "uniform": 6.392217549186714,
+    "n_points": 5,
+    "held_events": [
+     320000
+    ],
+    "T": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "C_map": {
+    "n_points": 12,
+    "seed": 0,
+    "events": "k = 0 report half, 4e4",
+    "master": 1.051549753314036,
+    "per_obs": {
+     "1_minus_thrust": 1.0332764231640372,
+     "mult_total": 1.0045974809670946,
+     "B_total": 1.0407881917085724,
+     "rho_heavy": 1.0593226640956317,
+     "nbaryon": 1.1669293418578903,
+     "strange": 1.0043844180909902
+    }
+   }
+  },
+  "D": {
+   "code": "E",
+   "ind": {
+    "master": 1.1227460417372015,
+    "sd": 0.017514910180870452,
+    "by_seed": [
+     1.1402221147162337,
+     1.1051925510014418,
+     1.1228234594939288
+    ],
+    "per_obs": {
+     "1_minus_thrust": 1.046281382262397,
+     "mult_total": 1.0204522828303169,
+     "B_total": 1.0851710807551092,
+     "rho_heavy": 1.0537235374604739,
+     "nbaryon": 1.5138649869727283,
+     "strange": 1.0169829801421841
+    },
+    "uniform": 12.206808902929964,
+    "n_points": 24,
+    "held_events": [
+     400000
+    ],
+    "T": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "held": {
+    "master": 1.0615622323330693,
+    "sd": 0.014387430760863273,
+    "by_seed": [
+     1.0777982192913813,
+     1.0564926334339793,
+     1.0503958442738472
+    ],
+    "per_obs": {
+     "1_minus_thrust": 1.0561743523363412,
+     "mult_total": 0.9963236492299457,
+     "B_total": 1.0532468882862547,
+     "rho_heavy": 1.0200591082564652,
+     "nbaryon": 1.2427129566743853,
+     "strange": 1.0008564392150234
+    },
+    "uniform": 11.527267167888319,
+    "n_points": 24,
+    "held_events": [
+     400000
+    ],
+    "T": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "table2": {
+    "master": 1.0350016992393256,
+    "sd": 0.018434036973872046,
+    "by_seed": [
+     1.056076954668562,
+     1.0218777757955966,
+     1.0270503672538187
+    ],
+    "per_obs": {
+     "1_minus_thrust": 1.0085608883340276,
+     "mult_total": 0.9824527982869421,
+     "B_total": 1.0226074411083867,
+     "rho_heavy": 1.0183551565191962,
+     "nbaryon": 1.179041664545405,
+     "strange": 0.9989922466419975
+    },
+    "uniform": 10.320219320224904,
+    "n_points": 24,
+    "held_events": [
+     320000
+    ],
+    "T": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "E": {
+   "code": "F",
+   "ind": {
+    "master": 1.2437970077499614,
+    "sd": 0.02959904753913649,
+    "by_seed": [
+     1.237128089064873,
+     1.2181013489752328,
+     1.2761615852097787
+    ],
+    "per_obs": {
+     "1_minus_thrust": 1.2173099113850332,
+     "mult_total": 1.0547125282751246,
+     "B_total": 1.1943036251780115,
+     "rho_heavy": 1.1997639218154663,
+     "nbaryon": 1.7764991456297057,
+     "strange": 1.0201929142164283
+    },
+    "uniform": 15.722846874020172,
+    "n_points": 24,
+    "held_events": [
+     400000
+    ],
+    "T": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "held": {
+    "master": 1.1907604528833762,
+    "sd": 0.011362348023936568,
+    "by_seed": [
+     1.2032042704038988,
+     1.180937640520683,
+     1.1881394477255467
+    ],
+    "per_obs": {
+     "1_minus_thrust": 1.164206076216277,
+     "mult_total": 1.0706183701222913,
+     "B_total": 1.161704690731331,
+     "rho_heavy": 1.1933303439471101,
+     "nbaryon": 1.5259681673562309,
+     "strange": 1.028735068927017
+    },
+    "uniform": 13.53777064780351,
+    "n_points": 24,
+    "held_events": [
+     400000
+    ],
+    "T": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "table2": {
+    "master": 1.1239915529651758,
+    "sd": 0.003513484332469667,
+    "by_seed": [
+     1.1267995416704013,
+     1.120051622547122,
+     1.1251234946780038
+    ],
+    "per_obs": {
+     "1_minus_thrust": 1.132751919340418,
+     "mult_total": 1.050726596763555,
+     "B_total": 1.1184649789336365,
+     "rho_heavy": 1.1658101728631924,
+     "nbaryon": 1.256488003461462,
+     "strange": 1.0197076464287902
+    },
+    "uniform": 12.201148109530079,
+    "n_points": 24,
+    "held_events": [
+     320000
+    ],
+    "T": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "P": {
+   "code": "P",
+   "ind": {
+    "master": 1.0827556953859812,
+    "sd": 0.02130907883956441,
+    "by_seed": [
+     1.06067096429943,
+     1.1031935561592494,
+     1.0844025656992635
+    ],
+    "per_obs": {
+     "1_minus_thrust": 1.062415975469773,
+     "mult_total": 1.0481286584081033,
+     "B_total": 1.073306120388436,
+     "rho_heavy": 1.0553418902372558,
+     "nbaryon": 1.23833265844415,
+     "strange": 1.0190088693681674
+    },
+    "uniform": 11.163088661159653,
+    "n_points": 24,
+    "held_events": [
+     400000
+    ],
+    "T": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "held": {
+    "master": 1.0583761951949764,
+    "sd": 0.00958496425420208,
+    "by_seed": [
+     1.0486951775164874,
+     1.0678621278346851,
+     1.0585712802337561
+    ],
+    "per_obs": {
+     "1_minus_thrust": 1.0785197446784995,
+     "mult_total": 1.038076715707799,
+     "B_total": 1.0387977073768064,
+     "rho_heavy": 1.094588838549991,
+     "nbaryon": 1.089842167919632,
+     "strange": 1.01043199693713
+    },
+    "uniform": 12.065618487975703,
+    "n_points": 24,
+    "held_events": [
+     400000
+    ],
+    "T": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "table2": {
+    "master": 1.0746833957274398,
+    "sd": 0.0025730140934428604,
+    "by_seed": [
+     1.0723425757398484,
+     1.0742692480970624,
+     1.0774383633454085
+    ],
+    "per_obs": {
+     "1_minus_thrust": 1.0986840109617855,
+     "mult_total": 1.0325053429815845,
+     "B_total": 1.08588816287871,
+     "rho_heavy": 1.0893971342013995,
+     "nbaryon": 1.1429400709698372,
+     "strange": 0.9986856523713219
+    },
+    "uniform": 10.906327374464075,
+    "n_points": 24,
+    "held_events": [
+     320000
+    ],
+    "T": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "mixture": {
+   "code": "MIX26",
+   "from_file": "g3sec3/indep/results.json",
+   "values": {
+    "IndepMixFac": "1.20",
+    "IndepHeldMixFac": "1.14",
+    "IndepSpreadMixFac": "1.17",
+    "IndepInnerMixFac": "1.03",
+    "IndepUniNew": "13.4",
+    "IndepUniInner": "10.0",
+    "IndepNewSherpa": "1.12",
+    "IndepHeldSherpa": "1.08",
+    "IndepNewHerwig": "1.33",
+    "IndepHeldHerwig": "1.21",
+    "IndepNewPythia": "1.14",
+    "IndepHeldPythia": "1.12",
+    "IndepSpreadMixFacSH": "1.20",
+    "IndepHeldSelPercent": "9.1"
+   }
+  }
+ },
+ "controls": {
+  "ctrl_A_fac_s0": {
+   "reference": "/mnt/beegfs/bassi/reweighting/lmx_runs/maxent_code/output/oos/p2augfullstrict_A_fac_s0.json",
+   "points_matched": 6,
+   "points_a": 6,
+   "points_b": 6,
+   "max_abs_diff": 0.0,
+   "master_a": 1.1158172398009971,
+   "master_b": 1.1158172398009971,
+   "reproduced": true
+  },
+  "ctrl_B_fac_s1": {
+   "reference": "/mnt/beegfs/bassi/reweighting/lmx_runs/resel/rescore/results/p2augstrict_B_fac_s1.json",
+   "points_matched": 5,
+   "points_a": 5,
+   "points_b": 5,
+   "max_abs_diff": 0.0003176812449341426,
+   "master_a": 1.2419417403176536,
+   "master_b": 1.2419346701016942,
+   "reproduced": true
+  },
+  "ctrl_E_fac_s0": {
+   "reference": "/mnt/beegfs/bassi/reweighting/lmx_runs/resel/rescore/results/p2v3fullstrict_E_fac_s0.json",
+   "points_matched": 24,
+   "points_a": 24,
+   "points_b": 24,
+   "max_abs_diff": 0.000297912308479642,
+   "master_a": 1.0936538576632695,
+   "master_b": 1.09365210898139,
+   "reproduced": true
+  },
+  "ctrl_P_fac_s0": {
+   "reference": "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/run/output/score_PS9s0_strict.json",
+   "points_matched": 24,
+   "points_a": 24,
+   "points_b": 24,
+   "max_abs_diff": 0.0009058354109783284,
+   "master_a": 1.1076587877810684,
+   "master_b": 1.1076547395049083,
+   "reproduced": true
+  },
+  "ctrl_C_fac_s0_blindk0": {
+   "reference": "/mnt/beegfs/bassi/reweighting/lmx_runs/maxent_code/output/valid_map_C_P2augfullfac0_report.json",
+   "points_matched": 12,
+   "max_abs_diff": 0.0006101492672236919,
+   "reproduced": true
+  },
+  "ind_E_fac_s0_vs_fresh": {
+   "reference": "/mnt/beegfs/bassi/reweighting/lmx_runs/resel/rescore/results/freshstrict_E_fac_s0.json",
+   "points_matched": 24,
+   "points_a": 24,
+   "points_b": 24,
+   "max_abs_diff": 0.001092600514279951,
+   "master_a": 1.183535864258981,
+   "master_b": 1.1835476384749104,
+   "reproduced": true
+  },
+  "ind_E_fac_s1_vs_fresh": {
+   "reference": "/mnt/beegfs/bassi/reweighting/lmx_runs/fresh/results/freshstrict_E_fac_s1.json",
+   "points_matched": 24,
+   "points_a": 24,
+   "points_b": 24,
+   "max_abs_diff": 0.0,
+   "master_a": 1.1469983110973139,
+   "master_b": 1.1469983110973139,
+   "reproduced": true
+  },
+  "ind_E_fac_s2_vs_fresh": {
+   "reference": "/mnt/beegfs/bassi/reweighting/lmx_runs/fresh/results/freshstrict_E_fac_s2.json",
+   "points_matched": 24,
+   "points_a": 24,
+   "points_b": 24,
+   "max_abs_diff": 0.0,
+   "master_a": 1.1656702696357482,
+   "master_b": 1.1656702696357482,
+   "reproduced": true
+  },
+  "ind_F_fac_s0_vs_fresh": {
+   "reference": "/mnt/beegfs/bassi/reweighting/lmx_runs/fresh/results/freshstrict_F_fac_s0.json",
+   "points_matched": 24,
+   "points_a": 24,
+   "points_b": 24,
+   "max_abs_diff": 0.0,
+   "master_a": 1.286939011321268,
+   "master_b": 1.286939011321268,
+   "reproduced": true
+  },
+  "ind_F_fac_s1_vs_fresh": {
+   "reference": "/mnt/beegfs/bassi/reweighting/lmx_runs/fresh/results/freshstrict_F_fac_s1.json",
+   "points_matched": 24,
+   "points_a": 24,
+   "points_b": 24,
+   "max_abs_diff": 0.0,
+   "master_a": 1.2633631841608501,
+   "master_b": 1.2633631841608501,
+   "reproduced": true
+  },
+  "ind_F_fac_s2_vs_fresh": {
+   "reference": "/mnt/beegfs/bassi/reweighting/lmx_runs/fresh/results/freshstrict_F_fac_s2.json",
+   "points_matched": 24,
+   "points_a": 24,
+   "points_b": 24,
+   "max_abs_diff": 0.0,
+   "master_a": 1.3286705265742145,
+   "master_b": 1.3286705265742145,
+   "reproduced": true
+  }
+ },
+ "macros": {
+  "NIndepA": {
+   "value": "12",
+   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; number of independent points"
+  },
+  "IndepAFac": {
+   "value": "1.07",
+   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; independent points"
+  },
+  "IndepAFacSd": {
+   "value": "0.01",
+   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; independent points, sd over trainings"
+  },
+  "IndepUniA": {
+   "value": "5.8",
+   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; independent points, uniform weights"
+  },
+  "IndepHeldAFac": {
+   "value": "1.17",
+   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; held-out points"
+  },
+  "IndepHeldAFacSd": {
+   "value": "0.02",
+   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; held-out points, sd over trainings"
+  },
+  "NIndepB": {
+   "value": "12",
+   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; number of independent points"
+  },
+  "IndepBFac": {
+   "value": "1.20",
+   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; independent points"
+  },
+  "IndepBFacSd": {
+   "value": "0.05",
+   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; independent points, sd over trainings"
+  },
+  "IndepUniB": {
+   "value": "12.8",
+   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; independent points, uniform weights"
+  },
+  "IndepHeldBFac": {
+   "value": "1.20",
+   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; held-out points"
+  },
+  "IndepHeldBFacSd": {
+   "value": "0.01",
+   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; held-out points, sd over trainings"
+  },
+  "NIndepC": {
+   "value": "12",
+   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; number of independent points"
+  },
+  "IndepCFac": {
+   "value": "1.15",
+   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; independent points"
+  },
+  "IndepCFacSd": {
+   "value": "0.07",
+   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; independent points, sd over trainings"
+  },
+  "IndepUniC": {
+   "value": "7.1",
+   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; independent points, uniform weights"
+  },
+  "IndepHeldCFac": {
+   "value": "1.08",
+   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; held-out points"
+  },
+  "IndepHeldCFacSd": {
+   "value": "0.07",
+   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; held-out points, sd over trainings"
+  },
+  "NIndepD": {
+   "value": "24",
+   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; number of independent points"
+  },
+  "IndepDFac": {
+   "value": "1.12",
+   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; independent points"
+  },
+  "IndepDFacSd": {
+   "value": "0.02",
+   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; independent points, sd over trainings"
+  },
+  "IndepUniD": {
+   "value": "12.2",
+   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; independent points, uniform weights"
+  },
+  "IndepHeldDFac": {
+   "value": "1.06",
+   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; held-out points"
+  },
+  "IndepHeldDFacSd": {
+   "value": "0.01",
+   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; held-out points, sd over trainings"
+  },
+  "NIndepE": {
+   "value": "24",
+   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; number of independent points"
+  },
+  "IndepEFac": {
+   "value": "1.24",
+   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; independent points"
+  },
+  "IndepEFacSd": {
+   "value": "0.03",
+   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; independent points, sd over trainings"
+  },
+  "IndepUniE": {
+   "value": "15.7",
+   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; independent points, uniform weights"
+  },
+  "IndepHeldEFac": {
+   "value": "1.19",
+   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; held-out points"
+  },
+  "IndepHeldEFacSd": {
+   "value": "0.01",
+   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; held-out points, sd over trainings"
+  },
+  "NIndepP": {
+   "value": "24",
+   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; number of independent points"
+  },
+  "IndepPFac": {
+   "value": "1.08",
+   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; independent points"
+  },
+  "IndepPFacSd": {
+   "value": "0.02",
+   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; independent points, sd over trainings"
+  },
+  "IndepUniP": {
+   "value": "11.2",
+   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; independent points, uniform weights"
+  },
+  "IndepHeldPFac": {
+   "value": "1.06",
+   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; held-out points"
+  },
+  "IndepHeldPFacSd": {
+   "value": "0.01",
+   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; held-out points, sd over trainings"
+  }
+ }
+}

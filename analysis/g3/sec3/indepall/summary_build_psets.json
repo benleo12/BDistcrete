@@ -1,0 +1,41 @@
+{
+ "started": "2026-12-19T22:37:00",
+ "pind_h400_nb": {
+  "train": 360,
+  "held": 24,
+  "events_per_held": 400000,
+  "box_unchanged": true,
+  "held_from": "g3sec3/indep/designs/indep_P.csv through P_HELD_CSV (ladder_pheld.py)"
+ },
+ "pheld_h400_nb": {
+  "train": 360,
+  "held": 24,
+  "events_per_held": 400000,
+  "box_unchanged": true,
+  "held_from": "stageP_design.csv"
+ },
+ "indep_P": {
+  "n": 24,
+  "inside_nominal_box": true,
+  "outside_design_minmax": {
+   "ptmin": [
+    0.305716,
+    0.799613,
+    0.300543,
+    0.798302
+   ]
+  },
+  "note": "r2_ladder normalizes by the min and max over all design rows, so the independent points are not added to the design file; score_p_ind.sh passes them as P_HELD_CSV (ladder_pheld.py)"
+ },
+ "fresh_E": {
+  "box_unchanged": true,
+  "train": 352,
+  "held": 24
+ },
+ "fresh_F": {
+  "box_unchanged": true,
+  "train": 368,
+  "held": 24
+ },
+ "seconds": 17
+}

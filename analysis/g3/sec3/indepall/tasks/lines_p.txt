@@ -1,0 +1,8 @@
+# Stage P (score_p_ind.sh, one GPU): control on the published strict set, then independent and held-out points
+OUT=ctrl_P_fac_s0.json SEED=0 MODEL=/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/run/output/models/P_PS9s0_trunk.pt DATA=/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/run/data_p_f320_nb
+OUT=ind_P_fac_s0.json SEED=0 MODEL=/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/run/output/models/P_PS9s0_trunk.pt DATA=/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/indepall/sets/pind_h400_nb P_HELD_CSV=/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/indep/designs/indep_P.csv
+OUT=held_P_fac_s0.json SEED=0 MODEL=/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/run/output/models/P_PS9s0_trunk.pt DATA=/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/indepall/sets/pheld_h400_nb
+OUT=ind_P_fac_s1.json SEED=1 MODEL=/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/run/output/models/P_PS9s1_trunk.pt DATA=/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/indepall/sets/pind_h400_nb P_HELD_CSV=/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/indep/designs/indep_P.csv
+OUT=held_P_fac_s1.json SEED=1 MODEL=/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/run/output/models/P_PS9s1_trunk.pt DATA=/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/indepall/sets/pheld_h400_nb
+OUT=ind_P_fac_s2.json SEED=2 MODEL=/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/run/output/models/P_PS9s2_trunk.pt DATA=/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/indepall/sets/pind_h400_nb P_HELD_CSV=/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/indep/designs/indep_P.csv
+OUT=held_P_fac_s2.json SEED=2 MODEL=/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/run/output/models/P_PS9s2_trunk.pt DATA=/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/indepall/sets/pheld_h400_nb

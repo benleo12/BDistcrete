@@ -1,0 +1,10 @@
+job	id	partition	what	after
+lmx_ind_gen	644375_[0-2]	preq exclusive (moved Dec 22 to preq,amdpreq,gpupreq after three days pending)	generate 168 independent A-C runs + the 6950 check run (tasks/gen.txt)	-
+lmx_ind_psets	644391	preq,amdpreq 8 cpus	build_ind.py psets: sets/pind_h400_nb, sets/pheld_h400_nb, D/E design checks	-
+lmx_ind_score	644382_[0-2]	preq,amdpreq exclusive	controls A s0, B s1, D(E) s0 on the published strict sets (lines_ctrl 0-2)	-
+lmx_ind_score	644383_[0-5]	preq,amdpreq exclusive	D, E (code E, F) at independent and held-out points, 3 seeds (lines_ef)	-
+lmx_ind_score	644384_[0-6]	h200preq 1 H200	Stage P: control, independent and held-out points, 3 seeds (lines_p, score_p_ind.sh); never started (no H200 free), cancelled Dec 22	afterok:644391
+lmx_ind_score	647478_[0-6]	preq,amdpreq exclusive CPU, 160G	Stage P on the CPU: control, independent and held-out points, 3 seeds (lines_p, score_p_ind.sh); replaces 644384 (h200preq, never started)	-
+lmx_ind_build	647684	preq,amdpreq exclusive, 160G	build_ind.py 48 all, RM_RAW=1: nbcheck, photon-free pieces, merge, sets/abcind_h400_nb and abcblind_k0_nb (647486 before it stopped at the 6950 check: photon-free shapes equal only to 8e-16, check relaxed to 1e-12)	-
+lmx_ind_score	647487_[0-8]	preq,amdpreq exclusive, 160G	A, B, C at independent and held-out points, 3 seeds (lines_abc, NPAR=2)	afterok:647684
+lmx_ind_score	647488_[3]	preq,amdpreq exclusive, 160G	control C s0 on the k = 0 blind runs (lines_ctrl line 3)	afterok:647684

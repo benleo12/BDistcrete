@@ -420,8 +420,11 @@ those 48 points (`lmx_runs/fresh`) is not in the repository.
 - **The application** uses `G3X9s0`. The cluster chain is `g3/app/submit_g3x.sh`: `prep.sbatch`
   (reference bundles, replay checks, convention factors), `wifi.sbatch`, `chain_rate.sbatch` (the
   2000 points of Sec. 5) and `chain_env.sbatch` (6000 draws per box, App. C), all into
-  `app/output/G3X9s0N6000`. On a laptop with the VPN, `bash analysis/g3/app/finish_g3.sh G3X9s0
-  G3X9s0N6000` fetches it into `analysis/output_g3_G3X9s0N6000`, writes the result files of Sec. 5,
+  `app/output/G3X9s0N6000`. The prior of Herwig's shower coupling ends at 0.119 (`G3_PRIOR` in the
+  two chain scripts); the paper's run with it is `lmx_runs/cap119/run`, and the cluster's
+  `G3X9s0N6000` is the earlier run over the trained box. On a laptop with the VPN,
+  `SRC=symmetry-direct:/mnt/beegfs/bassi/reweighting/lmx_runs/cap119/run bash analysis/g3/app/finish_g3.sh
+  G3X9s0 G3X9s0N6000` fetches it into `analysis/output_g3_G3X9s0N6000`, writes the result files of Sec. 5,
   `numbers_g3.tex` and the paper's `figs/g3/`. `g3/app/check_g3.py` checks a finished chain, and
   `g3/app/val_g2.sbatch` with `compare_g2.py` ran the same chain on the released `MIX17` files:
   every array agrees with the two-generator outputs to 1.8e-8 (`g3/README.md`).

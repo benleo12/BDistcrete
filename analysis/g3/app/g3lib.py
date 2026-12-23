@@ -33,6 +33,9 @@ OBS = ('tau_win', 'pwin', 'thrust', 'B_total', 'rho_heavy', 'nch', 'nbaryon')
 NCH_EDGES = np.r_[np.arange(0, 48, 2), np.inf]                    # [0,2), ..., [44,46), [46, inf)
 RHO_EDGES = np.r_[np.arange(0, 0.1, 0.01), 0.1, 0.12, 0.14, 0.16, 0.18, 0.2, 0.25, 0.3, 0.4]
 PHI0 = 1/np.sqrt(2*np.pi)
+# Prior ranges narrower than the trained box, {index in theta: [lo, hi]}, from the environment variable G3_PRIOR (json);
+# unset: the trained box for every parameter. The paper caps Herwig's AlphaIn, index 8 (chain_rate.sbatch, chain_env.sbatch).
+PRIOR = {int(i): v for i, v in json.loads(os.environ.get('G3_PRIOR') or '{}').items()}
 
 
 # ---- heads ---------------------------------------------------------------------------------------------------
@@ -234,10 +237,14 @@ def factor_vectors(path, gens, n=69):
 # ---- boxes and draws -----------------------------------------------------------------------------------------
 def box(mix, central, kind, gen=None, scale=1/3):
     """(lo, hi) of the flat prior, as directlib.lin_box for G generators. kind 'full': each generator's parameters
-    over the trained box; 'tune': scale of each width, centred on the defaults in central and cut symmetrically where
-    the box edge is nearer. The fraction coordinates span [0, 1] (the draws fold them onto the simplex); with gen,
-    that generator alone: the fractions at its corner, every other generator's parameters fixed where they are."""
-    cen, hw = mix.norm[:, 0], mix.norm[:, 1]
+    over the trained box, or over its range in PRIOR; 'tune': scale of each trained width, centred on the defaults in
+    central and cut symmetrically where the box edge is nearer. The fraction coordinates span [0, 1] (the draws fold
+    them onto the simplex); with gen, that generator alone: the fractions at its corner, every other generator's
+    parameters fixed where they are."""
+    cen, hw = mix.norm[:, 0].copy(), mix.norm[:, 1].copy()
+    for i, (a, b) in PRIOR.items() if kind == 'full' else ():
+        assert cen[i] - hw[i] <= a + 1e-9 and b <= cen[i] + hw[i] + 1e-9, (i, a, b)
+        cen[i], hw[i] = (a + b)/2, (b - a)/2
     P = (np.asarray(central, np.float64) if kind == 'tune' else cen).copy()
     h = hw*(scale if kind == 'tune' else 1.0)
     h = np.maximum(np.minimum(h, np.minimum(P - (cen - hw), (cen + hw) - P)), 0.0)

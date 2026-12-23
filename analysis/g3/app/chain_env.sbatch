@@ -16,6 +16,8 @@ M=$R/lmx_runs/pythia/run/output/models/MIX$TAG
 REFTAG=${REFTAG:-$TAG}; AE=${M}_cond.npz; [ "$REFTAG" != "$TAG" ] && AE=$A/inputs/ae_$REFTAG.npz
 O=$A/output/${OTAG:-$TAG}; mkdir -p $O
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+# prior ranges narrower than the trained box (g3lib.PRIOR), here Herwig's AlphaIn; submit with G3_PRIOR= (empty) for the trained box
+[ -n "${G3_PRIOR+x}" ] || G3_PRIOR='{"8": [0.1005, 0.119]}'; export G3_PRIOR
 CEN=0.118,0.68,3.9,0.48,0.46,0.17,0.97,0.18,0.102337,0.654714,3.528693,1.849375,0.914156,0.374094,0.33107,0.78,0.1365,0.5,0.68,0.98,0.335,0.217,0.081,0.5,0.3333333333333333,0.3333333333333333
 NREF=0; [ "$BOX" = full ] && NREF=${NREF_FULL:-1000}
 echo "=== envelope $TAG $BOX (reference $REFTAG, output $O) on $(hostname) $(date)"

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-r"""The generator band of an observable: its spread over the whole parameter box.
+r"""The generator band of an observable: its spread over the prior on the parameters.
 
     python examples/generator_band.py --stage MIX17 --reference
     python examples/generator_band.py --stage MIX17 --reference-file reference_MIX17.npz --bins paper
@@ -9,8 +9,9 @@ r"""The generator band of an observable: its spread over the whole parameter box
 
 The last line reads the Herwig example file. Your own file goes in its place.
 
-This is the generator band of the paper, a flat prior on the box. The prior is sampled by 2000
-points of a Latin hypercube over the whole box with seed 11, the fraction xi of MIX17 uniform on
+This is the generator band of the paper, a flat prior on the box, in which Herwig's shower coupling
+ends at 0.119 for MIX26 (gentune.bands.PRIOR_MIX26). The prior is sampled by 2000
+points of a Latin hypercube with seed 11, the fraction xi of MIX17 uniform on
 [0, 1], built as analysis/three_bands.py builds them, so they are the paper's points to the last
 digit (gentune.bands.lhs_nodes). The sample is reweighted to every point, and the band of an
 observable is the standard deviation of its prediction over the points. For MIX17 the prediction

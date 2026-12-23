@@ -2202,7 +2202,7 @@
   "mix": "linear",
   "normalization": "total rate",
   "conventions": {
-    "factors": "/Users/user/BDistcrete/analysis/output_g3_G3X9s0N6000/G3X9s0N6000/inputs/factors_g3.json",
+    "factors": "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/app/inputs/factors_g3.json",
     "DELPHI": "c_over_a",
     "OPAL_mean_one_minus_thrust": "cnu_over_a",
     "L3_nch": "no factor",

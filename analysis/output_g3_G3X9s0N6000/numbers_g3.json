@@ -45,8 +45,8 @@
    0.013556782354921854
   ],
   "boot_Full": [
-   0.008319071357621619,
-   0.04588788182748744
+   0.008373960036471234,
+   0.045881945923884566
   ],
   "full_sherpa": {
    "bins_narrower": [
@@ -64,17 +64,17 @@
   },
   "full_herwig": {
    "bins_narrower": [
-    -0.13956548565820803,
-    0.6207022905239925
+    -0.1350849382948931,
+    0.6321202542259952
    ],
    "means_narrower": [
-    -0.06329161077899936,
-    0.3928057267411855
+    -0.057956896654400625,
+    0.15087563064045217
    ],
-   "corr_max_abs_diff": 0.6738645558022655,
-   "bins_wider": 1,
+   "corr_max_abs_diff": 0.3162336898195838,
+   "bins_wider": 5,
    "n_bins": 44,
-   "shift_max": 0.582843803943092
+   "shift_max": 0.5401549744721578
   },
   "full_pythia": {
    "bins_narrower": [
@@ -92,15 +92,15 @@
   },
   "unsigned": {
    "FullBin": {
-    "wider": 0.07066164598597813,
-    "narrower": 0.572355803535971,
-    "n_wider": 1,
+    "wider": 0.09163790603807742,
+    "narrower": 0.5754237563116438,
+    "n_wider": 17,
     "n": 44
    },
    "FullMean": {
-    "wider": 0.042739676750906286,
-    "narrower": 0.17972965418902387,
-    "n_wider": 1,
+    "wider": 0.011686268267903088,
+    "narrower": 0.025766752383949987,
+    "n_wider": 5,
     "n": 7
    },
    "SherpaFullBin": {
@@ -110,9 +110,9 @@
     "n": 44
    },
    "HerwigFullBin": {
-    "wider": 0.13956548565820803,
-    "narrower": 0.6207022905239925,
-    "n_wider": 1,
+    "wider": 0.1350849382948931,
+    "narrower": 0.6321202542259952,
+    "n_wider": 5,
     "n": 44
    },
    "PythiaFullBin": {
@@ -279,32 +279,780 @@
    "stat_pred": 1.2944540112891688e-08,
    "z_without": 1.5364561076343566e-05,
    "z_with": 0.0003513790640571379
+  },
+  "rms_z_with_by_generator": {
+   "sherpa": 0.5489130399840414,
+   "herwig": 0.7613132960844352,
+   "pythia": 0.6762902800289838
+  },
+  "pythia_worst_pull": [
+   3.2516537424545064,
+   40420
+  ]
+ },
+ "g3sec3": {
+  "AccDensePythiaFacStrict": {
+   "value": "1.075",
+   "part": "misc"
+  },
+  "AccDensePythiaFacStrictSd": {
+   "value": "0.003",
+   "part": "misc"
+  },
+  "AccDensePythiaUniStrict": {
+   "value": "10.9",
+   "part": "misc"
+  },
+  "AccThreeMixFacStrict": {
+   "value": "1.120",
+   "part": "misc"
+  },
+  "AccThreeMixFacStrictSd": {
+   "value": "0.020",
+   "part": "misc"
+  },
+  "AccThreeMixUniStrict": {
+   "value": "11.5",
+   "part": "misc"
+  },
+  "AccFinalFacStrictMin": {
+   "value": "1.04",
+   "part": "misc"
+  },
+  "AccFinalFacStrictMax": {
+   "value": "1.20",
+   "part": "misc"
+  },
+  "AccFinalUniStrictMin": {
+   "value": "5.3",
+   "part": "misc"
+  },
+  "AccFinalUniStrictMax": {
+   "value": "12.2",
+   "part": "misc"
+  },
+  "ObsDensePythiaThrustStrict": {
+   "value": "1.10",
+   "part": "misc"
+  },
+  "ObsThreeMixThrustStrict": {
+   "value": "1.10",
+   "part": "misc"
+  },
+  "ObsDensePythiaMultStrict": {
+   "value": "1.03",
+   "part": "misc"
+  },
+  "ObsThreeMixMultStrict": {
+   "value": "1.05",
+   "part": "misc"
+  },
+  "ObsDensePythiaBtotStrict": {
+   "value": "1.09",
+   "part": "misc"
+  },
+  "ObsThreeMixBtotStrict": {
+   "value": "1.15",
+   "part": "misc"
+  },
+  "ObsDensePythiaRhoHStrict": {
+   "value": "1.09",
+   "part": "misc"
+  },
+  "ObsThreeMixRhoHStrict": {
+   "value": "1.14",
+   "part": "misc"
+  },
+  "ObsDensePythiaNbStrict": {
+   "value": "1.14",
+   "part": "misc"
+  },
+  "ObsThreeMixNbStrict": {
+   "value": "1.27",
+   "part": "misc"
+  },
+  "ObsDensePythiaStrangeStrict": {
+   "value": "1.00",
+   "part": "misc"
+  },
+  "ObsThreeMixStrangeStrict": {
+   "value": "1.03",
+   "part": "misc"
+  },
+  "ThreeMixSherpaPointsStrict": {
+   "value": "1.06",
+   "part": "misc"
+  },
+  "ThreeMixHerwigPointsStrict": {
+   "value": "1.18",
+   "part": "misc"
+  },
+  "ThreeMixPythiaPointsStrict": {
+   "value": "1.11",
+   "part": "misc"
+  },
+  "BaryonShiftErrors": {
+   "value": "80",
+   "part": "misc"
+  },
+  "HerwigShowerShiftRatio": {
+   "value": "2",
+   "part": "misc"
+  },
+  "PythiaShowerShiftRatio": {
+   "value": "0.9",
+   "part": "misc"
+  },
+  "WidthBinPercent": {
+   "value": "1",
+   "part": "misc"
+  },
+  "WidthMeanPercentMin": {
+   "value": "0.3",
+   "part": "misc"
+  },
+  "WidthMeanPercentMax": {
+   "value": "0.7",
+   "part": "misc"
+  },
+  "TruncMaxPercent": {
+   "value": "0.045",
+   "part": "misc"
+  },
+  "TruncMinPercent": {
+   "value": "0.021",
+   "part": "misc"
+  },
+  "TruncNchFortySixEstPercent": {
+   "value": "1.0",
+   "part": "misc"
+  },
+  "TruncNchFortySixBoundPercent": {
+   "value": "15",
+   "part": "misc"
+  },
+  "TruncNchMeanBoundPercent": {
+   "value": "0.012",
+   "part": "misc"
+  },
+  "RefPassesThreeMix": {
+   "value": "385",
+   "part": "misc"
+  },
+  "RefPassesWide": {
+   "value": "293",
+   "part": "misc"
+  },
+  "RankKTwoThree": {
+   "value": "135",
+   "part": "misc"
+  },
+  "RankLeadThree": {
+   "value": "27",
+   "part": "misc"
+  },
+  "IndepMixFac": {
+   "value": "1.20",
+   "part": "indep"
+  },
+  "IndepHeldMixFac": {
+   "value": "1.14",
+   "part": "indep"
+  },
+  "IndepSpreadMixFac": {
+   "value": "1.17",
+   "part": "indep"
+  },
+  "IndepInnerMixFac": {
+   "value": "1.03",
+   "part": "indep"
+  },
+  "IndepUniNew": {
+   "value": "13.4",
+   "part": "indep"
+  },
+  "IndepUniInner": {
+   "value": "10.0",
+   "part": "indep"
+  },
+  "IndepNewSherpa": {
+   "value": "1.12",
+   "part": "indep"
+  },
+  "IndepHeldSherpa": {
+   "value": "1.08",
+   "part": "indep"
+  },
+  "IndepNewHerwig": {
+   "value": "1.33",
+   "part": "indep"
+  },
+  "IndepHeldHerwig": {
+   "value": "1.21",
+   "part": "indep"
+  },
+  "IndepNewPythia": {
+   "value": "1.14",
+   "part": "indep"
+  },
+  "IndepHeldPythia": {
+   "value": "1.12",
+   "part": "indep"
+  },
+  "IndepSpreadMixFacSH": {
+   "value": "1.20",
+   "part": "indep"
+  },
+  "IndepHeldSelPercent": {
+   "value": "9.1",
+   "part": "indep"
+  },
+  "AccThreeMixCatStrict": {
+   "value": "1.341",
+   "part": "dctr"
+  },
+  "AccThreeMixCatStrictSd": {
+   "value": "0.023",
+   "part": "dctr"
+  },
+  "AccMixCatStrictN": {
+   "value": "3",
+   "part": "dctr"
+  },
+  "MixCatSherpaPointsStrict": {
+   "value": "1.22",
+   "part": "dctr"
+  },
+  "MixCatHerwigPointsStrict": {
+   "value": "1.48",
+   "part": "dctr"
+  },
+  "MixCatPythiaPointsStrict": {
+   "value": "1.32",
+   "part": "dctr"
+  },
+  "AccMixCatStd": {
+   "value": "1.113",
+   "part": "dctr"
+  },
+  "AccMixCatStdSd": {
+   "value": "0.004",
+   "part": "dctr"
+  },
+  "AccMixCatStdN": {
+   "value": "3",
+   "part": "dctr"
+  },
+  "MixCatSherpaPointsStd": {
+   "value": "1.09",
+   "part": "dctr"
+  },
+  "MixCatHerwigPointsStd": {
+   "value": "1.14",
+   "part": "dctr"
+  },
+  "MixCatPythiaPointsStd": {
+   "value": "1.11",
+   "part": "dctr"
+  },
+  "AccMixLateStrict": {
+   "value": "1.353",
+   "part": "dctr"
+  },
+  "AccMixLateStrictSd": {
+   "value": "0.015",
+   "part": "dctr"
+  },
+  "AccMixLateStrictN": {
+   "value": "3",
+   "part": "dctr"
+  },
+  "MixLateSherpaPointsStrict": {
+   "value": "1.26",
+   "part": "dctr"
+  },
+  "MixLateHerwigPointsStrict": {
+   "value": "1.51",
+   "part": "dctr"
+  },
+  "MixLatePythiaPointsStrict": {
+   "value": "1.28",
+   "part": "dctr"
+  },
+  "AccMixLateStd": {
+   "value": "1.133",
+   "part": "dctr"
+  },
+  "AccMixLateStdSd": {
+   "value": "0.004",
+   "part": "dctr"
+  },
+  "AccMixLateStdN": {
+   "value": "3",
+   "part": "dctr"
+  },
+  "MixLateSherpaPointsStd": {
+   "value": "1.12",
+   "part": "dctr"
+  },
+  "MixLateHerwigPointsStd": {
+   "value": "1.17",
+   "part": "dctr"
+  },
+  "MixLatePythiaPointsStd": {
+   "value": "1.11",
+   "part": "dctr"
+  },
+  "AccMixFacStrictN": {
+   "value": "3",
+   "part": "dctr"
+  },
+  "AccMixUniStrict": {
+   "value": "11.5",
+   "part": "dctr"
+  },
+  "MixFacSherpaPointsStrict": {
+   "value": "1.06",
+   "part": "dctr"
+  },
+  "MixFacHerwigPointsStrict": {
+   "value": "1.18",
+   "part": "dctr"
+  },
+  "MixFacPythiaPointsStrict": {
+   "value": "1.11",
+   "part": "dctr"
+  },
+  "AccMixFacStd": {
+   "value": "1.039",
+   "part": "dctr"
+  },
+  "AccMixFacStdSd": {
+   "value": "0.016",
+   "part": "dctr"
+  },
+  "AccMixFacStdN": {
+   "value": "3",
+   "part": "dctr"
+  },
+  "AccMixUniStd": {
+   "value": "6.2",
+   "part": "dctr"
+  },
+  "MixFacSherpaPointsStd": {
+   "value": "1.02",
+   "part": "dctr"
+  },
+  "MixFacHerwigPointsStd": {
+   "value": "1.05",
+   "part": "dctr"
+  },
+  "MixFacPythiaPointsStd": {
+   "value": "1.04",
+   "part": "dctr"
+  },
+  "AccDensePythiaCatStrict": {
+   "value": "1.091",
+   "part": "dctr"
+  },
+  "AccDensePythiaCatStrictSd": {
+   "value": "0.011",
+   "part": "dctr"
+  },
+  "AccDensePythiaCatStrictN": {
+   "value": "3",
+   "part": "dctr"
+  },
+  "AccDensePythiaCatStd": {
+   "value": "1.019",
+   "part": "dctr"
+  },
+  "AccDensePythiaCatStdSd": {
+   "value": "0.004",
+   "part": "dctr"
+  },
+  "AccDensePythiaCatStdN": {
+   "value": "3",
+   "part": "dctr"
+  },
+  "AccDensePythiaCatRefStrict": {
+   "value": "1.391",
+   "part": "dctr"
+  },
+  "AccDensePythiaCatRefStrictN": {
+   "value": "1",
+   "part": "dctr"
+  },
+  "AccDensePythiaCatRefStd": {
+   "value": "1.160",
+   "part": "dctr"
+  },
+  "AccDensePythiaCatRefStdN": {
+   "value": "1",
+   "part": "dctr"
+  },
+  "AccPFacStrictN": {
+   "value": "3",
+   "part": "dctr"
+  },
+  "AccPFacStd": {
+   "value": "1.018",
+   "part": "dctr"
+  },
+  "AccPFacStdSd": {
+   "value": "0.004",
+   "part": "dctr"
+  },
+  "AccPFacStdN": {
+   "value": "3",
+   "part": "dctr"
+  },
+  "AccPUniStd": {
+   "value": "5.6",
+   "part": "dctr"
+  },
+  "RefPerRunMix": {
+   "value": "1597",
+   "part": "dctr"
+  },
+  "CostTrainStep": {
+   "value": "4\\,ms",
+   "part": "dctr"
+  },
+  "CostTrainStepFac": {
+   "value": "4.4\\,ms",
+   "part": "dctr"
+  },
+  "CostTrainStepLabel": {
+   "value": "3.8\\,ms",
+   "part": "dctr"
+  },
+  "CostTrainStepLate": {
+   "value": "4.1\\,ms",
+   "part": "dctr"
+  },
+  "CostTrainStepP": {
+   "value": "3.4\\,ms",
+   "part": "dctr"
+  },
+  "CostStopFac": {
+   "value": "40\\,s",
+   "part": "dctr"
+  },
+  "CostStopSep": {
+   "value": "257\\,s",
+   "part": "dctr"
+  },
+  "CostStopLate": {
+   "value": "46\\,s",
+   "part": "dctr"
+  },
+  "CostStopP": {
+   "value": "210\\,s",
+   "part": "dctr"
+  },
+  "CostNref": {
+   "value": "1.72\\times10^{6}",
+   "part": "dctr"
+  },
+  "CostWFacCpu": {
+   "value": "0.33\\,s",
+   "part": "dctr"
+  },
+  "CostFacCpu": {
+   "value": "0.68\\,s",
+   "part": "dctr"
+  },
+  "CostLateCpu": {
+   "value": "69\\,s",
+   "part": "dctr"
+  },
+  "CostWLateCpu": {
+   "value": "35\\,s",
+   "part": "dctr"
+  },
+  "CostRestCpu": {
+   "value": "2\\,s",
+   "part": "dctr"
+  },
+  "CostOneTimeCpu": {
+   "value": "348\\,s",
+   "part": "dctr"
+  },
+  "CostWCatCpuMin": {
+   "value": "18",
+   "part": "dctr"
+  },
+  "CostCatCpuMin": {
+   "value": "66",
+   "part": "dctr"
+  },
+  "CostWSepCpuMin": {
+   "value": "18",
+   "part": "dctr"
+  },
+  "CostSepCpuMin": {
+   "value": "67",
+   "part": "dctr"
+  },
+  "CostSpeedupCpu": {
+   "value": "3\\times10^{3}",
+   "part": "dctr"
+  },
+  "CostFitFacHours": {
+   "value": "5.1",
+   "part": "dctr"
+  },
+  "CostFitFacMin": {
+   "value": "304",
+   "part": "dctr"
+  },
+  "CostFitLateDays": {
+   "value": "5.0",
+   "part": "dctr"
+  },
+  "CostFitCatDays": {
+   "value": "275",
+   "part": "dctr"
+  },
+  "CostVarFacSec": {
+   "value": "2000",
+   "part": "dctr"
+  },
+  "CostVarLateHours": {
+   "value": "58.2",
+   "part": "dctr"
+  },
+  "CostVarCatDays": {
+   "value": "73.4",
+   "part": "dctr"
+  },
+  "CostFacGpu": {
+   "value": "8.0\\,ms",
+   "part": "dctr"
+  },
+  "CostLateGpu": {
+   "value": "0.20\\,s",
+   "part": "dctr"
+  },
+  "CostWFacGpu": {
+   "value": "4.7\\,ms",
+   "part": "dctr"
+  },
+  "CostWLateGpu": {
+   "value": "0.10\\,s",
+   "part": "dctr"
+  },
+  "CostOneTimeGpu": {
+   "value": "1.4\\,s",
+   "part": "dctr"
+  },
+  "CostCatGpu": {
+   "value": "13\\,s",
+   "part": "dctr"
+  },
+  "CostWCatGpu": {
+   "value": "4.4\\,s",
+   "part": "dctr"
+  },
+  "CostSepGpu": {
+   "value": "13\\,s",
+   "part": "dctr"
+  },
+  "CostWSepGpu": {
+   "value": "4.3\\,s",
+   "part": "dctr"
+  },
+  "CostSpeedupGpu": {
+   "value": "9\\times10^{2}",
+   "part": "dctr"
+  },
+  "WifiLossMeanOne": {
+   "value": "-5.219",
+   "part": "nconv3"
+  },
+  "WifiLossFitOne": {
+   "value": "-6.954",
+   "part": "nconv3"
+  },
+  "WifiFitLowerPointsOne": {
+   "value": "48",
+   "part": "nconv3"
+  },
+  "WifiWidthMeanOne": {
+   "value": "1.06",
+   "part": "nconv3"
+  },
+  "WifiWidthFitOne": {
+   "value": "2.63",
+   "part": "nconv3"
+  },
+  "WifiLossMeanTwo": {
+   "value": "-4.728",
+   "part": "nconv3"
+  },
+  "WifiLossFitTwo": {
+   "value": "-5.698",
+   "part": "nconv3"
+  },
+  "WifiFitLowerPointsTwo": {
+   "value": "43",
+   "part": "nconv3"
+  },
+  "WifiWidthMeanTwo": {
+   "value": "1.03",
+   "part": "nconv3"
+  },
+  "WifiWidthFitTwo": {
+   "value": "2.49",
+   "part": "nconv3"
+  },
+  "WifiLossMeanThree": {
+   "value": "-5.706",
+   "part": "nconv3"
+  },
+  "WifiLossFitThree": {
+   "value": "-8.980",
+   "part": "nconv3"
+  },
+  "WifiFitLowerPointsThree": {
+   "value": "56",
+   "part": "nconv3"
+  },
+  "WifiWidthMeanThree": {
+   "value": "1.03",
+   "part": "nconv3"
+  },
+  "WifiWidthFitThree": {
+   "value": "2.62",
+   "part": "nconv3"
+  },
+  "WifiOutlierLogRatio": {
+   "value": "19",
+   "part": "nconv3"
+  },
+  "WifiOwnGenMin": {
+   "value": "3.4",
+   "part": "nconv3"
+  },
+  "WifiOwnGenMax": {
+   "value": "4.0",
+   "part": "nconv3"
+  },
+  "BandThrustOne": {
+   "value": "0.40",
+   "part": "nconv3"
+  },
+  "BandThrustFour": {
+   "value": "0.69",
+   "part": "nconv3"
+  },
+  "BandThrustEight": {
+   "value": "1.0",
+   "part": "nconv3"
+  },
+  "BandThrustBigMin": {
+   "value": "1.3",
+   "part": "nconv3"
+  },
+  "BandThrustBigMax": {
+   "value": "1.4",
+   "part": "nconv3"
+  },
+  "LearnErrThrust": {
+   "value": "0.45",
+   "part": "nconv3"
+  },
+  "CovEightZWithoutMin": {
+   "value": "2.3",
+   "part": "nconv3"
+  },
+  "CovEightZWithoutMax": {
+   "value": "3.4",
+   "part": "nconv3"
+  },
+  "CovEightZWithMin": {
+   "value": "0.30",
+   "part": "nconv3"
+  },
+  "CovEightZWithMax": {
+   "value": "0.55",
+   "part": "nconv3"
+  },
+  "CovEightErrMin": {
+   "value": "0.3",
+   "part": "nconv3"
+  },
+  "CovEightErrMax": {
+   "value": "0.5",
+   "part": "nconv3"
+  },
+  "CovFreshFourSherpa": {
+   "value": "0.61",
+   "part": "nconv3"
+  },
+  "CovFreshFourHerwig": {
+   "value": "1.11",
+   "part": "nconv3"
+  },
+  "CovFreshFourPythia": {
+   "value": "0.79",
+   "part": "nconv3"
+  },
+  "CovFreshEightSherpa": {
+   "value": "0.41",
+   "part": "nconv3"
+  },
+  "CovFreshEightHerwig": {
+   "value": "0.64",
+   "part": "nconv3"
+  },
+  "CovFreshEightPythia": {
+   "value": "0.41",
+   "part": "nconv3"
+  },
+  "FitSetReservedPerRun": {
+   "value": "16000",
+   "part": "nconv3"
+  },
+  "FitSetUsedPerRun": {
+   "value": "4000",
+   "part": "nconv3"
+  },
+  "FitSetEventsEachKind": {
+   "value": "4320000",
+   "part": "nconv3"
   }
  },
  "inputs": [
-  "/Users/user/BDistcrete/analysis/g3/app/inputs/review_numbers_published.tex",
-  "/Users/user/BDistcrete/analysis/output/calc_bins_nlo_point.json",
-  "/Users/user/BDistcrete/analysis/output/calc_vs_delphi_MIXGEOV3S9_lin.json",
-  "/Users/user/BDistcrete/analysis/output_g3_G3X9s0N6000/G3X9s0N6000/envelope_test_G3X9s0_full_herwig_lin.json",
-  "/Users/user/BDistcrete/analysis/output_g3_G3X9s0N6000/G3X9s0N6000/envelope_test_G3X9s0_full_herwig_lin.npz",
-  "/Users/user/BDistcrete/analysis/output_g3_G3X9s0N6000/G3X9s0N6000/envelope_test_G3X9s0_full_lin.json",
-  "/Users/user/BDistcrete/analysis/output_g3_G3X9s0N6000/G3X9s0N6000/envelope_test_G3X9s0_full_lin.npz",
-  "/Users/user/BDistcrete/analysis/output_g3_G3X9s0N6000/G3X9s0N6000/envelope_test_G3X9s0_full_pythia_lin.json",
-  "/Users/user/BDistcrete/analysis/output_g3_G3X9s0N6000/G3X9s0N6000/envelope_test_G3X9s0_full_pythia_lin.npz",
-  "/Users/user/BDistcrete/analysis/output_g3_G3X9s0N6000/G3X9s0N6000/envelope_test_G3X9s0_full_sherpa_lin.json",
-  "/Users/user/BDistcrete/analysis/output_g3_G3X9s0N6000/G3X9s0N6000/envelope_test_G3X9s0_full_sherpa_lin.npz",
-  "/Users/user/BDistcrete/analysis/output_g3_G3X9s0N6000/G3X9s0N6000/envelope_test_G3X9s0_tune_herwig_lin.json",
-  "/Users/user/BDistcrete/analysis/output_g3_G3X9s0N6000/G3X9s0N6000/envelope_test_G3X9s0_tune_lin.json",
-  "/Users/user/BDistcrete/analysis/output_g3_G3X9s0N6000/G3X9s0N6000/envelope_test_G3X9s0_tune_pythia_lin.json",
-  "/Users/user/BDistcrete/analysis/output_g3_G3X9s0N6000/G3X9s0N6000/envelope_test_G3X9s0_tune_sherpa_lin.json",
-  "/Users/user/BDistcrete/analysis/output_g3_G3X9s0N6000/G3X9s0N6000/inputs/g3_closure.json",
-  "/Users/user/BDistcrete/analysis/output_g3_G3X9s0N6000/G3X9s0N6000/inputs/wifi_coverage_G3X9s0.json",
-  "/Users/user/BDistcrete/analysis/output_g3_G3X9s0N6000/G3X9s0N6000/inputs/wifi_coverage_G3X9s1.json",
-  "/Users/user/BDistcrete/analysis/output_g3_G3X9s0N6000/G3X9s0N6000/inputs/wifi_coverage_G3X9s2.json",
-  "/Users/user/BDistcrete/analysis/output_g3_G3X9s0N6000/G3X9s0N6000/inputs/wifi_coverage_MIX17.json",
-  "/Users/user/BDistcrete/analysis/output_g3_G3X9s0N6000/G3X9s0N6000/rate_shape/rate_numbers.tex",
-  "/Users/user/BDistcrete/analysis/output_g3_G3X9s0N6000/G3X9s0N6000/rate_shape/review_G3X9s0.tex",
-  "/Users/user/BDistcrete/analysis/output_g3_G3X9s0N6000/G3X9s0N6000/rate_shape/three_bands_G3X9s0_lin.json",
-  "/Users/user/BDistcrete/analysis/output_g3_G3X9s0N6000/G3X9s0N6000/rate_shape/three_bands_G3X9s0_lin.npz"
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/cap112/inputs/g3_closure.json",
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/cap112/inputs/g3sec3/dctr/results.json",
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/cap112/inputs/g3sec3/indep/results.json",
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/cap112/inputs/g3sec3/misc/results.json",
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/cap112/inputs/g3sec3/nconv3/results.json",
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/cap112/inputs/numbers_published.tex",
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/cap112/inputs/review_numbers_published.tex",
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/cap112/inputs/wifi_coverage_G3X9s0.json",
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/cap112/inputs/wifi_coverage_G3X9s1.json",
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/cap112/inputs/wifi_coverage_G3X9s2.json",
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/cap112/inputs/wifi_coverage_MIX17.json",
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/cap119/run/envelope_test_G3X9s0_full_herwig_lin.json",
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/cap119/run/envelope_test_G3X9s0_full_herwig_lin.npz",
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/cap119/run/envelope_test_G3X9s0_full_lin.json",
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/cap119/run/envelope_test_G3X9s0_full_lin.npz",
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/cap119/run/rate_shape/rate_numbers.tex",
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/cap119/run/rate_shape/review_G3X9s0.tex",
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/cap119/run/rate_shape/three_bands_G3X9s0_lin.json",
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/cap119/run/rate_shape/three_bands_G3X9s0_lin.npz",
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/maxent_code/output/calc_bins_nlo_point.json",
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/maxent_code/output/calc_vs_delphi_MIXGEOV3S9_lin.json",
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/app/output/G3X9s0N6000/envelope_test_G3X9s0_full_pythia_lin.json",
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/app/output/G3X9s0N6000/envelope_test_G3X9s0_full_pythia_lin.npz",
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/app/output/G3X9s0N6000/envelope_test_G3X9s0_full_sherpa_lin.json",
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/app/output/G3X9s0N6000/envelope_test_G3X9s0_full_sherpa_lin.npz",
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/app/output/G3X9s0N6000/envelope_test_G3X9s0_tune_herwig_lin.json",
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/app/output/G3X9s0N6000/envelope_test_G3X9s0_tune_lin.json",
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/app/output/G3X9s0N6000/envelope_test_G3X9s0_tune_pythia_lin.json",
+  "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/app/output/G3X9s0N6000/envelope_test_G3X9s0_tune_sherpa_lin.json"
  ]
 }

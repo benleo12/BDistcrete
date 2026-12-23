@@ -32,9 +32,9 @@ imposed on each generator alone, and the predictions are then mixed (gentune.mix
                    (gentune.bands.theory_band_mix). d_g is how generator g moves when a variation of
                    the calculation is imposed on it alone.
   generator band   the standard deviation of every prediction over 2000 points of a Latin hypercube
-                   over the whole box, seed 11, with the shares from the paper's prior
-                   (gentune.bands.lhs_nodes), before and after the calculation is imposed at every
-                   point.
+                   over the whole box, seed 11, with the shares from the paper's prior and, for
+                   MIX26, Herwig's shower coupling up to 0.119 (gentune.bands.lhs_nodes), before
+                   and after the calculation is imposed at every point.
 
 The seven means are 1 - T inside the window of the calculation (each generator's own mean there,
 mixed), the fraction of events in that window, and the full means of 1 - T, B_T, rho_H, n_ch and

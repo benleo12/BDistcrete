@@ -8,7 +8,8 @@ corner, normalized, and a generator whose share is zero is left out; theta_from 
 generator alone; a mixed mean is the sum over generators of share times mean, written out event by
 event; the numpy inverse of the incomplete beta function agrees with its closed forms and inverts
 the function; the paper's points for three generators are those of its code
-(envelope_g.node_draws with the box 'full'), whose shares were taken from scipy for four of them;
+(envelope_g.node_draws with the box 'full' and Herwig's shower coupling up to 0.119), whose shares
+were taken from scipy for four of them, and a prior range outside the box is refused;
 the grid of the prior on the shares has the moments of Dirichlet(2/3, 2/3, 2/3); the theory band of
 three generators is the average over that prior it claims to be; the learning band at a corner is
 that of one generator; reproduce_paper.py takes the factors of all three generators from
@@ -145,16 +146,26 @@ def main(argv):
     nodes = bands.lhs_nodes(head)
     r = np.random.default_rng(11)
     U = (np.argsort(r.random((2000, 26)), axis=0) + r.random((2000, 26)))/2000
-    cen, hw = head.norm[:, 0], head.norm[:, 1]
-    h = np.maximum(np.minimum(hw, np.minimum(cen - (cen - hw), (cen + hw) - cen)), 0.0)
-    c = cen.copy()
-    c[-2:], h[-2:] = 0.5, 0.5
-    TH = (c - h) + ((c + h) - (c - h))*U
+    def by_hand_nodes(cen, hw):
+        h = np.maximum(np.minimum(hw, np.minimum(cen - (cen - hw), (cen + hw) - cen)), 0.0)
+        c = cen.copy()
+        c[-2:], h[-2:] = 0.5, 0.5
+        return (c - h) + ((c + h) - (c - h))*U
+    box = by_hand_nodes(head.norm[:, 0], head.norm[:, 1])
+    cen, hw = head.norm[:, 0].copy(), head.norm[:, 1].copy()
+    cen[8], hw[8] = (0.1005 + 0.119)/2, (0.119 - 0.1005)/2         # Herwig's shower coupling
+    TH = by_hand_nodes(cen, hw)
     # the shares of four points from the paper's code, which uses scipy.special.betaincinv
     paper = {0: (0.21682016706853086, 0.6657121567617629), 1: (0.5779966561978453, 0.4152870644116145),
              999: (0.11987943289262011, 0.8716076456626473), 1999: (0.40990024021554344, 0.052927258038771886)}
     check("the paper's points: 2000, seed 11, the parameters of its code to the last digit",
           nodes.shape == (2000, 26) and np.array_equal(nodes[:, :-2], TH[:, :-2]))
+    check("... Herwig's shower coupling between 0.1005 and 0.119, and nothing else moved from the box",
+          0.1005 <= nodes[:, 8].min() < 0.1006 and 0.1189 < nodes[:, 8].max() <= 0.119
+          and np.array_equal(np.delete(nodes[:, :-2], 8, 1), np.delete(box[:, :-2], 8, 1)))
+    check('... prior={} draws every parameter over the box, and a range outside the box is refused',
+          np.array_equal(bands.lhs_nodes(head, prior={})[:, :-2], box[:, :-2])
+          and refused(bands.lhs_nodes, head, prior={'H:alpha_fsr': (0.1005, 0.14)}))
     d = max(abs(nodes[i, -2] - x) + abs(nodes[i, -1] - y) for i, (x, y) in paper.items())
     check("... and the shares of its code to 1e-15, all on the triangle",
           d < 1e-15 and nodes[:, -2:].min() >= 0 and (nodes[:, -2:].sum(1) <= 1).all(), f'({d:.1e})')

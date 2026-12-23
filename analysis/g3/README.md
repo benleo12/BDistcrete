@@ -63,6 +63,7 @@ paper's Dirichlet prior on the shares, and the draws.
   `analysis/release/models/MIX26_wifi.npz`.
 - `chain_rate.sbatch`: the rate-and-shape predictions of Sec. 5 at 2000 points (`rate_shape_g.py`)
   and the moment checks (`review_g.py`). `chain_env.sbatch`: one box of App. C (`envelope_g.py`).
+  Both end the prior of Herwig's shower coupling at 0.119 (`G3_PRIOR`, read by `g3lib.py`).
   `export_ref.sbatch` (`export_ref_g3.py`) builds a larger reference for an export trained on a
   smaller one; G3X9s0 was trained on its own 1597 events per run and needs none.
 - `g3_closure.py`: the closure of the three trainings in the conventions of Table 2, written to

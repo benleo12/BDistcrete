@@ -4,16 +4,17 @@
 
     head = load_head('models/MIX17_head.npz')
     A = head.pack(AE, np.float64)                    # the events' a(Phi), converted once
-    nodes = bands.lhs_nodes(head)                    # the paper's 2000 points, the full box, seed 11
+    nodes = bands.lhs_nodes(head)                    # the paper's 2000 points, seed 11
     obs = bands.observables(F, M)                    # per-event observables, beam photons left out
     O = np.column_stack(list(obs.values()))
     means = np.array([mixture.mean(mixture.weights(head, A, t), O, t) for t in nodes])
     band = means.std(0, ddof=1)                      # the generator band of every observable
 
 The generator band of an observable is the standard deviation of its prediction over the points of
-lhs_nodes(), a flat prior on every generator's parameters over the whole box, with the fractions
-from the paper's prior: xi of MIX17 uniform on [0, 1], and the three shares of MIX26 from the
-Dirichlet distribution of total concentration two (shares_from_unit). For a mixture the prediction
+lhs_nodes(), a flat prior on every generator's parameters over the whole box, except that for MIX26
+the prior of Herwig's shower coupling ends at 0.119 (PRIOR_MIX26), with the fractions from the
+paper's prior: xi of MIX17 uniform on [0, 1], and the three shares of MIX26 from the Dirichlet
+distribution of total concentration two (shares_from_unit). For a mixture the prediction
 at a point is the paper's mixture of the generators, sum_g xi_g <O>_g (gentune.mixture), and with a
 calculation imposed, it is imposed on each generator alone before the mixing (mixture.impose). For
 a single-generator head, E or F, it is head.weights(A, t) @ O.
@@ -58,6 +59,7 @@ import math
 import warnings
 import numpy as np
 
+from .axes import NAMES
 from .maxent import SCALE_PAIRS, SCHEME, DISPERSIVE
 
 SQRT_S = 91.2          # GeV, the energy of every training sample
@@ -90,13 +92,21 @@ PAPER_THRUST_BINS = (
               0.2, 0.25, 0.30000000000000004, 0.35000000000000003, 0.4, 0.5]))
 
 
-def lhs_nodes(head, n=2000, seed=11):
+# The prior ranges of MIX26 that are narrower than the trained box, by parameter name. Herwig's shower
+# coupling ends at 0.119, just above 0.1186, the largest value tuned to LEP data for the recoil scheme
+# of the training runs (arXiv:1904.11866). The head itself holds over the whole box.
+PRIOR_MIX26 = {'H:alpha_fsr': (0.1005, 0.119)}
+
+
+def lhs_nodes(head, n=2000, seed=11, prior=None):
     """The paper's points: a Latin hypercube on [-1, 1] in every parameter, mapped onto the whole
     box of the head, so for MIX17 the fraction is uniform on [0, 1]. It is written as in
-    analysis/three_bands.py with BOX=full, so n=2000 and seed=11 give the paper's 2000 points to
-    the last digit.
+    analysis/three_bands.py with BOX=full, so n=2000 and seed=11 give the 2000 points of the
+    earlier two-generator results to the last digit.
 
-    For MIX26 the hypercube is drawn the same way, on [0, 1], and its two fraction coordinates are
+    For MIX26 the parameters named in prior, by default PRIOR_MIX26, are drawn over the ranges it
+    gives instead of the box, and prior={} draws every parameter over the box. A range must lie
+    inside the box. The hypercube is drawn the same way, on [0, 1], and its two fraction coordinates are
     mapped to shares drawn from the paper's prior by shares_from_unit(), which keeps the strata of
     the hypercube. It is written as the paper's code for three generators (envelope_g.node_draws
     with the box 'full'), so n=2000 and seed=11 give its 2000 points, the parameters to the last
@@ -104,7 +114,13 @@ def lhs_nodes(head, n=2000, seed=11):
     rng = np.random.default_rng(seed)
     if getattr(head, 'G', 1) == 3:
         U = (np.argsort(rng.random((n, head.nt)), axis=0) + rng.random((n, head.nt)))/n
-        cen, hw = head.norm[:, 0], head.norm[:, 1]
+        cen, hw = head.norm[:, 0].copy(), head.norm[:, 1].copy()
+        for name, (a, b) in (PRIOR_MIX26 if prior is None else prior).items():
+            i = NAMES['MIX26'].index(name)
+            if not cen[i] - hw[i] - 1e-9 <= a < b <= cen[i] + hw[i] + 1e-9:
+                raise ValueError(f'the prior range ({a}, {b}) of {name} is not inside the trained box '
+                                 f'({cen[i] - hw[i]:.6g}, {cen[i] + hw[i]:.6g})')
+            cen[i], hw[i] = (a + b)/2, (b - a)/2
         h = np.maximum(np.minimum(hw, np.minimum(cen - (cen - hw), (cen + hw) - cen)), 0.0)
         P = cen.copy()
         P[-2:], h[-2:] = 0.5, 0.5
@@ -112,6 +128,8 @@ def lhs_nodes(head, n=2000, seed=11):
         TH = lo + (hi - lo)*U
         TH[:, -2:] = shares_from_unit(TH[:, -2:])
         return TH
+    if prior:
+        raise ValueError('prior ranges are for MIX26; for other heads the points cover the whole box')
     U = (np.argsort(rng.random((n, head.nt)), axis=0) + rng.random((n, head.nt)))/n*2 - 1
     return head.centre + head.norm[:, 1]*U
 

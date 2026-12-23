@@ -866,11 +866,23 @@ pulls with the band to 4e-4, the published band having been computed in single p
 - `app/chain_env.sbatch` for the boxes `full`, `tune`, `tune_<g>` and `full_<g>` of each generator,
   6000 draws each, App. C.
 
-All write to `app/output/G3X9s0N6000`. Then, on a laptop with the paper's environment and the VPN:
+The two chain scripts end the prior of Herwig's shower coupling (`AlphaIn`, index 8) at 0.119 for the
+ranges `full` and `full_herwig`, through `G3_PRIOR`, which `app/g3lib.py` reads. The other ranges do
+not depend on it. With `G3_PRIOR=` (empty) the prior is the trained box, up to 0.130, as in the
+results of this repository before December 23, 2026.
+
+All write to `app/output/G3X9s0N6000`. Our own copy of that folder still holds the run over the
+trained box, and the paper's run is `lmx_runs/cap119/run`. On a laptop with the paper's environment
+and the VPN:
 
 ```bash
-bash analysis/g3/app/finish_g3.sh G3X9s0 G3X9s0N6000
+SRC=symmetry-direct:/mnt/beegfs/bassi/reweighting/lmx_runs/cap119/run \
+  bash analysis/g3/app/finish_g3.sh G3X9s0 G3X9s0N6000
 ```
+
+Without `SRC` it fetches `app/output/G3X9s0N6000`, the right folder after running the chain again.
+`rate_shape/generator_draws.npz` in this repository is still the checkpoint of the run over the
+trained box. It holds that run's predictions at its 2000 points and is read by nothing else.
 
 It copies the outputs into `analysis/output_g3_G3X9s0N6000`, writes the result files of Sec. 5
 (`app/rate_shape_outputs_g.py`), the macros (`phase2tools/make_numbers_g3.py`: `numbers_g3.tex`,

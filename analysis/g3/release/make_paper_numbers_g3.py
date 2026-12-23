@@ -5,7 +5,7 @@
         ../../release/examples/paper_numbers_MIX26.json
 
 It reads the output with read_paper() of the release's examples/reproduce_paper.py, which checks that the output
-is the paper's (linear mixture, full box, the DELPHI bins, the factors of examples/data/convention_factors_MIX26.json),
+is the paper's (linear mixture, box 'full', the DELPHI bins, the factors of examples/data/convention_factors_MIX26.json),
 and writes every key of its LAYOUT, the numbers reproduce_paper.py --stage MIX26 compares with, as floats written
 with repr, so that the file holds the output's numbers to the last bit.
 """
@@ -22,7 +22,8 @@ P = rp.read_paper(src, rp.FACTORS['MIX26'], mixture.GENERATORS3)
 d = {'about': ("Rate-and-shape predictions of the paper's application at three generators (MIX26, the G3X "
                f"mixture), from {os.path.basename(src)}. Conditional thrust moments are fitted first, followed "
                "by exact matching to the calculated window rate, separately for Sherpa, Herwig and Pythia. Every "
-               "theory variation changes both together. The same 2000 parameter points, seed 11, with the shares "
+               "theory variation changes both together. The same 2000 parameter points, seed 11, with Herwig's "
+               "shower coupling up to 0.119 (gentune.bands.PRIOR_MIX26) and the shares "
                "from the paper's prior; default tunes and a third each at the central point. Means follow "
                "observables; twenty DELPHI bins follow gentune.bands.PAPER_THRUST_BINS. conv_ entries apply each "
                "generator's fixed measurement factors before mixing."),

@@ -6,14 +6,15 @@
 #   bash analysis/g3/app/finish_g3.sh [TAG [OTAG [OUT]]]
 # OTAG (default TAG): the cluster output folder (chain_*.sbatch OTAG, the paper's G3X9s0N6000); OUT (default
 # analysis/output_g3_<OTAG>): where the numbers and figures go. SYM (default symmetry-direct): the ssh host of the
-# cluster. The paper's run: bash analysis/g3/app/finish_g3.sh G3X9s0 G3X9s0N6000
+# cluster; SRC (default the folder OTAG there): another folder with the chain's results. The paper's run:
+#   SRC=symmetry-direct:/mnt/beegfs/bassi/reweighting/lmx_runs/cap119/run bash analysis/g3/app/finish_g3.sh G3X9s0 G3X9s0N6000
 set -eo pipefail
 TAG=${1:-G3X9s0}; OTAG=${2:-$TAG}
 APP=$(cd "$(dirname "$0")" && pwd)
 AN=$(cd "$APP/../.." && pwd); OUT=${3:-$AN/output_g3_$OTAG}; T=$OUT/$OTAG
 C=${SYM:-symmetry-direct}:/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/app
 mkdir -p $T/rate_shape $T/inputs
-rsync -a $C/output/$OTAG/ $T/
+rsync -aL --exclude inputs "${SRC:-$C/output/$OTAG}/" $T/
 rsync -a $C/output/wifi_${TAG}_fit.npz $C/output/wifi_${TAG}_fit.json $C/inputs/factors_g3.json $C/inputs/g3_closure.json $T/inputs/
 rsync -a $C/output/wifi_coverage_${TAG%?}0.json $C/output/wifi_coverage_${TAG%?}1.json $C/output/wifi_coverage_${TAG%?}2.json \
   $C/val_g2/wifi_coverage_MIX17.json $T/inputs/

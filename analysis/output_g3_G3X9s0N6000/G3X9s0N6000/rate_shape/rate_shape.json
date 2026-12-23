@@ -107,5 +107,5 @@
   "reference": "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/app/inputs/reference_G3X9s0.npz",
   "wifi": "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/app/output/wifi_G3X9s0_fit.npz",
   "factors": "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/app/inputs/factors_g3.json",
-  "seconds": 3569.643585063517
+  "seconds": 908.1369603220373
 }

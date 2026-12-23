@@ -327,7 +327,11 @@ the flat fraction of `MIX17`. Every average over the shares uses it: the learnin
 square is `sum_gh E[x_g x_h] g_g C g_h` with `E[x_g x_g] = 5/27` and `E[x_g x_h] = 2/27`
 (`mixture.share_moments`); the theory band, `bands.theory_band_mix(dS, dH, dP=dP)`, averaged over
 the shares on the grid of the paper's code; and the generator band, whose 2000 points draw the
-shares from the same distribution (`bands.lhs_nodes`). The learning band of `MIX26` reads
+shares from the same distribution (`bands.lhs_nodes`). The parameters are uniform over the trained
+box, except Herwig's shower coupling, whose prior ends at 0.119 (`bands.PRIOR_MIX26`), just above
+0.1186, the largest value tuned to LEP data for the recoil scheme of the training runs
+(arXiv:1904.11866). The network holds over the whole box, up to 0.130, and
+`bands.lhs_nodes(head, prior={})` draws the points over it. The learning band of `MIX26` reads
 `models/MIX26_wifi.npz`, its own WiFi fit, in the call above with that file in place of
 `MIX17_wifi.npz`.
 
@@ -361,7 +365,8 @@ python examples/learning_band.py  --stage MIX17 --reference
 ```
 
 `generator_band.py` reweights the events to the 2000 points of the paper's generator band, a
-Latin hypercube over the whole box with seed 11, the fraction of `MIX17` uniform on [0, 1] and the
+Latin hypercube over the whole box with seed 11 (for `MIX26` with Herwig's shower coupling up to
+0.119), the fraction of `MIX17` uniform on [0, 1] and the
 shares of `MIX26` from the paper's prior. They are built as `analysis/three_bands.py` builds them
 and are the paper's points to the last digit, and for `MIX26` to 1e-15 in the shares
 (`gentune.bands.lhs_nodes`). For a mixture the prediction at every point is the mixture above, and

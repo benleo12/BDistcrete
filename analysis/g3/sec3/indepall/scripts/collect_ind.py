@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Collect the independent-point test of every Table 1 stage (g3sec3/indepall) into results.json and summary.md.
+"""Collect the independent-point test of every Table 1 stage (g3sec3/indepall) at all five runs (4e5 events, 2e5 reported),
+the first convention of this folder, into results_h400.json and summary_h400.md (a record; the paper uses collect_f320.py).
 
 Conventions of Table 2 (make_numbers.py, g3sec3/misc/tables.py): calibration constant 1, every width divided by B
 (factor sqrt((B-1)/B) per observable, B = the result's nbins_used), the closure width of a network = the mean over
@@ -157,7 +158,7 @@ for v in out['stages'].values():
     for t in ('ind', 'held', 'table2'):
         if t in v:
             v[t].pop('per_point', None)
-json.dump(out, open(f'{IA}/results.json', 'w'), indent=1)
+json.dump(out, open(f'{IA}/results_h400.json', 'w'), indent=1)
 
 # summary.md
 L_ = ['# Independent points for every stage of Table 1', '',
@@ -188,5 +189,5 @@ L_ += ['', f"Stage C in the paper (Sec. 3.4): {cm['n_points']} points, {cm['even
 for n, v in C.items():
     L_.append(f"- {n}: {'REPRODUCED' if v['reproduced'] else 'DIFFERS'}, {v['points_matched']} points, "
               f"largest difference {v['max_abs_diff']:.2e}")
-open(f'{IA}/summary.md', 'w').write('\n'.join(L_) + '\n')
+open(f'{IA}/summary_h400.md', 'w').write('\n'.join(L_) + '\n')
 print('\n'.join(L_))

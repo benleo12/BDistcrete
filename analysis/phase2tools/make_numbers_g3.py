@@ -356,7 +356,10 @@ if all([need(f, 'the learning-band coverage of the three-generator mixture (app/
 # is the one of make_numbers.py or review_numbers.tex, the name is the same and numbers_g3.tex redefines it; Stage P
 # and the mixture rows have new names. A value this script already wrote must agree.
 S3 = os.environ.get('G3SEC3_DIR', f'{ENV}/inputs/g3sec3')
-S3_PARTS = os.environ.get('G3SEC3_PARTS', 'misc indep dctr nconv3').split()
+# indepall (Dec 23) replaces indep: every independent-point number in Table 2's convention (runs k1..k4, 1.6e5 report
+# events), the independent column of Table 2, the counts of Table 1, and Sec. 3.4's Indep*; indep/results.json stays as
+# the record of the earlier convention (all five runs, 2e5 report events).
+S3_PARTS = os.environ.get('G3SEC3_PARTS', 'misc indepall dctr nconv3').split()
 S3_RENAME = dict(AccPFacStrict='AccDensePythiaFacStrict', AccPFacStrictSd='AccDensePythiaFacStrictSd',
                  AccPUniStrict='AccDensePythiaUniStrict', AccPCatStrict='AccDensePythiaCatStrict',
                  AccPCatStrictSd='AccDensePythiaCatStrictSd', AccMixCatStrict='AccThreeMixCatStrict',
@@ -393,6 +396,44 @@ if need(fg2, "the paper's numbers.tex (Stages D and E)") and {'ObsDensePythiaNbS
     if not all(lo <= v <= hi for v in de):
         refuse(fg2, f'the baryon range {lo}-{hi} (Stage P to the mixture) must hold Stages D and E: {de}')
 
+# ---- the map of Stage C (Fig. 3) in Table 2's convention (g3sec3/indepall, Dec 23) ----------------------------
+# make_numbers.py's block on the average over Table 2's three Stage C networks of eval_valid.py at the twelve
+# independent points (runs k1..k4) and the five held-out points (the strict set), 1.6e5 report events, T = 1, divided
+# by B (indepall/scripts/post_map.py); \XpNullMean from xp_null.py on the strict held-out runs. numbers_g3.tex
+# redefines these names of numbers.tex.
+fmap = f'{S3}/indepall/valid_map_C_f320.json'
+if need(fmap, 'the map of Stage C in Table 2\'s convention (\\Map*)'):
+    vm = jl(fmap)
+    pts = [r for k, r in vm.items() if k not in ('summary', 'provenance') and r.get('kind') == 'valid']
+    NONB = ['1_minus_thrust', 'B_total', 'rho_heavy', 'mult_total', 'x_p', 'strange', 'joint_thrust_mult']
+    means = {o: float(np.mean([r[o] for r in pts])) for o in NONB + ['nbaryon']}
+    per_run_nonb = [r[o] for r in pts for o in NONB]
+    nb = [r['nbaryon'] for r in pts]
+    BOX = [(0.120, 0.008), (0.475, 0.175), (1.30, 0.50)]
+    dist = [max(abs((r['theta'][i] - BOX[i][0])/BOX[i][1]) for i in range(3)) for r in pts]
+    z = [r['nbaryon_absz'] for r in pts]      # mean over the three networks of |z|, averaged as the widths are
+    order = np.argsort(dist)
+    mp = dict(file=fmap, n=len(pts), mean_per_obs=means,
+              nonbaryon_mean_range=[min(means[o] for o in NONB), max(means[o] for o in NONB)],
+              nonbaryon_run_range=[min(per_run_nonb), max(per_run_nonb)],
+              baryon_run_range=[min(nb), max(nb)], baryon_mean=means['nbaryon'],
+              baryon_z_near=float(np.mean([z[i] for i in order[:5]])), baryon_z_far=float(np.mean([z[i] for i in order[5:]])),
+              baryon_z_over_two=int(sum(v > 2 for v in z)))
+    if mp['n'] != 12:
+        refuse(fmap, f'{mp["n"]} independent points, not 12')
+    numbers['map'] = mp
+    for name, v, d in (('MapNonbMeanMin', mp['nonbaryon_mean_range'][0], 2), ('MapNonbMeanMax', mp['nonbaryon_mean_range'][1], 2),
+                       ('MapNonbRunMin', mp['nonbaryon_run_range'][0], 1), ('MapNonbRunMax', mp['nonbaryon_run_range'][1], 1),
+                       ('MapBaryonRunMin', mp['baryon_run_range'][0], 1), ('MapBaryonRunMax', mp['baryon_run_range'][1], 1),
+                       ('MapBaryonMean', mp['baryon_mean'], 2), ('MapBaryonZNear', mp['baryon_z_near'], 1),
+                       ('MapBaryonZFar', mp['baryon_z_far'], 1)):
+        textmacro(name, f'{v:.{d}f}')
+    textmacro('MapBaryonZOverTwo', str(mp['baryon_z_over_two']))
+fxp = f'{S3}/indepall/xp_null_f320.json'
+if need(fxp, 'the x_p spectrum between two halves of one strict held-out run (\\XpNullMean)'):
+    xp = jl(fxp); numbers['xp_null'] = xp
+    textmacro('XpNullMean', f"{xp['mean']:.2f}")
+
 # ---- every macro of the chapter must be written ---------------------------------------------------------------
 # the macros the chapter uses (Sec. 5, Apps. B and C of main.tex on GitHub, 2026-12-02), plus the Pythia ones
 EXPECTED = set("""
@@ -427,6 +468,14 @@ CostFacCpu CostOneTimeCpu CostOneTimeGpu CostRestCpu CostSpeedupCpu CostSpeedupG
 CostVarCatDays CostVarFacSec CostWCatCpuMin CostWCatGpu CostWFacCpu
 AccDensePythiaCatStrict AccDensePythiaCatStrictSd AccThreeMixCatStrict AccThreeMixCatStrictSd AccDensePythiaCatRefStrict AccMixLateStrict BandThrustEight
 CovEightZWithMin CovEightZWithMax CovEightZWithoutMin CovEightZWithoutMax
+IndepSpreadMixFacSH IndepNewSherpa IndepHeldSherpa IndepNewHerwig IndepHeldHerwig
+AccAugAFacIndep AccAugAFacIndepSd AccAugAUniIndep AccAugBFacIndep AccAugBFacIndepSd AccAugBUniIndep AccAugCFacIndep
+AccAugCFacIndepSd AccAugCUniIndep AccDenseSherpaFacIndep AccDenseSherpaFacIndepSd AccDenseSherpaUniIndep
+AccDenseHerwigFacIndep AccDenseHerwigFacIndepSd AccDenseHerwigUniIndep AccDensePythiaFacIndep AccDensePythiaFacIndepSd
+AccDensePythiaUniIndep AccThreeMixFacIndep AccThreeMixFacIndepSd AccThreeMixUniIndep
+IndepPointsA IndepPointsB IndepPointsC IndepPointsD IndepPointsE IndepPointsP IndepPointsMix
+MapNonbMeanMin MapNonbMeanMax MapNonbRunMin MapNonbRunMax MapBaryonRunMin MapBaryonRunMax MapBaryonMean MapBaryonZNear
+MapBaryonZFar MapBaryonZOverTwo XpNullMean
 """.split())
 written = {re.match(r'\\newcommand\{\\([A-Za-z]+)\}', m).group(1) for m in macros}
 missing = sorted(EXPECTED - written)

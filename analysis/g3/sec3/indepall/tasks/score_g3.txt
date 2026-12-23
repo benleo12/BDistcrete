@@ -1,0 +1,5 @@
+# NAME SEED DATA (relative to run_g3/): control on Table 2's strict set, then the 72 independent points at runs k1..k4
+ctrl_G3X9s0_f320 0 data_g3_f320_nb
+indf320_G3X9s0 0 data_g3indep_f320_nb
+indf320_G3X9s1 1 data_g3indep_f320_nb
+indf320_G3X9s2 2 data_g3indep_f320_nb

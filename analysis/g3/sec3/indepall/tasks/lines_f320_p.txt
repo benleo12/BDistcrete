@@ -1,0 +1,4 @@
+# Stage P at the independent points, runs k1..k4 (score_p_ind.sh)
+OUT=indf320_P_fac_s0.json SEED=0 MODEL=/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/run/output/models/P_PS9s0_trunk.pt DATA=/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/indepall/sets/pind_f320_nb P_HELD_CSV=/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/indep/designs/indep_P.csv
+OUT=indf320_P_fac_s1.json SEED=1 MODEL=/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/run/output/models/P_PS9s1_trunk.pt DATA=/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/indepall/sets/pind_f320_nb P_HELD_CSV=/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/indep/designs/indep_P.csv
+OUT=indf320_P_fac_s2.json SEED=2 MODEL=/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/run/output/models/P_PS9s2_trunk.pt DATA=/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/indepall/sets/pind_f320_nb P_HELD_CSV=/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/indep/designs/indep_P.csv

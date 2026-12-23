@@ -1,41 +1,69 @@
-# Independent points for every stage of Table 1
+# Independent points for every row of Table 1, in Table 2's convention
 
-Closure width (mean over points of the mean over the stage's photon-free observables, divided by B, calibration constant 1); mean (sd) over three trainings.
+Runs k1..k4 of every point (1.6e5 report events), T = 1, widths divided by B, mean (sd) over the three networks of each row. Table 2 strict recomputed from its files with the same code.
 
-| stage | indep. points | independent | held-out, 5 runs | Table 2 strict | uniform, indep. |
+| row | points | independent | Table 2 strict (held-out) | uniform, independent | uniform, Table 2 |
 |---|---|---|---|---|---|
-| A | 12 | 1.068 (0.011) | 1.165 (0.016) | 1.115 (0.020) | 5.78 |
-| B | 12 | 1.198 (0.047) | 1.195 (0.012) | 1.196 (0.011) | 12.83 |
-| C | 12 | 1.154 (0.072) | 1.078 (0.067) | 1.094 (0.058) | 7.10 |
-| D | 24 | 1.123 (0.018) | 1.062 (0.014) | 1.035 (0.018) | 12.21 |
-| E | 24 | 1.244 (0.030) | 1.191 (0.011) | 1.124 (0.004) | 15.72 |
-| P | 24 | 1.083 (0.021) | 1.058 (0.010) | 1.075 (0.003) | 11.16 |
+| A | 12 | 1.130 (0.007) | 1.115 (0.020) | 5.4 | 5.3 |
+| B | 12 | 1.195 (0.028) | 1.196 (0.011) | 11.7 | 10.8 |
+| C | 12 | 1.106 (0.070) | 1.094 (0.058) | 6.4 | 6.4 |
+| D | 24 | 1.103 (0.005) | 1.035 (0.018) | 11.0 | 10.3 |
+| E | 24 | 1.191 (0.020) | 1.124 (0.004) | 14.1 | 12.2 |
+| P | 24 | 1.079 (0.017) | 1.075 (0.003) | 10.1 | 10.9 |
+| Mix | 72 | 1.167 (0.019) | 1.120 (0.020) | 12.2 | 11.5 |
 
-Per observable at the independent points (mean over trainings):
+Per observable at the independent points:
 
-| stage | 1_minus_thrust | mult_total | B_total | rho_heavy | nbaryon | strange |
+| row | 1_minus_thrust | mult_total | B_total | rho_heavy | nbaryon | strange |
 |---|---|---|---|---|---|---|
-| A | 1.060 | 1.091 | 1.009 | 1.113 | - | - |
-| B | 0.988 | 1.062 | 1.013 | 0.967 | 1.959 | - |
-| C | 1.119 | 1.050 | 1.039 | 1.075 | 1.593 | 1.046 |
-| D | 1.046 | 1.020 | 1.085 | 1.054 | 1.514 | 1.017 |
-| E | 1.217 | 1.055 | 1.194 | 1.200 | 1.776 | 1.020 |
-| P | 1.062 | 1.048 | 1.073 | 1.055 | 1.238 | 1.019 |
+| A | 1.186 | 1.097 | 1.051 | 1.186 | - | - |
+| B | 1.020 | 1.029 | 0.995 | 1.097 | 1.835 | - |
+| C | 0.995 | 1.023 | 1.053 | 1.080 | 1.441 | 1.041 |
+| D | 1.044 | 1.018 | 1.049 | 1.104 | 1.384 | 1.020 |
+| E | 1.184 | 1.056 | 1.182 | 1.122 | 1.594 | 1.008 |
+| P | 1.032 | 1.029 | 1.042 | 1.082 | 1.264 | 1.028 |
+| Mix | 1.138 | 1.059 | 1.155 | 1.160 | 1.455 | 1.036 |
 
-Stage C in the paper (Sec. 3.4): 12 points, k = 0 report half, 4e4, seed 0: 1.052; per observable 1_minus_thrust 1.03, mult_total 1.00, B_total 1.04, rho_heavy 1.06, nbaryon 1.17, strange 1.00
+## Mixture (Sec. 3.4)
 
-Mixture (g3sec3/indep/results.json): IndepMixFac 1.20, IndepHeldMixFac 1.14, IndepSpreadMixFac 1.17, IndepInnerMixFac 1.03, IndepUniNew 13.4, IndepUniInner 10.0, IndepNewSherpa 1.12, IndepHeldSherpa 1.08, IndepNewHerwig 1.33, IndepHeldHerwig 1.21, IndepNewPythia 1.14, IndepHeldPythia 1.12, IndepSpreadMixFacSH 1.20, IndepHeldSelPercent 9.1
+| macro | value |
+|---|---|
+| IndepMixFac | 1.17 |
+| IndepHeldMixFac | 1.12 |
+| IndepSpreadMixFac | 1.14 |
+| IndepInnerMixFac | 1.04 |
+| IndepSpreadMixFacSH | 1.17 |
+| IndepUniNew | 12.2 |
+| IndepUniInner | 9.1 |
+| IndepNewSherpa | 1.11 |
+| IndepHeldSherpa | 1.06 |
+| IndepNewHerwig | 1.27 |
+| IndepHeldHerwig | 1.18 |
+| IndepNewPythia | 1.12 |
+| IndepHeldPythia | 1.11 |
 
-## Controls (raw widths)
+Selection events in the held-out widths: none: the strict sets hold runs k1..k4, network selection used half of run k0 (IndepHeldSelPercent no longer applies).
 
-- ctrl_A_fac_s0: REPRODUCED, 6 points, largest difference 0.00e+00
-- ctrl_B_fac_s1: REPRODUCED, 5 points, largest difference 3.18e-04
-- ctrl_E_fac_s0: REPRODUCED, 24 points, largest difference 2.98e-04
-- ctrl_P_fac_s0: REPRODUCED, 24 points, largest difference 9.06e-04
-- ctrl_C_fac_s0_blindk0: REPRODUCED, 12 points, largest difference 6.10e-04
-- ind_E_fac_s0_vs_fresh: REPRODUCED, 24 points, largest difference 1.09e-03
-- ind_E_fac_s1_vs_fresh: REPRODUCED, 24 points, largest difference 0.00e+00
-- ind_E_fac_s2_vs_fresh: REPRODUCED, 24 points, largest difference 0.00e+00
-- ind_F_fac_s0_vs_fresh: REPRODUCED, 24 points, largest difference 0.00e+00
-- ind_F_fac_s1_vs_fresh: REPRODUCED, 24 points, largest difference 0.00e+00
-- ind_F_fac_s2_vs_fresh: REPRODUCED, 24 points, largest difference 0.00e+00
+### Claims of the text
+
+- independent close worse than held-out: 1.167 vs 1.120: holds
+- spread held-out close to independent: spread 1.143, independent 1.167, inner 1.041
+- inner lower: holds; per generator sherpa: inner 1.034, spread 1.077, new 1.106, herwig: inner 1.047, spread 1.254, new 1.274
+- Pythia alike: held-out 1.113, independent 1.122
+- largest residuals: top ten ['herwig', 'herwig', 'herwig', 'herwig', 'pythia', 'herwig', 'herwig', 'herwig', 'herwig', 'sherpa'], Herwig with shower coupling in the top fifth of its range: 3 of 8; Spearman width vs coupling sherpa -0.202 (p 0.1676), herwig 0.384 (p 0.0065), pythia 0.216 (p 0.1384)
+
+## Controls
+
+- ctrl_G3X9s0_f320: ok, largest difference 3.72e-04
+- ctrl_A_fac_s0: ok, largest difference 0.00e+00
+- ctrl_B_fac_s1: ok, largest difference 3.18e-04
+- ctrl_E_fac_s0: ok, largest difference 2.98e-04
+- ctrl_P_fac_s0: ok, largest difference 9.06e-04
+- ctrl_C_fac_s0_blindk0: ok, largest difference 6.10e-04
+- ind_E_fac_s0_vs_fresh: ok, largest difference 1.09e-03
+- ind_E_fac_s1_vs_fresh: ok, largest difference 0.00e+00
+- ind_E_fac_s2_vs_fresh: ok, largest difference 0.00e+00
+- ind_F_fac_s0_vs_fresh: ok, largest difference 0.00e+00
+- ind_F_fac_s1_vs_fresh: ok, largest difference 0.00e+00
+- ind_F_fac_s2_vs_fresh: ok, largest difference 0.00e+00
+- Table 2 recomputed with this code: {'A': True, 'B': True, 'C': True, 'D': True, 'E': True, 'P': True, 'Mix': True}

@@ -50,4 +50,20 @@ EF_FRESH="E_CSV=$L/fresh/designs/stageE_design_v3all_fresh.csv F_CSV=$L/fresh/de
     echo "OUT=held_P_fac_s$k.json SEED=$k MODEL=$PM/P_PS9s${k}_trunk.pt DATA=$IA/sets/pheld_h400_nb"
   done
 } > $IA/tasks/lines_p.txt
+# Table 2's convention (Dec 23): runs k = 1..4 of the independent points (build_f320.py), 1.6e5 report events
+{
+  echo "# A to E at the independent points, runs k1..k4 (sets/abcind_f320_nb, sets/v3ind_f320_nb), as Table 2's strict test"
+  for g in A B C; do for k in 0 1 2; do
+    echo "OUT=indf320_${g}_fac_s$k.json STAGE=$g NET=fac SEED=$k K=48 MODEL=${M[$g$k]} DATA=$IA/sets/abcind_f320_nb ABC=1 HELD_CSV=$IA/designs/indep_$g.csv"
+  done; done
+  for g in E F; do for k in 0 1 2; do
+    echo "OUT=indf320_${g}_fac_s$k.json STAGE=$g NET=fac SEED=$k K=48 MODEL=${M[$g$k]} DATA=$IA/sets/v3ind_f320_nb $EF_FRESH"
+  done; done
+} > $IA/tasks/lines_f320.txt
+{
+  echo "# Stage P at the independent points, runs k1..k4 (score_p_ind.sh)"
+  for k in 0 1 2; do
+    echo "OUT=indf320_P_fac_s$k.json SEED=$k MODEL=$PM/P_PS9s${k}_trunk.pt DATA=$IA/sets/pind_f320_nb P_HELD_CSV=$L/g3sec3/indep/designs/indep_P.csv"
+  done
+} > $IA/tasks/lines_f320_p.txt
 wc -l $IA/tasks/lines_*.txt

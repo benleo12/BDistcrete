@@ -8,20 +8,21 @@ made those numbers, as it ran on the Symmetry cluster at Perimeter on December 1
 three-generator trainings G3X9s0, G3X9s1 and G3X9s2 (`../scripts/train_p.sbatch`, `MODE=g3`).
 As in the rest of `analysis/g3`, the scripts keep the cluster paths of that run.
 
-The campaign has four parts. Each writes a `results.json`, a dict `{"macros": {name: {"value",
-"source", ...}}}` that names, for every number, the files it came from. The four files are in
-`analysis/output_g3_G3X9s0N6000/G3X9s0N6000/inputs/g3sec3/<part>/results.json`, and
-`analysis/phase2tools/make_numbers_g3.py` turns them into the paper's `numbers_g3.tex` (Build,
-below).
+The numbers come from four parts, `misc`, `indepall`, `dctr` and `nconv3`. Each writes a `results.json`,
+a dict `{"macros": {name: {"value", "source", ...}}}` that names, for every number, the files it came from.
+The four files are in `analysis/output_g3_G3X9s0N6000/G3X9s0N6000/inputs/g3sec3/<part>/results.json`,
+and `analysis/phase2tools/make_numbers_g3.py` turns them into the paper's `numbers_g3.tex` (Build,
+below). Since December 23, `indepall` replaces `indep` there: it puts every independent-point number in
+Table 2's convention (runs k1..k4); `indep/results.json` stays as the record of the earlier test.
 
 | here | on the cluster | what |
 |---|---|---|
 | `dctr/` | `$S/dctr` | conventional DCTR and late fusion on the mixture, DCTR on Stage P, the reference-size test, the cost (Sec. 3.7, Fig. 6) |
 | `nconv3/` | `$S/nconv3` | the learning band against the number of members (Sec. 3.5, App. wifi, Table 8) |
-| `indep/` | `$S/indep` | 24 new Pythia points, so that the independent-point test of Sec. 3.4 covers all three generators |
-| `indepall/` | `$S/indepall` | independent points for every row of Table 1 (Stages A to E and P), each scored with its own networks (Dec 19 to 22; own README) |
+| `indep/` | `$S/indep` | 24 new Pythia points, so that the independent-point test of Sec. 3.4 covers all three generators (all five runs; superseded by `indepall`, which reuses its points and scoring) |
+| `indepall/` | `$S/indepall` | independent points for every row of Table 1 (Stages A to E, P and the mixture), each scored with its own networks in Table 2's convention, the column of independent points of Table 2, Sec. 3.4 and Fig. 3 (Dec 19 to 23; own README) |
 | `misc/` | `$S/misc` | the other rows and sentences: Tables 2 and 3 for Stage P and the mixture, responses, truncation, the particle cap |
-| `build/` | `$S/build` | the numbers and Figs. 4 and 6 from the four `results.json` |
+| `build/` | `$S/build` | the numbers and Figs. 4 and 6 from the four `results.json` (Fig. 3: `indepall/scripts/fig3.sbatch`) |
 | `MAPCACHE.md` | `$S/MAPCACHE.md` | the cache of staged training data that let preempted trainings restart in a minute |
 
 ## dctr

@@ -1,62 +1,38 @@
 {
- "conventions": "Collect the independent-point test of every Table 1 stage (g3sec3/indepall) into results.json and summary.md.",
- "stages": {
+ "conventions": "The independent points in Table 2's convention (g3sec3/indepall, Dec 23): results.json (the macros numbers_g3.tex\ntakes from this part) and summary.md.",
+ "rows": {
   "A": {
    "code": "A",
-   "ind": {
-    "master": 1.068373418431029,
-    "sd": 0.01067689551284047,
-    "by_seed": [
-     1.072613922725013,
-     1.0562277141599858,
-     1.076278618408088
+   "name": "AugA",
+   "independent": {
+    "master": 1.1300926556232185,
+    "sd": 0.006862044403105532,
+    "by_network": [
+     1.1245027486369414,
+     1.1280242400882272,
+     1.1377509781444866
     ],
     "per_obs": {
-     "1_minus_thrust": 1.0600018539208211,
-     "mult_total": 1.0906868245837253,
-     "B_total": 1.009356519489436,
-     "rho_heavy": 1.1134484757301326
+     "1_minus_thrust": 1.1861840398232752,
+     "mult_total": 1.0969655449914277,
+     "B_total": 1.050916707892414,
+     "rho_heavy": 1.1863043297857565
     },
-    "uniform": 5.778688308169822,
+    "uniform": 5.360020830611916,
     "n_points": 12,
     "held_events": [
-     400000
+     320000
     ],
-    "T": [
-     1.0,
-     1.0,
-     1.0
+    "files": [
+     "/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/indepall/results/indf320_A_fac_s0.json",
+     "/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/indepall/results/indf320_A_fac_s1.json",
+     "/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/indepall/results/indf320_A_fac_s2.json"
     ]
    },
-   "held": {
-    "master": 1.1653194210273787,
-    "sd": 0.015891598111048216,
-    "by_seed": [
-     1.1507344456724298,
-     1.162968166643562,
-     1.1822556507661446
-    ],
-    "per_obs": {
-     "1_minus_thrust": 1.2054806699244374,
-     "mult_total": 1.155392949121242,
-     "B_total": 1.1343422929397784,
-     "rho_heavy": 1.1660617721240574
-    },
-    "uniform": 5.826833181005594,
-    "n_points": 6,
-    "held_events": [
-     400000
-    ],
-    "T": [
-     1.0,
-     1.0,
-     1.0
-    ]
-   },
-   "table2": {
+   "table2_strict": {
     "master": 1.1152399117193494,
     "sd": 0.020082261130870444,
-    "by_seed": [
+    "by_network": [
      1.0964551955122164,
      1.1128573795944863,
      1.136407160051346
@@ -72,71 +48,52 @@
     "held_events": [
      320000
     ],
-    "T": [
-     1.0,
-     1.0,
-     1.0
-    ]
+    "files": [
+     "/mnt/beegfs/bassi/reweighting/lmx_runs/stats/farm_reselB/output/p2augfullstrict_A_fac_s0.json",
+     "/mnt/beegfs/bassi/reweighting/lmx_runs/stats/farm_reselB/output/p2augfullstrict_A_fac_s1.json",
+     "/mnt/beegfs/bassi/reweighting/lmx_runs/stats/farm_reselB/output/p2augfullstrict_A_fac_s2.json"
+    ],
+    "reproduces_published": true,
+    "published": {
+     "fac": 1.115,
+     "sd": 0.02,
+     "uni": 5.3
+    }
    }
   },
   "B": {
    "code": "B",
-   "ind": {
-    "master": 1.1979741879413115,
-    "sd": 0.047038381434283336,
-    "by_seed": [
-     1.2032443469421523,
-     1.1485226754708695,
-     1.2421555414109127
+   "name": "AugB",
+   "independent": {
+    "master": 1.195167051535991,
+    "sd": 0.027649162514756086,
+    "by_network": [
+     1.2049549126929295,
+     1.1639553604478057,
+     1.2165908814672375
     ],
     "per_obs": {
-     "1_minus_thrust": 0.9878938333336129,
-     "mult_total": 1.0623596633247308,
-     "B_total": 1.0132654143301068,
-     "rho_heavy": 0.9674372637263522,
-     "nbaryon": 1.9589147649917544
+     "1_minus_thrust": 1.0198653315529491,
+     "mult_total": 1.0290814872074765,
+     "B_total": 0.9948847596443543,
+     "rho_heavy": 1.0974911950112596,
+     "nbaryon": 1.834512484263915
     },
-    "uniform": 12.82791668890946,
+    "uniform": 11.713881967966207,
     "n_points": 12,
     "held_events": [
-     400000
+     320000
     ],
-    "T": [
-     1.0,
-     1.0,
-     1.0
+    "files": [
+     "/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/indepall/results/indf320_B_fac_s0.json",
+     "/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/indepall/results/indf320_B_fac_s1.json",
+     "/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/indepall/results/indf320_B_fac_s2.json"
     ]
    },
-   "held": {
-    "master": 1.1952082480520876,
-    "sd": 0.01156635446236669,
-    "by_seed": [
-     1.2001674795018227,
-     1.2034680491233072,
-     1.181989215531133
-    ],
-    "per_obs": {
-     "1_minus_thrust": 1.1003626967723472,
-     "mult_total": 0.9705863113799943,
-     "B_total": 1.0662856870425084,
-     "rho_heavy": 1.146417548304396,
-     "nbaryon": 1.6923889967611927
-    },
-    "uniform": 11.952184027017813,
-    "n_points": 5,
-    "held_events": [
-     400000
-    ],
-    "T": [
-     1.0,
-     1.0,
-     1.0
-    ]
-   },
-   "table2": {
+   "table2_strict": {
     "master": 1.1962738924978806,
     "sd": 0.010752200993290705,
-    "by_seed": [
+    "by_network": [
      1.2084910061739982,
      1.1920801271024446,
      1.1882505442171996
@@ -153,73 +110,53 @@
     "held_events": [
      320000
     ],
-    "T": [
-     1.0,
-     1.0,
-     1.0
-    ]
+    "files": [
+     "/mnt/beegfs/bassi/reweighting/lmx_runs/stats/farm_reselB/output/p2augstrict_B_fac_s0.json",
+     "/mnt/beegfs/bassi/reweighting/lmx_runs/stats/farm_reselB/output/p2augstrict_B_fac_s1.json",
+     "/mnt/beegfs/bassi/reweighting/lmx_runs/stats/farm_reselB/output/p2augstrict_B_fac_s2.json"
+    ],
+    "reproduces_published": true,
+    "published": {
+     "fac": 1.196,
+     "sd": 0.011,
+     "uni": 10.8
+    }
    }
   },
   "C": {
    "code": "C",
-   "ind": {
-    "master": 1.1537519462792882,
-    "sd": 0.07173198142568613,
-    "by_seed": [
-     1.1641009570167826,
-     1.219747312638832,
-     1.07740756918225
+   "name": "AugC",
+   "independent": {
+    "master": 1.1055810707860394,
+    "sd": 0.06962882094455096,
+    "by_network": [
+     1.132837652631976,
+     1.1574583656224942,
+     1.0264471941036477
     ],
     "per_obs": {
-     "1_minus_thrust": 1.119174367385132,
-     "mult_total": 1.0499439469634557,
-     "B_total": 1.0393639277035158,
-     "rho_heavy": 1.0749780963743907,
-     "nbaryon": 1.593328626866964,
-     "strange": 1.0457227123822719
+     "1_minus_thrust": 0.9950094616704231,
+     "mult_total": 1.0230870763159474,
+     "B_total": 1.0534065304924187,
+     "rho_heavy": 1.0803482800725057,
+     "nbaryon": 1.4406527461095668,
+     "strange": 1.0409823300553738
     },
-    "uniform": 7.1013125913851,
+    "uniform": 6.434337843637923,
     "n_points": 12,
     "held_events": [
-     400000
+     320000
     ],
-    "T": [
-     1.0,
-     1.0,
-     1.0
+    "files": [
+     "/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/indepall/results/indf320_C_fac_s0.json",
+     "/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/indepall/results/indf320_C_fac_s1.json",
+     "/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/indepall/results/indf320_C_fac_s2.json"
     ]
    },
-   "held": {
-    "master": 1.0782453162731696,
-    "sd": 0.06680051887530296,
-    "by_seed": [
-     1.0750699487021007,
-     1.1465768919335502,
-     1.0130891081838578
-    ],
-    "per_obs": {
-     "1_minus_thrust": 0.9478409587309294,
-     "mult_total": 0.9323844196995318,
-     "B_total": 0.8985318031811659,
-     "rho_heavy": 1.0343153389313224,
-     "nbaryon": 1.5766961379635074,
-     "strange": 1.0797032391325603
-    },
-    "uniform": 7.133469276552758,
-    "n_points": 5,
-    "held_events": [
-     400000
-    ],
-    "T": [
-     1.0,
-     1.0,
-     1.0
-    ]
-   },
-   "table2": {
+   "table2_strict": {
     "master": 1.093835141485502,
     "sd": 0.05844994494228369,
-    "by_seed": [
+    "by_network": [
      1.0841893459516563,
      1.1565079747333349,
      1.0408081037715153
@@ -237,87 +174,53 @@
     "held_events": [
      320000
     ],
-    "T": [
-     1.0,
-     1.0,
-     1.0
-    ]
-   },
-   "C_map": {
-    "n_points": 12,
-    "seed": 0,
-    "events": "k = 0 report half, 4e4",
-    "master": 1.051549753314036,
-    "per_obs": {
-     "1_minus_thrust": 1.0332764231640372,
-     "mult_total": 1.0045974809670946,
-     "B_total": 1.0407881917085724,
-     "rho_heavy": 1.0593226640956317,
-     "nbaryon": 1.1669293418578903,
-     "strange": 1.0043844180909902
+    "files": [
+     "/mnt/beegfs/bassi/reweighting/lmx_runs/stats/farm_reselB/output/p2augfullstrict_C_fac_s0.json",
+     "/mnt/beegfs/bassi/reweighting/lmx_runs/stats/farm_reselB/output/p2augfullstrict_C_fac_s1.json",
+     "/mnt/beegfs/bassi/reweighting/lmx_runs/stats/farm_reselB/output/p2augstrict_C_fac_s2.json"
+    ],
+    "reproduces_published": true,
+    "published": {
+     "fac": 1.094,
+     "sd": 0.058,
+     "uni": 6.4
     }
    }
   },
   "D": {
    "code": "E",
-   "ind": {
-    "master": 1.1227460417372015,
-    "sd": 0.017514910180870452,
-    "by_seed": [
-     1.1402221147162337,
-     1.1051925510014418,
-     1.1228234594939288
+   "name": "DenseSherpa",
+   "independent": {
+    "master": 1.1032970142250547,
+    "sd": 0.004617096765334151,
+    "by_network": [
+     1.1083321490724145,
+     1.10229705852449,
+     1.0992618350782597
     ],
     "per_obs": {
-     "1_minus_thrust": 1.046281382262397,
-     "mult_total": 1.0204522828303169,
-     "B_total": 1.0851710807551092,
-     "rho_heavy": 1.0537235374604739,
-     "nbaryon": 1.5138649869727283,
-     "strange": 1.0169829801421841
+     "1_minus_thrust": 1.044396493999166,
+     "mult_total": 1.0180733923588605,
+     "B_total": 1.0494680291009877,
+     "rho_heavy": 1.1039295693175692,
+     "nbaryon": 1.384030096295482,
+     "strange": 1.0198845042782623
     },
-    "uniform": 12.206808902929964,
+    "uniform": 11.02158166912782,
     "n_points": 24,
     "held_events": [
-     400000
+     320000
     ],
-    "T": [
-     1.0,
-     1.0,
-     1.0
+    "files": [
+     "/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/indepall/results/indf320_E_fac_s0.json",
+     "/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/indepall/results/indf320_E_fac_s1.json",
+     "/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/indepall/results/indf320_E_fac_s2.json"
     ]
    },
-   "held": {
-    "master": 1.0615622323330693,
-    "sd": 0.014387430760863273,
-    "by_seed": [
-     1.0777982192913813,
-     1.0564926334339793,
-     1.0503958442738472
-    ],
-    "per_obs": {
-     "1_minus_thrust": 1.0561743523363412,
-     "mult_total": 0.9963236492299457,
-     "B_total": 1.0532468882862547,
-     "rho_heavy": 1.0200591082564652,
-     "nbaryon": 1.2427129566743853,
-     "strange": 1.0008564392150234
-    },
-    "uniform": 11.527267167888319,
-    "n_points": 24,
-    "held_events": [
-     400000
-    ],
-    "T": [
-     1.0,
-     1.0,
-     1.0
-    ]
-   },
-   "table2": {
+   "table2_strict": {
     "master": 1.0350016992393256,
     "sd": 0.018434036973872046,
-    "by_seed": [
+    "by_network": [
      1.056076954668562,
      1.0218777757955966,
      1.0270503672538187
@@ -335,73 +238,53 @@
     "held_events": [
      320000
     ],
-    "T": [
-     1.0,
-     1.0,
-     1.0
-    ]
+    "files": [
+     "/mnt/beegfs/bassi/reweighting/lmx_runs/stats/farm_reselB/output/p2v3fullstrict_E_fac_s0.json",
+     "/mnt/beegfs/bassi/reweighting/lmx_runs/stats/farm_reselB/output/p2v3fullstrict_E_fac_s1.json",
+     "/mnt/beegfs/bassi/reweighting/lmx_runs/stats/farm_reselB/output/p2v3fullstrict_E_fac_s2.json"
+    ],
+    "reproduces_published": true,
+    "published": {
+     "fac": 1.035,
+     "sd": 0.018,
+     "uni": 10.3
+    }
    }
   },
   "E": {
    "code": "F",
-   "ind": {
-    "master": 1.2437970077499614,
-    "sd": 0.02959904753913649,
-    "by_seed": [
-     1.237128089064873,
-     1.2181013489752328,
-     1.2761615852097787
+   "name": "DenseHerwig",
+   "independent": {
+    "master": 1.1910274047619007,
+    "sd": 0.020474328504404088,
+    "by_network": [
+     1.1887765836294863,
+     1.171771488558767,
+     1.2125341420974491
     ],
     "per_obs": {
-     "1_minus_thrust": 1.2173099113850332,
-     "mult_total": 1.0547125282751246,
-     "B_total": 1.1943036251780115,
-     "rho_heavy": 1.1997639218154663,
-     "nbaryon": 1.7764991456297057,
-     "strange": 1.0201929142164283
+     "1_minus_thrust": 1.1841123712036428,
+     "mult_total": 1.0559874160108658,
+     "B_total": 1.1820682513881602,
+     "rho_heavy": 1.1218528194165112,
+     "nbaryon": 1.594443189535496,
+     "strange": 1.0077003810167289
     },
-    "uniform": 15.722846874020172,
+    "uniform": 14.12420386312472,
     "n_points": 24,
     "held_events": [
-     400000
+     320000
     ],
-    "T": [
-     1.0,
-     1.0,
-     1.0
+    "files": [
+     "/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/indepall/results/indf320_F_fac_s0.json",
+     "/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/indepall/results/indf320_F_fac_s1.json",
+     "/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/indepall/results/indf320_F_fac_s2.json"
     ]
    },
-   "held": {
-    "master": 1.1907604528833762,
-    "sd": 0.011362348023936568,
-    "by_seed": [
-     1.2032042704038988,
-     1.180937640520683,
-     1.1881394477255467
-    ],
-    "per_obs": {
-     "1_minus_thrust": 1.164206076216277,
-     "mult_total": 1.0706183701222913,
-     "B_total": 1.161704690731331,
-     "rho_heavy": 1.1933303439471101,
-     "nbaryon": 1.5259681673562309,
-     "strange": 1.028735068927017
-    },
-    "uniform": 13.53777064780351,
-    "n_points": 24,
-    "held_events": [
-     400000
-    ],
-    "T": [
-     1.0,
-     1.0,
-     1.0
-    ]
-   },
-   "table2": {
+   "table2_strict": {
     "master": 1.1239915529651758,
     "sd": 0.003513484332469667,
-    "by_seed": [
+    "by_network": [
      1.1267995416704013,
      1.120051622547122,
      1.1251234946780038
@@ -419,73 +302,53 @@
     "held_events": [
      320000
     ],
-    "T": [
-     1.0,
-     1.0,
-     1.0
-    ]
+    "files": [
+     "/mnt/beegfs/bassi/reweighting/lmx_runs/stats/farm_reselB/output/p2v3fullstrict_F_fac_s0.json",
+     "/mnt/beegfs/bassi/reweighting/lmx_runs/stats/farm_reselB/output/p2v3fullstrict_F_fac_s1.json",
+     "/mnt/beegfs/bassi/reweighting/lmx_runs/stats/farm_reselB/output/p2v3fullstrict_F_fac_s2.json"
+    ],
+    "reproduces_published": true,
+    "published": {
+     "fac": 1.124,
+     "sd": 0.004,
+     "uni": 12.2
+    }
    }
   },
   "P": {
    "code": "P",
-   "ind": {
-    "master": 1.0827556953859812,
-    "sd": 0.02130907883956441,
-    "by_seed": [
-     1.06067096429943,
-     1.1031935561592494,
-     1.0844025656992635
+   "name": "DensePythia",
+   "independent": {
+    "master": 1.0794133864083548,
+    "sd": 0.016650541732225823,
+    "by_network": [
+     1.0650698365243596,
+     1.0976728785419387,
+     1.075497444158766
     ],
     "per_obs": {
-     "1_minus_thrust": 1.062415975469773,
-     "mult_total": 1.0481286584081033,
-     "B_total": 1.073306120388436,
-     "rho_heavy": 1.0553418902372558,
-     "nbaryon": 1.23833265844415,
-     "strange": 1.0190088693681674
+     "1_minus_thrust": 1.0318831988321453,
+     "mult_total": 1.02892708063862,
+     "B_total": 1.0421030808206082,
+     "rho_heavy": 1.082271518938679,
+     "nbaryon": 1.2637431807892368,
+     "strange": 1.0275522584308392
     },
-    "uniform": 11.163088661159653,
+    "uniform": 10.092101582245078,
     "n_points": 24,
     "held_events": [
-     400000
+     320000
     ],
-    "T": [
-     1.0,
-     1.0,
-     1.0
+    "files": [
+     "/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/indepall/results/indf320_P_fac_s0.json",
+     "/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/indepall/results/indf320_P_fac_s1.json",
+     "/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/indepall/results/indf320_P_fac_s2.json"
     ]
    },
-   "held": {
-    "master": 1.0583761951949764,
-    "sd": 0.00958496425420208,
-    "by_seed": [
-     1.0486951775164874,
-     1.0678621278346851,
-     1.0585712802337561
-    ],
-    "per_obs": {
-     "1_minus_thrust": 1.0785197446784995,
-     "mult_total": 1.038076715707799,
-     "B_total": 1.0387977073768064,
-     "rho_heavy": 1.094588838549991,
-     "nbaryon": 1.089842167919632,
-     "strange": 1.01043199693713
-    },
-    "uniform": 12.065618487975703,
-    "n_points": 24,
-    "held_events": [
-     400000
-    ],
-    "T": [
-     1.0,
-     1.0,
-     1.0
-    ]
-   },
-   "table2": {
+   "table2_strict": {
     "master": 1.0746833957274398,
     "sd": 0.0025730140934428604,
-    "by_seed": [
+    "by_network": [
      1.0723425757398484,
      1.0742692480970624,
      1.0774383633454085
@@ -503,35 +366,1559 @@
     "held_events": [
      320000
     ],
-    "T": [
-     1.0,
-     1.0,
-     1.0
-    ]
+    "files": [
+     "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/run/output/score_PS9s0_strict.json",
+     "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/run/output/score_PS9s1_strict.json",
+     "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/run/output/score_PS9s2_strict.json"
+    ],
+    "reproduces_published": true,
+    "published": {
+     "fac": 1.075,
+     "sd": 0.003,
+     "uni": 10.9
+    }
    }
   },
-  "mixture": {
-   "code": "MIX26",
-   "from_file": "g3sec3/indep/results.json",
-   "values": {
-    "IndepMixFac": "1.20",
-    "IndepHeldMixFac": "1.14",
-    "IndepSpreadMixFac": "1.17",
-    "IndepInnerMixFac": "1.03",
-    "IndepUniNew": "13.4",
-    "IndepUniInner": "10.0",
-    "IndepNewSherpa": "1.12",
-    "IndepHeldSherpa": "1.08",
-    "IndepNewHerwig": "1.33",
-    "IndepHeldHerwig": "1.21",
-    "IndepNewPythia": "1.14",
-    "IndepHeldPythia": "1.12",
-    "IndepSpreadMixFacSH": "1.20",
-    "IndepHeldSelPercent": "9.1"
+  "Mix": {
+   "code": "MIX",
+   "name": "ThreeMix",
+   "independent": {
+    "master": 1.167093936697617,
+    "sd": 0.01893476371602439,
+    "by_network": [
+     1.188043444246946,
+     1.1620380275472362,
+     1.1512003382986689
+    ],
+    "per_obs": {
+     "1_minus_thrust": 1.137779259665791,
+     "mult_total": 1.0586821306560914,
+     "B_total": 1.1546914112281323,
+     "rho_heavy": 1.1604709561123834,
+     "nbaryon": 1.4551453726829742,
+     "strange": 1.0357944898403295
+    },
+    "uniform": 12.218973262711112,
+    "n_points": 72,
+    "held_events": [
+     320000
+    ],
+    "files": [
+     "/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/indepall/run_g3/output/score_indf320_G3X9s0.json",
+     "/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/indepall/run_g3/output/score_indf320_G3X9s1.json",
+     "/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/indepall/run_g3/output/score_indf320_G3X9s2.json"
+    ]
+   },
+   "table2_strict": {
+    "master": 1.1201304680573596,
+    "sd": 0.019679913078691085,
+    "by_network": [
+     1.1428408364066205,
+     1.1080836511293795,
+     1.109466916636079
+    ],
+    "per_obs": {
+     "1_minus_thrust": 1.095704498801574,
+     "mult_total": 1.0489228152247032,
+     "B_total": 1.1457703706111297,
+     "rho_heavy": 1.1367963015623168,
+     "nbaryon": 1.266310982613904,
+     "strange": 1.02727783953053
+    },
+    "uniform": 11.462462847625025,
+    "n_points": 72,
+    "held_events": [
+     320000
+    ],
+    "files": [
+     "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/run/output/score_G3X9s0_strict.json",
+     "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/run/output/score_G3X9s1_strict.json",
+     "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/run/output/score_G3X9s2_strict.json"
+    ],
+    "reproduces_published": true,
+    "published": {
+     "fac": 1.12,
+     "sd": 0.02,
+     "uni": 11.5
+    }
    }
   }
  },
+ "mixture": {
+  "groups": {
+   "new": 1.167093936697617,
+   "held": 1.1201304680573596,
+   "spread": 1.1428385853527985,
+   "inner": 1.0406520575233233,
+   "spread_sh": 1.1652292385957976,
+   "uni_new": 12.218973262711112,
+   "uni_inner": 9.053476132036552,
+   "uni_held": 11.46246284762502,
+   "new_sherpa": 1.1056192389591157,
+   "held_sherpa": 1.062698527045541,
+   "inner_sherpa": 1.0343901632077932,
+   "spread_sherpa": 1.0768527089644147,
+   "new_herwig": 1.273602723643284,
+   "held_herwig": 1.1847084960977383,
+   "inner_herwig": 1.0469139518388537,
+   "spread_herwig": 1.2536057682271804,
+   "new_pythia": 1.122059847490451,
+   "held_pythia": 1.1129843810287996,
+   "held_equals_table2": true
+  },
+  "claims": {
+   "independent_worse_than_held": {
+    "new": 1.167093936697617,
+    "held": 1.1201304680573596,
+    "holds": true
+   },
+   "spread_close_to_new": {
+    "spread": 1.1428385853527985,
+    "new": 1.167093936697617,
+    "diff": 0.024255351344818488,
+    "inner": 1.0406520575233233,
+    "holds_note": "close means the spread-held to new gap is small next to the new to held gap"
+   },
+   "inner_lower": {
+    "inner": 1.0406520575233233,
+    "spread": 1.1428385853527985,
+    "holds": true,
+    "per_generator": {
+     "sherpa": {
+      "inner": 1.0343901632077932,
+      "spread": 1.0768527089644147,
+      "new": 1.1056192389591157,
+      "holds": true
+     },
+     "herwig": {
+      "inner": 1.0469139518388537,
+      "spread": 1.2536057682271804,
+      "new": 1.273602723643284,
+      "holds": true
+     }
+    }
+   },
+   "pythia_alike": {
+    "held": 1.1129843810287996,
+    "new": 1.122059847490451,
+    "diff": 0.009075466461651471
+   },
+   "largest_at_herwig_large_coupling": {
+    "top10": [
+     [
+      "new",
+      8918,
+      "herwig",
+      2.479,
+      "B_total",
+      0.82
+     ],
+     [
+      "held",
+      8208,
+      "herwig",
+      2.045,
+      "nbaryon",
+      0.91
+     ],
+     [
+      "held",
+      8215,
+      "herwig",
+      1.608,
+      "B_total",
+      0.8
+     ],
+     [
+      "new",
+      8917,
+      "herwig",
+      1.561,
+      "nbaryon",
+      0.56
+     ],
+     [
+      "held",
+      40420,
+      "pythia",
+      1.539,
+      "mult_total",
+      0.97
+     ],
+     [
+      "new",
+      8922,
+      "herwig",
+      1.445,
+      "nbaryon",
+      0.67
+     ],
+     [
+      "held",
+      8217,
+      "herwig",
+      1.44,
+      "nbaryon",
+      0.4
+     ],
+     [
+      "new",
+      8910,
+      "herwig",
+      1.374,
+      "nbaryon",
+      0.98
+     ],
+     [
+      "held",
+      8214,
+      "herwig",
+      1.348,
+      "nbaryon",
+      0.49
+     ],
+     [
+      "new",
+      7904,
+      "sherpa",
+      1.344,
+      "1_minus_thrust",
+      0.44
+     ]
+    ],
+    "top10_herwig": 8,
+    "top10_herwig_shower_ge_0p8": 3,
+    "spearman_width_vs_shower_coupling": {
+     "sherpa": {
+      "rho": -0.202,
+      "p": 0.1676,
+      "n": 48
+     },
+     "herwig": {
+      "rho": 0.384,
+      "p": 0.0065,
+      "n": 48
+     },
+     "pythia": {
+      "rho": 0.216,
+      "p": 0.1384,
+      "n": 48
+     }
+    }
+   }
+  },
+  "per_point": [
+   {
+    "set": "new",
+    "rid": 8918,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 2.4792495295598957,
+    "shower_coupling_unit": 0.8201514407992363,
+    "worst_obs": "B_total"
+   },
+   {
+    "set": "held",
+    "rid": 8208,
+    "generator": "herwig",
+    "held_set": "v3",
+    "width": 2.0453210785306903,
+    "shower_coupling_unit": 0.9137223279103638,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 8215,
+    "generator": "herwig",
+    "held_set": "v3",
+    "width": 1.607677989987453,
+    "shower_coupling_unit": 0.7998579787090422,
+    "worst_obs": "B_total"
+   },
+   {
+    "set": "new",
+    "rid": 8917,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 1.5612049826883607,
+    "shower_coupling_unit": 0.556410021148622,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 40420,
+    "generator": "pythia",
+    "held_set": "pythia",
+    "width": 1.5393937565413116,
+    "shower_coupling_unit": 0.9684736842105269,
+    "worst_obs": "mult_total"
+   },
+   {
+    "set": "new",
+    "rid": 8922,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 1.445272852314206,
+    "shower_coupling_unit": 0.673464560881257,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 8217,
+    "generator": "herwig",
+    "held_set": "v3",
+    "width": 1.4396457288863518,
+    "shower_coupling_unit": 0.39982037153094996,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 8910,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 1.3743819583402626,
+    "shower_coupling_unit": 0.9830941865220669,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 8214,
+    "generator": "herwig",
+    "held_set": "v3",
+    "width": 1.3484528001301468,
+    "shower_coupling_unit": 0.491435189731419,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 7904,
+    "generator": "sherpa",
+    "held_set": "fresh",
+    "width": 1.3440722498025357,
+    "shower_coupling_unit": 0.43726629950106133,
+    "worst_obs": "1_minus_thrust"
+   },
+   {
+    "set": "new",
+    "rid": 8909,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 1.343615273706412,
+    "shower_coupling_unit": 0.6412599962204696,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 8921,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 1.3390730250388465,
+    "shower_coupling_unit": 0.9528464423492549,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 40409,
+    "generator": "pythia",
+    "held_set": "pythia",
+    "width": 1.3316283668406186,
+    "shower_coupling_unit": 0.3323684210526311,
+    "worst_obs": "rho_heavy"
+   },
+   {
+    "set": "new",
+    "rid": 8908,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 1.3300378087252094,
+    "shower_coupling_unit": 0.11566008254885665,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 8218,
+    "generator": "herwig",
+    "held_set": "v3",
+    "width": 1.3247903177368734,
+    "shower_coupling_unit": 0.2125025987625123,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 7914,
+    "generator": "sherpa",
+    "held_set": "fresh",
+    "width": 1.3116315322974674,
+    "shower_coupling_unit": 0.7986638667061929,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 8213,
+    "generator": "herwig",
+    "held_set": "v3",
+    "width": 1.3048328197468662,
+    "shower_coupling_unit": 0.17948156036436572,
+    "worst_obs": "rho_heavy"
+   },
+   {
+    "set": "new",
+    "rid": 8913,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 1.2988074915040118,
+    "shower_coupling_unit": 0.850414332002401,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 40506,
+    "generator": "pythia",
+    "held_set": "fresh",
+    "width": 1.2984345865389226,
+    "shower_coupling_unit": 0.9652105263157897,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 40414,
+    "generator": "pythia",
+    "held_set": "pythia",
+    "width": 1.2889302150360198,
+    "shower_coupling_unit": 0.3892631578947363,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 7208,
+    "generator": "sherpa",
+    "held_set": "v3",
+    "width": 1.2879997455663892,
+    "shower_coupling_unit": 0.9370627729222174,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 8903,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 1.2844027275679817,
+    "shower_coupling_unit": 0.4819113062694671,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 8905,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 1.281169315663042,
+    "shower_coupling_unit": 0.8787268493324519,
+    "worst_obs": "1_minus_thrust"
+   },
+   {
+    "set": "new",
+    "rid": 40508,
+    "generator": "pythia",
+    "held_set": "fresh",
+    "width": 1.2751759944930614,
+    "shower_coupling_unit": 0.07878947368421048,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 8210,
+    "generator": "herwig",
+    "held_set": "v3",
+    "width": 1.2705365578929781,
+    "shower_coupling_unit": 0.034550316631794184,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 40519,
+    "generator": "pythia",
+    "held_set": "fresh",
+    "width": 1.2573867910590675,
+    "shower_coupling_unit": 0.42063157894736863,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 8914,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 1.2562462882047891,
+    "shower_coupling_unit": 0.5241900710389019,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 8205,
+    "generator": "herwig",
+    "held_set": "release",
+    "width": 1.2485958090316007,
+    "shower_coupling_unit": 0.9297141408803663,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 7905,
+    "generator": "sherpa",
+    "held_set": "fresh",
+    "width": 1.243198456062078,
+    "shower_coupling_unit": 0.735904018394649,
+    "worst_obs": "B_total"
+   },
+   {
+    "set": "new",
+    "rid": 40513,
+    "generator": "pythia",
+    "held_set": "fresh",
+    "width": 1.2385340417708193,
+    "shower_coupling_unit": 0.579947368421053,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 8904,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 1.236299489854721,
+    "shower_coupling_unit": 0.34872850030660657,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 40407,
+    "generator": "pythia",
+    "held_set": "pythia",
+    "width": 1.2280616718817592,
+    "shower_coupling_unit": 0.6919473684210526,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 8216,
+    "generator": "herwig",
+    "held_set": "v3",
+    "width": 1.2243749857975368,
+    "shower_coupling_unit": 0.8411777606233957,
+    "worst_obs": "B_total"
+   },
+   {
+    "set": "new",
+    "rid": 40505,
+    "generator": "pythia",
+    "held_set": "fresh",
+    "width": 1.2185913927924494,
+    "shower_coupling_unit": 0.6627368421052631,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 7213,
+    "generator": "sherpa",
+    "held_set": "v3",
+    "width": 1.2170477557911195,
+    "shower_coupling_unit": 0.21944597829133242,
+    "worst_obs": "rho_heavy"
+   },
+   {
+    "set": "new",
+    "rid": 7923,
+    "generator": "sherpa",
+    "held_set": "fresh",
+    "width": 1.2104313274619891,
+    "shower_coupling_unit": 0.1857947735115888,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 7921,
+    "generator": "sherpa",
+    "held_set": "fresh",
+    "width": 1.208648219356565,
+    "shower_coupling_unit": 0.6463047405704857,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 40509,
+    "generator": "pythia",
+    "held_set": "fresh",
+    "width": 1.2014545359978506,
+    "shower_coupling_unit": 0.8917368421052629,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 8919,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 1.1947042124361549,
+    "shower_coupling_unit": 0.4073340091854333,
+    "worst_obs": "1_minus_thrust"
+   },
+   {
+    "set": "new",
+    "rid": 40521,
+    "generator": "pythia",
+    "held_set": "fresh",
+    "width": 1.188884430636812,
+    "shower_coupling_unit": 0.708,
+    "worst_obs": "rho_heavy"
+   },
+   {
+    "set": "new",
+    "rid": 8912,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 1.186817546056835,
+    "shower_coupling_unit": 0.3751027416437865,
+    "worst_obs": "B_total"
+   },
+   {
+    "set": "held",
+    "rid": 40400,
+    "generator": "pythia",
+    "held_set": "pythia",
+    "width": 1.186486838813959,
+    "shower_coupling_unit": 0.529736842105263,
+    "worst_obs": "1_minus_thrust"
+   },
+   {
+    "set": "new",
+    "rid": 7910,
+    "generator": "sherpa",
+    "held_set": "fresh",
+    "width": 1.1855655992273813,
+    "shower_coupling_unit": 0.665877082385123,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 8212,
+    "generator": "herwig",
+    "held_set": "v3",
+    "width": 1.1838055148216764,
+    "shower_coupling_unit": 0.6132705602794886,
+    "worst_obs": "1_minus_thrust"
+   },
+   {
+    "set": "held",
+    "rid": 7218,
+    "generator": "sherpa",
+    "held_set": "v3",
+    "width": 1.1787177736149188,
+    "shower_coupling_unit": 0.17526772338896973,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 40512,
+    "generator": "pythia",
+    "held_set": "fresh",
+    "width": 1.1772797462142317,
+    "shower_coupling_unit": 0.3910526315789472,
+    "worst_obs": "rho_heavy"
+   },
+   {
+    "set": "new",
+    "rid": 40504,
+    "generator": "pythia",
+    "held_set": "fresh",
+    "width": 1.1737942383457598,
+    "shower_coupling_unit": 0.3507368421052635,
+    "worst_obs": "B_total"
+   },
+   {
+    "set": "held",
+    "rid": 40416,
+    "generator": "pythia",
+    "held_set": "pythia",
+    "width": 1.168135250162087,
+    "shower_coupling_unit": 0.5717368421052641,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 7919,
+    "generator": "sherpa",
+    "held_set": "fresh",
+    "width": 1.164843436130204,
+    "shower_coupling_unit": 0.28741315659135613,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 40403,
+    "generator": "pythia",
+    "held_set": "pythia",
+    "width": 1.1633300553025163,
+    "shower_coupling_unit": 0.8303684210526313,
+    "worst_obs": "B_total"
+   },
+   {
+    "set": "new",
+    "rid": 7907,
+    "generator": "sherpa",
+    "held_set": "fresh",
+    "width": 1.1559462506507552,
+    "shower_coupling_unit": 0.21289358194917457,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 8915,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 1.1549536367096531,
+    "shower_coupling_unit": 0.24809511099010692,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 8900,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 1.1531615197830594,
+    "shower_coupling_unit": 0.14396815933287127,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 8920,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 1.1397317123626314,
+    "shower_coupling_unit": 0.29052387829869997,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 8923,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 1.1387537478259002,
+    "shower_coupling_unit": 0.08536285907030108,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 40408,
+    "generator": "pythia",
+    "held_set": "pythia",
+    "width": 1.1369298979939473,
+    "shower_coupling_unit": 0.6836315789473688,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 7210,
+    "generator": "sherpa",
+    "held_set": "v3",
+    "width": 1.136312001095579,
+    "shower_coupling_unit": 0.055788372643291714,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 40412,
+    "generator": "pythia",
+    "held_set": "pythia",
+    "width": 1.1350300597013734,
+    "shower_coupling_unit": 0.791789473684211,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 8901,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 1.1306925032040274,
+    "shower_coupling_unit": 0.6148893609642984,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 8911,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 1.127020440420589,
+    "shower_coupling_unit": 0.25827722530812036,
+    "worst_obs": "rho_heavy"
+   },
+   {
+    "set": "new",
+    "rid": 40501,
+    "generator": "pythia",
+    "held_set": "fresh",
+    "width": 1.1241605073147631,
+    "shower_coupling_unit": 0.8500000000000003,
+    "worst_obs": "1_minus_thrust"
+   },
+   {
+    "set": "new",
+    "rid": 40511,
+    "generator": "pythia",
+    "held_set": "fresh",
+    "width": 1.1231838843113071,
+    "shower_coupling_unit": 0.29131578947368353,
+    "worst_obs": "rho_heavy"
+   },
+   {
+    "set": "held",
+    "rid": 8220,
+    "generator": "herwig",
+    "held_set": "v3",
+    "width": 1.114664973527055,
+    "shower_coupling_unit": 0.6338131744414566,
+    "worst_obs": "1_minus_thrust"
+   },
+   {
+    "set": "new",
+    "rid": 7908,
+    "generator": "sherpa",
+    "held_set": "fresh",
+    "width": 1.114273322593369,
+    "shower_coupling_unit": 0.12724200356751653,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 7901,
+    "generator": "sherpa",
+    "held_set": "fresh",
+    "width": 1.1142729588240181,
+    "shower_coupling_unit": 0.8531476994976404,
+    "worst_obs": "rho_heavy"
+   },
+   {
+    "set": "held",
+    "rid": 7201,
+    "generator": "sherpa",
+    "held_set": "release",
+    "width": 1.113372966475419,
+    "shower_coupling_unit": 0.5302554265021742,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 40516,
+    "generator": "pythia",
+    "held_set": "fresh",
+    "width": 1.1105742869561956,
+    "shower_coupling_unit": 0.20731578947368423,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 40401,
+    "generator": "pythia",
+    "held_set": "pythia",
+    "width": 1.1080470232982638,
+    "shower_coupling_unit": 0.49036842105263145,
+    "worst_obs": "B_total"
+   },
+   {
+    "set": "new",
+    "rid": 40514,
+    "generator": "pythia",
+    "held_set": "fresh",
+    "width": 1.1064980675679192,
+    "shower_coupling_unit": 0.7921052631578956,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 7203,
+    "generator": "sherpa",
+    "held_set": "release",
+    "width": 1.1062725511050788,
+    "shower_coupling_unit": 0.18133130261014688,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 7900,
+    "generator": "sherpa",
+    "held_set": "fresh",
+    "width": 1.1059555000301724,
+    "shower_coupling_unit": 0.03887133114039878,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 7214,
+    "generator": "sherpa",
+    "held_set": "v3",
+    "width": 1.1025229857759642,
+    "shower_coupling_unit": 0.4933961750939492,
+    "worst_obs": "B_total"
+   },
+   {
+    "set": "new",
+    "rid": 8906,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 1.1024747983968863,
+    "shower_coupling_unit": 0.7478282945230602,
+    "worst_obs": "1_minus_thrust"
+   },
+   {
+    "set": "held",
+    "rid": 40415,
+    "generator": "pythia",
+    "held_set": "pythia",
+    "width": 1.098999145011031,
+    "shower_coupling_unit": 0.6005263157894742,
+    "worst_obs": "B_total"
+   },
+   {
+    "set": "new",
+    "rid": 40523,
+    "generator": "pythia",
+    "held_set": "fresh",
+    "width": 1.094183446823565,
+    "shower_coupling_unit": 0.10784210526315771,
+    "worst_obs": "1_minus_thrust"
+   },
+   {
+    "set": "held",
+    "rid": 7212,
+    "generator": "sherpa",
+    "held_set": "v3",
+    "width": 1.093548539880518,
+    "shower_coupling_unit": 0.6245772344991566,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 40410,
+    "generator": "pythia",
+    "held_set": "pythia",
+    "width": 1.0915365705821525,
+    "shower_coupling_unit": 0.02384210526315838,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 7223,
+    "generator": "sherpa",
+    "held_set": "v3",
+    "width": 1.09118939394382,
+    "shower_coupling_unit": 0.980722214095294,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 40418,
+    "generator": "pythia",
+    "held_set": "pythia",
+    "width": 1.088157499056851,
+    "shower_coupling_unit": 0.23152631578947308,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 40422,
+    "generator": "pythia",
+    "held_set": "pythia",
+    "width": 1.088092200702461,
+    "shower_coupling_unit": 0.37089473684210533,
+    "worst_obs": "B_total"
+   },
+   {
+    "set": "new",
+    "rid": 7918,
+    "generator": "sherpa",
+    "held_set": "fresh",
+    "width": 1.0867326921438494,
+    "shower_coupling_unit": 0.6016761716455219,
+    "worst_obs": "rho_heavy"
+   },
+   {
+    "set": "held",
+    "rid": 7205,
+    "generator": "sherpa",
+    "held_set": "release",
+    "width": 1.0857694400806182,
+    "shower_coupling_unit": 0.26388803461817234,
+    "worst_obs": "1_minus_thrust"
+   },
+   {
+    "set": "new",
+    "rid": 8902,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 1.0849942823830887,
+    "shower_coupling_unit": 0.7614279603585602,
+    "worst_obs": "rho_heavy"
+   },
+   {
+    "set": "held",
+    "rid": 7217,
+    "generator": "sherpa",
+    "held_set": "v3",
+    "width": 1.0845907467422151,
+    "shower_coupling_unit": 0.41694562602788204,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 8200,
+    "generator": "herwig",
+    "held_set": "release",
+    "width": 1.0842664048599657,
+    "shower_coupling_unit": 0.4462345770139796,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 7221,
+    "generator": "sherpa",
+    "held_set": "v3",
+    "width": 1.0823750835120483,
+    "shower_coupling_unit": 0.10442933160811697,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 7902,
+    "generator": "sherpa",
+    "held_set": "fresh",
+    "width": 1.0751152206112435,
+    "shower_coupling_unit": 0.5120771843940023,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 7909,
+    "generator": "sherpa",
+    "held_set": "fresh",
+    "width": 1.0738886672237704,
+    "shower_coupling_unit": 0.9493172802031036,
+    "worst_obs": "B_total"
+   },
+   {
+    "set": "held",
+    "rid": 7200,
+    "generator": "sherpa",
+    "held_set": "release",
+    "width": 1.0721653965811415,
+    "shower_coupling_unit": 0.7663545637980675,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 40507,
+    "generator": "pythia",
+    "held_set": "fresh",
+    "width": 1.071638966317743,
+    "shower_coupling_unit": 0.029157894736842067,
+    "worst_obs": "B_total"
+   },
+   {
+    "set": "new",
+    "rid": 40515,
+    "generator": "pythia",
+    "held_set": "fresh",
+    "width": 1.0709303080443917,
+    "shower_coupling_unit": 0.22910526315789465,
+    "worst_obs": "1_minus_thrust"
+   },
+   {
+    "set": "held",
+    "rid": 7219,
+    "generator": "sherpa",
+    "held_set": "v3",
+    "width": 1.0686526507975673,
+    "shower_coupling_unit": 0.5433282731100917,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 40421,
+    "generator": "pythia",
+    "held_set": "pythia",
+    "width": 1.0686186119567225,
+    "shower_coupling_unit": 0.054578947368421615,
+    "worst_obs": "1_minus_thrust"
+   },
+   {
+    "set": "new",
+    "rid": 7916,
+    "generator": "sherpa",
+    "held_set": "fresh",
+    "width": 1.0676264577700014,
+    "shower_coupling_unit": 0.06597078777849699,
+    "worst_obs": "rho_heavy"
+   },
+   {
+    "set": "new",
+    "rid": 40522,
+    "generator": "pythia",
+    "held_set": "fresh",
+    "width": 1.0671195996197593,
+    "shower_coupling_unit": 0.9218421052631586,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 8223,
+    "generator": "herwig",
+    "held_set": "v3",
+    "width": 1.0636667909409736,
+    "shower_coupling_unit": 0.9472297551110382,
+    "worst_obs": "1_minus_thrust"
+   },
+   {
+    "set": "new",
+    "rid": 40510,
+    "generator": "pythia",
+    "held_set": "fresh",
+    "width": 1.0598737333580093,
+    "shower_coupling_unit": 0.7303157894736846,
+    "worst_obs": "1_minus_thrust"
+   },
+   {
+    "set": "held",
+    "rid": 8211,
+    "generator": "herwig",
+    "held_set": "v3",
+    "width": 1.0580155903310888,
+    "shower_coupling_unit": 0.7259143814444541,
+    "worst_obs": "rho_heavy"
+   },
+   {
+    "set": "held",
+    "rid": 8203,
+    "generator": "herwig",
+    "held_set": "release",
+    "width": 1.056703320077639,
+    "shower_coupling_unit": 0.8144822746264234,
+    "worst_obs": "1_minus_thrust"
+   },
+   {
+    "set": "held",
+    "rid": 7222,
+    "generator": "sherpa",
+    "held_set": "v3",
+    "width": 1.0556237539552515,
+    "shower_coupling_unit": 0.3626906769350169,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 8221,
+    "generator": "herwig",
+    "held_set": "v3",
+    "width": 1.0531777908074966,
+    "shower_coupling_unit": 0.07538370974361883,
+    "worst_obs": "rho_heavy"
+   },
+   {
+    "set": "held",
+    "rid": 40404,
+    "generator": "pythia",
+    "held_set": "pythia",
+    "width": 1.0526883648383614,
+    "shower_coupling_unit": 0.8834736842105266,
+    "worst_obs": "rho_heavy"
+   },
+   {
+    "set": "new",
+    "rid": 40502,
+    "generator": "pythia",
+    "held_set": "fresh",
+    "width": 1.052609102638126,
+    "shower_coupling_unit": 0.5279473684210522,
+    "worst_obs": "mult_total"
+   },
+   {
+    "set": "new",
+    "rid": 7922,
+    "generator": "sherpa",
+    "held_set": "fresh",
+    "width": 1.050604499291433,
+    "shower_coupling_unit": 0.9844458419829605,
+    "worst_obs": "rho_heavy"
+   },
+   {
+    "set": "held",
+    "rid": 40402,
+    "generator": "pythia",
+    "held_set": "pythia",
+    "width": 1.0495287087368774,
+    "shower_coupling_unit": 0.18173684210526386,
+    "worst_obs": "1_minus_thrust"
+   },
+   {
+    "set": "new",
+    "rid": 7912,
+    "generator": "sherpa",
+    "held_set": "fresh",
+    "width": 1.0445899154188094,
+    "shower_coupling_unit": 0.2756534228101374,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 8219,
+    "generator": "herwig",
+    "held_set": "v3",
+    "width": 1.0445337797576795,
+    "shower_coupling_unit": 0.5289820581674576,
+    "worst_obs": "mult_total"
+   },
+   {
+    "set": "held",
+    "rid": 8209,
+    "generator": "herwig",
+    "held_set": "v3",
+    "width": 1.0398201858308038,
+    "shower_coupling_unit": 0.34723619278520335,
+    "worst_obs": "B_total"
+   },
+   {
+    "set": "held",
+    "rid": 40423,
+    "generator": "pythia",
+    "held_set": "pythia",
+    "width": 1.0390723961664428,
+    "shower_coupling_unit": 0.6440526315789477,
+    "worst_obs": "B_total"
+   },
+   {
+    "set": "held",
+    "rid": 40411,
+    "generator": "pythia",
+    "held_set": "pythia",
+    "width": 1.0369330886528425,
+    "shower_coupling_unit": 0.9845789473684217,
+    "worst_obs": "1_minus_thrust"
+   },
+   {
+    "set": "new",
+    "rid": 7920,
+    "generator": "sherpa",
+    "held_set": "fresh",
+    "width": 1.0346362617259757,
+    "shower_coupling_unit": 0.4643651079386471,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 8201,
+    "generator": "herwig",
+    "held_set": "release",
+    "width": 1.0289478798084264,
+    "shower_coupling_unit": 0.23392273640923386,
+    "worst_obs": "rho_heavy"
+   },
+   {
+    "set": "new",
+    "rid": 7903,
+    "generator": "sherpa",
+    "held_set": "fresh",
+    "width": 1.0231923576261277,
+    "shower_coupling_unit": 0.3145126132294536,
+    "worst_obs": "rho_heavy"
+   },
+   {
+    "set": "new",
+    "rid": 40517,
+    "generator": "pythia",
+    "held_set": "fresh",
+    "width": 1.0201978566023016,
+    "shower_coupling_unit": 0.7712631578947373,
+    "worst_obs": "rho_heavy"
+   },
+   {
+    "set": "held",
+    "rid": 8207,
+    "generator": "herwig",
+    "held_set": "release",
+    "width": 1.015199496109745,
+    "shower_coupling_unit": 0.338765601129454,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 40500,
+    "generator": "pythia",
+    "held_set": "fresh",
+    "width": 1.012792466501378,
+    "shower_coupling_unit": 0.1640000000000005,
+    "worst_obs": "B_total"
+   },
+   {
+    "set": "new",
+    "rid": 40518,
+    "generator": "pythia",
+    "held_set": "fresh",
+    "width": 1.0124208872080434,
+    "shower_coupling_unit": 0.6086315789473683,
+    "worst_obs": "rho_heavy"
+   },
+   {
+    "set": "new",
+    "rid": 7915,
+    "generator": "sherpa",
+    "held_set": "fresh",
+    "width": 1.0120183011719435,
+    "shower_coupling_unit": 0.1245369724929336,
+    "worst_obs": "mult_total"
+   },
+   {
+    "set": "held",
+    "rid": 7202,
+    "generator": "sherpa",
+    "held_set": "release",
+    "width": 1.0079651154122604,
+    "shower_coupling_unit": 0.6245781289761977,
+    "worst_obs": "B_total"
+   },
+   {
+    "set": "held",
+    "rid": 7209,
+    "generator": "sherpa",
+    "held_set": "v3",
+    "width": 1.0053564802953945,
+    "shower_coupling_unit": 0.28189940471202146,
+    "worst_obs": "rho_heavy"
+   },
+   {
+    "set": "held",
+    "rid": 8202,
+    "generator": "herwig",
+    "held_set": "release",
+    "width": 1.003231259598021,
+    "shower_coupling_unit": 0.16618748741975226,
+    "worst_obs": "rho_heavy"
+   },
+   {
+    "set": "new",
+    "rid": 7906,
+    "generator": "sherpa",
+    "held_set": "fresh",
+    "width": 1.0010086950674426,
+    "shower_coupling_unit": 0.8948465641587978,
+    "worst_obs": "1_minus_thrust"
+   },
+   {
+    "set": "held",
+    "rid": 40417,
+    "generator": "pythia",
+    "held_set": "pythia",
+    "width": 1.0004471105776134,
+    "shower_coupling_unit": 0.4074210526315791,
+    "worst_obs": "B_total"
+   },
+   {
+    "set": "new",
+    "rid": 40503,
+    "generator": "pythia",
+    "held_set": "fresh",
+    "width": 0.9993028545649697,
+    "shower_coupling_unit": 0.4658947368421055,
+    "worst_obs": "rho_heavy"
+   },
+   {
+    "set": "held",
+    "rid": 40405,
+    "generator": "pythia",
+    "held_set": "pythia",
+    "width": 0.9989651956057544,
+    "shower_coupling_unit": 0.09463157894736816,
+    "worst_obs": "B_total"
+   },
+   {
+    "set": "new",
+    "rid": 7911,
+    "generator": "sherpa",
+    "held_set": "fresh",
+    "width": 0.9984507316162752,
+    "shower_coupling_unit": 0.4761114194989205,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 8916,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 0.994262532254187,
+    "shower_coupling_unit": 0.21781303454190498,
+    "worst_obs": "1_minus_thrust"
+   },
+   {
+    "set": "held",
+    "rid": 7216,
+    "generator": "sherpa",
+    "held_set": "v3",
+    "width": 0.9890932540228884,
+    "shower_coupling_unit": 0.8025687588378795,
+    "worst_obs": "rho_heavy"
+   },
+   {
+    "set": "new",
+    "rid": 7913,
+    "generator": "sherpa",
+    "held_set": "fresh",
+    "width": 0.984879287408706,
+    "shower_coupling_unit": 0.5821172297000884,
+    "worst_obs": "strange"
+   },
+   {
+    "set": "held",
+    "rid": 40413,
+    "generator": "pythia",
+    "held_set": "pythia",
+    "width": 0.983126319554957,
+    "shower_coupling_unit": 0.19005263157894764,
+    "worst_obs": "rho_heavy"
+   },
+   {
+    "set": "held",
+    "rid": 40419,
+    "generator": "pythia",
+    "held_set": "pythia",
+    "width": 0.9806409801328976,
+    "shower_coupling_unit": 0.7551578947368425,
+    "worst_obs": "B_total"
+   },
+   {
+    "set": "held",
+    "rid": 7211,
+    "generator": "sherpa",
+    "held_set": "v3",
+    "width": 0.9796731292581495,
+    "shower_coupling_unit": 0.6621390683576462,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "new",
+    "rid": 40520,
+    "generator": "pythia",
+    "held_set": "fresh",
+    "width": 0.9744146140933804,
+    "shower_coupling_unit": 0.2701052631578948,
+    "worst_obs": "rho_heavy"
+   },
+   {
+    "set": "held",
+    "rid": 7207,
+    "generator": "sherpa",
+    "held_set": "release",
+    "width": 0.9713882687141794,
+    "shower_coupling_unit": 0.37548855618077476,
+    "worst_obs": "1_minus_thrust"
+   },
+   {
+    "set": "held",
+    "rid": 8204,
+    "generator": "herwig",
+    "held_set": "release",
+    "width": 0.9698223299928316,
+    "shower_coupling_unit": 0.5384870075210675,
+    "worst_obs": "rho_heavy"
+   },
+   {
+    "set": "held",
+    "rid": 8206,
+    "generator": "herwig",
+    "held_set": "release",
+    "width": 0.9685451152326,
+    "shower_coupling_unit": 0.21577804468931186,
+    "worst_obs": "strange"
+   },
+   {
+    "set": "held",
+    "rid": 7204,
+    "generator": "sherpa",
+    "held_set": "release",
+    "width": 0.9616260482107984,
+    "shower_coupling_unit": 0.7770064829274986,
+    "worst_obs": "rho_heavy"
+   },
+   {
+    "set": "held",
+    "rid": 7206,
+    "generator": "sherpa",
+    "held_set": "release",
+    "width": 0.9565615190828503,
+    "shower_coupling_unit": 0.46492109573689405,
+    "worst_obs": "B_total"
+   },
+   {
+    "set": "held",
+    "rid": 8222,
+    "generator": "herwig",
+    "held_set": "v3",
+    "width": 0.9343753869092168,
+    "shower_coupling_unit": 0.26343407947570074,
+    "worst_obs": "rho_heavy"
+   },
+   {
+    "set": "held",
+    "rid": 7220,
+    "generator": "sherpa",
+    "held_set": "v3",
+    "width": 0.9340636562120496,
+    "shower_coupling_unit": 0.7400240181013944,
+    "worst_obs": "B_total"
+   },
+   {
+    "set": "new",
+    "rid": 8907,
+    "generator": "herwig",
+    "held_set": "fresh",
+    "width": 0.9291376924380642,
+    "shower_coupling_unit": 0.0264258151873944,
+    "worst_obs": "rho_heavy"
+   },
+   {
+    "set": "new",
+    "rid": 7917,
+    "generator": "sherpa",
+    "held_set": "fresh",
+    "width": 0.9232797955066657,
+    "shower_coupling_unit": 0.7635487122461194,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 7215,
+    "generator": "sherpa",
+    "held_set": "v3",
+    "width": 0.9228763929667636,
+    "shower_coupling_unit": 0.8497143713757391,
+    "worst_obs": "nbaryon"
+   },
+   {
+    "set": "held",
+    "rid": 40406,
+    "generator": "pythia",
+    "held_set": "pythia",
+    "width": 0.8488458175443724,
+    "shower_coupling_unit": 0.2938421052631583,
+    "worst_obs": "B_total"
+   }
+  ],
+  "selection_events": "none: the strict sets hold runs k1..k4, network selection used half of run k0 (IndepHeldSelPercent no longer applies)"
+ },
  "controls": {
+  "ctrl_G3X9s0_f320": {
+   "reference": "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/run/output/score_G3X9s0_strict.json",
+   "points": 72,
+   "same_points": true,
+   "max_abs_diff": 0.0003723319247947998,
+   "master": [
+    1.1820219221730144,
+    1.1820253708954356
+   ],
+   "ok": true
+  },
   "ctrl_A_fac_s0": {
    "reference": "/mnt/beegfs/bassi/reweighting/lmx_runs/maxent_code/output/oos/p2augfullstrict_A_fac_s0.json",
    "points_matched": 6,
@@ -540,7 +1927,8 @@
    "max_abs_diff": 0.0,
    "master_a": 1.1158172398009971,
    "master_b": 1.1158172398009971,
-   "reproduced": true
+   "reproduced": true,
+   "ok": true
   },
   "ctrl_B_fac_s1": {
    "reference": "/mnt/beegfs/bassi/reweighting/lmx_runs/resel/rescore/results/p2augstrict_B_fac_s1.json",
@@ -550,7 +1938,8 @@
    "max_abs_diff": 0.0003176812449341426,
    "master_a": 1.2419417403176536,
    "master_b": 1.2419346701016942,
-   "reproduced": true
+   "reproduced": true,
+   "ok": true
   },
   "ctrl_E_fac_s0": {
    "reference": "/mnt/beegfs/bassi/reweighting/lmx_runs/resel/rescore/results/p2v3fullstrict_E_fac_s0.json",
@@ -560,7 +1949,8 @@
    "max_abs_diff": 0.000297912308479642,
    "master_a": 1.0936538576632695,
    "master_b": 1.09365210898139,
-   "reproduced": true
+   "reproduced": true,
+   "ok": true
   },
   "ctrl_P_fac_s0": {
    "reference": "/mnt/beegfs/bassi/reweighting/lmx_runs/pythia/run/output/score_PS9s0_strict.json",
@@ -570,13 +1960,15 @@
    "max_abs_diff": 0.0009058354109783284,
    "master_a": 1.1076587877810684,
    "master_b": 1.1076547395049083,
-   "reproduced": true
+   "reproduced": true,
+   "ok": true
   },
   "ctrl_C_fac_s0_blindk0": {
    "reference": "/mnt/beegfs/bassi/reweighting/lmx_runs/maxent_code/output/valid_map_C_P2augfullfac0_report.json",
    "points_matched": 12,
    "max_abs_diff": 0.0006101492672236919,
-   "reproduced": true
+   "reproduced": true,
+   "ok": true
   },
   "ind_E_fac_s0_vs_fresh": {
    "reference": "/mnt/beegfs/bassi/reweighting/lmx_runs/resel/rescore/results/freshstrict_E_fac_s0.json",
@@ -586,7 +1978,8 @@
    "max_abs_diff": 0.001092600514279951,
    "master_a": 1.183535864258981,
    "master_b": 1.1835476384749104,
-   "reproduced": true
+   "reproduced": true,
+   "ok": true
   },
   "ind_E_fac_s1_vs_fresh": {
    "reference": "/mnt/beegfs/bassi/reweighting/lmx_runs/fresh/results/freshstrict_E_fac_s1.json",
@@ -596,7 +1989,8 @@
    "max_abs_diff": 0.0,
    "master_a": 1.1469983110973139,
    "master_b": 1.1469983110973139,
-   "reproduced": true
+   "reproduced": true,
+   "ok": true
   },
   "ind_E_fac_s2_vs_fresh": {
    "reference": "/mnt/beegfs/bassi/reweighting/lmx_runs/fresh/results/freshstrict_E_fac_s2.json",
@@ -606,7 +2000,8 @@
    "max_abs_diff": 0.0,
    "master_a": 1.1656702696357482,
    "master_b": 1.1656702696357482,
-   "reproduced": true
+   "reproduced": true,
+   "ok": true
   },
   "ind_F_fac_s0_vs_fresh": {
    "reference": "/mnt/beegfs/bassi/reweighting/lmx_runs/fresh/results/freshstrict_F_fac_s0.json",
@@ -616,7 +2011,8 @@
    "max_abs_diff": 0.0,
    "master_a": 1.286939011321268,
    "master_b": 1.286939011321268,
-   "reproduced": true
+   "reproduced": true,
+   "ok": true
   },
   "ind_F_fac_s1_vs_fresh": {
    "reference": "/mnt/beegfs/bassi/reweighting/lmx_runs/fresh/results/freshstrict_F_fac_s1.json",
@@ -626,7 +2022,8 @@
    "max_abs_diff": 0.0,
    "master_a": 1.2633631841608501,
    "master_b": 1.2633631841608501,
-   "reproduced": true
+   "reproduced": true,
+   "ok": true
   },
   "ind_F_fac_s2_vs_fresh": {
    "reference": "/mnt/beegfs/bassi/reweighting/lmx_runs/fresh/results/freshstrict_F_fac_s2.json",
@@ -636,153 +2033,184 @@
    "max_abs_diff": 0.0,
    "master_a": 1.3286705265742145,
    "master_b": 1.3286705265742145,
-   "reproduced": true
+   "reproduced": true,
+   "ok": true
+  },
+  "table2_recomputed": {
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "E": true,
+   "P": true,
+   "Mix": true
   }
  },
  "macros": {
-  "NIndepA": {
+  "AccAugAFacIndep": {
+   "value": "1.130",
+   "source": "lmx_runs/g3sec3/indepall (collect_f320.py): 12 independent points, runs k1..k4 (1.6e5 report events), the three networks of Table 2's row, T = 1, divided by B; mean over the networks"
+  },
+  "AccAugAFacIndepSd": {
+   "value": "0.007",
+   "source": "lmx_runs/g3sec3/indepall (collect_f320.py): 12 independent points, runs k1..k4 (1.6e5 report events), the three networks of Table 2's row, T = 1, divided by B; sd over the networks"
+  },
+  "AccAugAUniIndep": {
+   "value": "5.4",
+   "source": "lmx_runs/g3sec3/indepall (collect_f320.py): 12 independent points, runs k1..k4 (1.6e5 report events), the three networks of Table 2's row, T = 1, divided by B; uniform weights"
+  },
+  "IndepPointsA": {
    "value": "12",
-   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; number of independent points"
+   "source": "lmx_runs/g3sec3/indepall (collect_f320.py): 12 independent points, runs k1..k4 (1.6e5 report events), the three networks of Table 2's row, T = 1, divided by B; number of points (Table 1)"
   },
-  "IndepAFac": {
-   "value": "1.07",
-   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; independent points"
+  "AccAugBFacIndep": {
+   "value": "1.195",
+   "source": "lmx_runs/g3sec3/indepall (collect_f320.py): 12 independent points, runs k1..k4 (1.6e5 report events), the three networks of Table 2's row, T = 1, divided by B; mean over the networks"
   },
-  "IndepAFacSd": {
-   "value": "0.01",
-   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; independent points, sd over trainings"
+  "AccAugBFacIndepSd": {
+   "value": "0.028",
+   "source": "lmx_runs/g3sec3/indepall (collect_f320.py): 12 independent points, runs k1..k4 (1.6e5 report events), the three networks of Table 2's row, T = 1, divided by B; sd over the networks"
   },
-  "IndepUniA": {
-   "value": "5.8",
-   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; independent points, uniform weights"
+  "AccAugBUniIndep": {
+   "value": "11.7",
+   "source": "lmx_runs/g3sec3/indepall (collect_f320.py): 12 independent points, runs k1..k4 (1.6e5 report events), the three networks of Table 2's row, T = 1, divided by B; uniform weights"
   },
-  "IndepHeldAFac": {
-   "value": "1.17",
-   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; held-out points"
-  },
-  "IndepHeldAFacSd": {
-   "value": "0.02",
-   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; held-out points, sd over trainings"
-  },
-  "NIndepB": {
+  "IndepPointsB": {
    "value": "12",
-   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; number of independent points"
+   "source": "lmx_runs/g3sec3/indepall (collect_f320.py): 12 independent points, runs k1..k4 (1.6e5 report events), the three networks of Table 2's row, T = 1, divided by B; number of points (Table 1)"
   },
-  "IndepBFac": {
-   "value": "1.20",
-   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; independent points"
+  "AccAugCFacIndep": {
+   "value": "1.106",
+   "source": "lmx_runs/g3sec3/indepall (collect_f320.py): 12 independent points, runs k1..k4 (1.6e5 report events), the three networks of Table 2's row, T = 1, divided by B; mean over the networks"
   },
-  "IndepBFacSd": {
-   "value": "0.05",
-   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; independent points, sd over trainings"
+  "AccAugCFacIndepSd": {
+   "value": "0.070",
+   "source": "lmx_runs/g3sec3/indepall (collect_f320.py): 12 independent points, runs k1..k4 (1.6e5 report events), the three networks of Table 2's row, T = 1, divided by B; sd over the networks"
   },
-  "IndepUniB": {
-   "value": "12.8",
-   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; independent points, uniform weights"
+  "AccAugCUniIndep": {
+   "value": "6.4",
+   "source": "lmx_runs/g3sec3/indepall (collect_f320.py): 12 independent points, runs k1..k4 (1.6e5 report events), the three networks of Table 2's row, T = 1, divided by B; uniform weights"
   },
-  "IndepHeldBFac": {
-   "value": "1.20",
-   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; held-out points"
-  },
-  "IndepHeldBFacSd": {
-   "value": "0.01",
-   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; held-out points, sd over trainings"
-  },
-  "NIndepC": {
+  "IndepPointsC": {
    "value": "12",
-   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; number of independent points"
+   "source": "lmx_runs/g3sec3/indepall (collect_f320.py): 12 independent points, runs k1..k4 (1.6e5 report events), the three networks of Table 2's row, T = 1, divided by B; number of points (Table 1)"
   },
-  "IndepCFac": {
-   "value": "1.15",
-   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; independent points"
+  "AccDenseSherpaFacIndep": {
+   "value": "1.103",
+   "source": "lmx_runs/g3sec3/indepall (collect_f320.py): 24 independent points, runs k1..k4 (1.6e5 report events), the three networks of Table 2's row, T = 1, divided by B; mean over the networks"
   },
-  "IndepCFacSd": {
-   "value": "0.07",
-   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; independent points, sd over trainings"
+  "AccDenseSherpaFacIndepSd": {
+   "value": "0.005",
+   "source": "lmx_runs/g3sec3/indepall (collect_f320.py): 24 independent points, runs k1..k4 (1.6e5 report events), the three networks of Table 2's row, T = 1, divided by B; sd over the networks"
   },
-  "IndepUniC": {
-   "value": "7.1",
-   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; independent points, uniform weights"
+  "AccDenseSherpaUniIndep": {
+   "value": "11.0",
+   "source": "lmx_runs/g3sec3/indepall (collect_f320.py): 24 independent points, runs k1..k4 (1.6e5 report events), the three networks of Table 2's row, T = 1, divided by B; uniform weights"
   },
-  "IndepHeldCFac": {
-   "value": "1.08",
-   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; held-out points"
-  },
-  "IndepHeldCFacSd": {
-   "value": "0.07",
-   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; held-out points, sd over trainings"
-  },
-  "NIndepD": {
+  "IndepPointsD": {
    "value": "24",
-   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; number of independent points"
+   "source": "lmx_runs/g3sec3/indepall (collect_f320.py): 24 independent points, runs k1..k4 (1.6e5 report events), the three networks of Table 2's row, T = 1, divided by B; number of points (Table 1)"
   },
-  "IndepDFac": {
-   "value": "1.12",
-   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; independent points"
+  "AccDenseHerwigFacIndep": {
+   "value": "1.191",
+   "source": "lmx_runs/g3sec3/indepall (collect_f320.py): 24 independent points, runs k1..k4 (1.6e5 report events), the three networks of Table 2's row, T = 1, divided by B; mean over the networks"
   },
-  "IndepDFacSd": {
-   "value": "0.02",
-   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; independent points, sd over trainings"
+  "AccDenseHerwigFacIndepSd": {
+   "value": "0.020",
+   "source": "lmx_runs/g3sec3/indepall (collect_f320.py): 24 independent points, runs k1..k4 (1.6e5 report events), the three networks of Table 2's row, T = 1, divided by B; sd over the networks"
   },
-  "IndepUniD": {
+  "AccDenseHerwigUniIndep": {
+   "value": "14.1",
+   "source": "lmx_runs/g3sec3/indepall (collect_f320.py): 24 independent points, runs k1..k4 (1.6e5 report events), the three networks of Table 2's row, T = 1, divided by B; uniform weights"
+  },
+  "IndepPointsE": {
+   "value": "24",
+   "source": "lmx_runs/g3sec3/indepall (collect_f320.py): 24 independent points, runs k1..k4 (1.6e5 report events), the three networks of Table 2's row, T = 1, divided by B; number of points (Table 1)"
+  },
+  "AccDensePythiaFacIndep": {
+   "value": "1.079",
+   "source": "lmx_runs/g3sec3/indepall (collect_f320.py): 24 independent points, runs k1..k4 (1.6e5 report events), the three networks of Table 2's row, T = 1, divided by B; mean over the networks"
+  },
+  "AccDensePythiaFacIndepSd": {
+   "value": "0.017",
+   "source": "lmx_runs/g3sec3/indepall (collect_f320.py): 24 independent points, runs k1..k4 (1.6e5 report events), the three networks of Table 2's row, T = 1, divided by B; sd over the networks"
+  },
+  "AccDensePythiaUniIndep": {
+   "value": "10.1",
+   "source": "lmx_runs/g3sec3/indepall (collect_f320.py): 24 independent points, runs k1..k4 (1.6e5 report events), the three networks of Table 2's row, T = 1, divided by B; uniform weights"
+  },
+  "IndepPointsP": {
+   "value": "24",
+   "source": "lmx_runs/g3sec3/indepall (collect_f320.py): 24 independent points, runs k1..k4 (1.6e5 report events), the three networks of Table 2's row, T = 1, divided by B; number of points (Table 1)"
+  },
+  "AccThreeMixFacIndep": {
+   "value": "1.167",
+   "source": "lmx_runs/g3sec3/indepall (collect_f320.py): 72 independent points, runs k1..k4 (1.6e5 report events), the three networks of Table 2's row, T = 1, divided by B; mean over the networks"
+  },
+  "AccThreeMixFacIndepSd": {
+   "value": "0.019",
+   "source": "lmx_runs/g3sec3/indepall (collect_f320.py): 72 independent points, runs k1..k4 (1.6e5 report events), the three networks of Table 2's row, T = 1, divided by B; sd over the networks"
+  },
+  "AccThreeMixUniIndep": {
    "value": "12.2",
-   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; independent points, uniform weights"
+   "source": "lmx_runs/g3sec3/indepall (collect_f320.py): 72 independent points, runs k1..k4 (1.6e5 report events), the three networks of Table 2's row, T = 1, divided by B; uniform weights"
   },
-  "IndepHeldDFac": {
+  "IndepPointsMix": {
+   "value": "72",
+   "source": "lmx_runs/g3sec3/indepall (collect_f320.py): 72 independent points, runs k1..k4 (1.6e5 report events), the three networks of Table 2's row, T = 1, divided by B; number of points (Table 1)"
+  },
+  "IndepMixFac": {
+   "value": "1.17",
+   "source": "lmx_runs/g3sec3/indepall (collect_f320.py): G3X9s0-2, runs k1..k4 (1.6e5 report events per point), T = 1, divided by B (nbins_used), mean over the six observables, then the points, then the three networks; the 72 independent points (run_g3/data_g3indep_f320_nb)"
+  },
+  "IndepHeldMixFac": {
+   "value": "1.12",
+   "source": "lmx_runs/g3sec3/indepall (collect_f320.py): G3X9s0-2, runs k1..k4 (1.6e5 report events per point), T = 1, divided by B (nbins_used), mean over the six observables, then the points, then the three networks; the 72 held-out points, Table 2's strict per-point widths"
+  },
+  "IndepSpreadMixFac": {
+   "value": "1.14",
+   "source": "lmx_runs/g3sec3/indepall (collect_f320.py): G3X9s0-2, runs k1..k4 (1.6e5 report events per point), T = 1, divided by B (nbins_used), mean over the six observables, then the points, then the three networks; the 56 uniformly spread held-out points (16 + 16 v3, 24 Pythia)"
+  },
+  "IndepInnerMixFac": {
+   "value": "1.04",
+   "source": "lmx_runs/g3sec3/indepall (collect_f320.py): G3X9s0-2, runs k1..k4 (1.6e5 report events per point), T = 1, divided by B (nbins_used), mean over the six observables, then the points, then the three networks; the 8 + 8 inner (release) held-out points"
+  },
+  "IndepSpreadMixFacSH": {
+   "value": "1.17",
+   "source": "lmx_runs/g3sec3/indepall (collect_f320.py): G3X9s0-2, runs k1..k4 (1.6e5 report events per point), T = 1, divided by B (nbins_used), mean over the six observables, then the points, then the three networks; the 32 spread Sherpa and Herwig held-out points"
+  },
+  "IndepUniNew": {
+   "value": "12.2",
+   "source": "lmx_runs/g3sec3/indepall (collect_f320.py): G3X9s0-2, runs k1..k4 (1.6e5 report events per point), T = 1, divided by B (nbins_used), mean over the six observables, then the points, then the three networks; uniform weights, the 72 independent points"
+  },
+  "IndepUniInner": {
+   "value": "9.1",
+   "source": "lmx_runs/g3sec3/indepall (collect_f320.py): G3X9s0-2, runs k1..k4 (1.6e5 report events per point), T = 1, divided by B (nbins_used), mean over the six observables, then the points, then the three networks; uniform weights, the 16 inner held-out points"
+  },
+  "IndepNewSherpa": {
+   "value": "1.11",
+   "source": "lmx_runs/g3sec3/indepall (collect_f320.py): G3X9s0-2, runs k1..k4 (1.6e5 report events per point), T = 1, divided by B (nbins_used), mean over the six observables, then the points, then the three networks; independent sherpa points"
+  },
+  "IndepHeldSherpa": {
    "value": "1.06",
-   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; held-out points"
+   "source": "lmx_runs/g3sec3/indepall (collect_f320.py): G3X9s0-2, runs k1..k4 (1.6e5 report events per point), T = 1, divided by B (nbins_used), mean over the six observables, then the points, then the three networks; held-out sherpa points"
   },
-  "IndepHeldDFacSd": {
-   "value": "0.01",
-   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; held-out points, sd over trainings"
+  "IndepNewHerwig": {
+   "value": "1.27",
+   "source": "lmx_runs/g3sec3/indepall (collect_f320.py): G3X9s0-2, runs k1..k4 (1.6e5 report events per point), T = 1, divided by B (nbins_used), mean over the six observables, then the points, then the three networks; independent herwig points"
   },
-  "NIndepE": {
-   "value": "24",
-   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; number of independent points"
+  "IndepHeldHerwig": {
+   "value": "1.18",
+   "source": "lmx_runs/g3sec3/indepall (collect_f320.py): G3X9s0-2, runs k1..k4 (1.6e5 report events per point), T = 1, divided by B (nbins_used), mean over the six observables, then the points, then the three networks; held-out herwig points"
   },
-  "IndepEFac": {
-   "value": "1.24",
-   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; independent points"
+  "IndepNewPythia": {
+   "value": "1.12",
+   "source": "lmx_runs/g3sec3/indepall (collect_f320.py): G3X9s0-2, runs k1..k4 (1.6e5 report events per point), T = 1, divided by B (nbins_used), mean over the six observables, then the points, then the three networks; independent pythia points"
   },
-  "IndepEFacSd": {
-   "value": "0.03",
-   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; independent points, sd over trainings"
-  },
-  "IndepUniE": {
-   "value": "15.7",
-   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; independent points, uniform weights"
-  },
-  "IndepHeldEFac": {
-   "value": "1.19",
-   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; held-out points"
-  },
-  "IndepHeldEFacSd": {
-   "value": "0.01",
-   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; held-out points, sd over trainings"
-  },
-  "NIndepP": {
-   "value": "24",
-   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; number of independent points"
-  },
-  "IndepPFac": {
-   "value": "1.08",
-   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; independent points"
-  },
-  "IndepPFacSd": {
-   "value": "0.02",
-   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; independent points, sd over trainings"
-  },
-  "IndepUniP": {
-   "value": "11.2",
-   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; independent points, uniform weights"
-  },
-  "IndepHeldPFac": {
-   "value": "1.06",
-   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; held-out points"
-  },
-  "IndepHeldPFacSd": {
-   "value": "0.01",
-   "source": "lmx_runs/g3sec3/indepall (collect_ind.py): the stage's three networks of Table 2, strict protocol, all five runs per point, 2e5 report events per point, calibration constant 1, widths divided by B, mean over the stage's observables, then the points, then the three trainings; held-out points, sd over trainings"
+  "IndepHeldPythia": {
+   "value": "1.11",
+   "source": "lmx_runs/g3sec3/indepall (collect_f320.py): G3X9s0-2, runs k1..k4 (1.6e5 report events per point), T = 1, divided by B (nbins_used), mean over the six observables, then the points, then the three networks; held-out pythia points"
   }
- }
+ },
+ "all_controls_ok": true
 }

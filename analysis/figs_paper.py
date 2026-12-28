@@ -41,7 +41,7 @@ def log_ticks(axis, ticks):
 
 
 def kscan():
-    """Closure width against the number of terms, one curve per model, darker with more parameters. The ring is K = d + 1, the bars
+    """Closure width against the number of terms, one curve per model, darker with more parameters. The bars are
     the standard deviation over the held-out points. The curves are set slightly apart in K so that the bars do not overlap."""
     rs = json.load(open(os.environ.get('RANK_IN', os.path.join(HERE, 'output/rank_scan_final.json'))))
     fig, ax = plt.subplots(figsize=(F.TW*.75, 2.9)); fig.subplots_adjust(left=.115, right=.985, top=.97, bottom=.155); vals = []
@@ -49,10 +49,9 @@ def kscan():
     F.unit_line(ax)
     for n, (st, d, t, m) in enumerate((('A', 1, .45, 's'), ('B', 2, .72, '^'), ('C', 3, 1., 'D'), ('E', 8, 1.5, 'o'))):
         sc = rs[st]['scan_strict']; K = [k for k in sorted(map(int, sc)) if k != 45]; y, e = (np.array([sc[str(k)][q] for k in K]) for q in ('width', 'spread')); x = np.array(K)*2**(.085*(n - 1.5))     # 45 lies on top of 48
-        assert np.all(np.isfinite(y) & (y > 0)) and K[-1] == 48 and d + 1 in K; vals += [y + e, y - e]; col = shade(t)
+        assert np.all(np.isfinite(y) & (y > 0)) and K[-1] == 48; vals += [y + e, y - e]; col = shade(t)
         ax.vlines(x, y - e, y + e, color=col, lw=.8, zorder=2)
         ax.plot(x, y, color=col, lw=1.2, marker=m, ms=3.8, mew=0, zorder=3, label=f'{d} parameter' + 's'*(d > 1))
-        ax.plot(x[K.index(d + 1)], y[K.index(d + 1)], 'o', ms=9, mfc='none', mec=F.INK, mew=.8, zorder=5, label='parameters + 1' if d == 8 else None)
         print(d, dict(zip(K, np.round(y, 2).tolist())))
     v = np.concatenate(vals); ax.set_xscale('log', base=2); ax.set_yscale('log'); ax.set_xlim(.8, 60); ax.plot([], [], color=F.METHOD, lw=0, marker='|', ms=9, mew=.9, label='spread of test points')
     ax.legend(loc='upper right', handlelength=1.8); ax.set_ylim(v.min()/1.03, v.max()*1.06)

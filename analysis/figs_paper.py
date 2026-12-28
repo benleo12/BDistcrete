@@ -74,16 +74,50 @@ def env_load(box):
     return P, d, no, idx
 
 
+EBINS = dict(thrust=np.r_[np.arange(0, .1, .01), .1, .12, .14, .16, .18, .2, .25, .3, .5], nch=np.r_[0, np.arange(8, 37, 2), 48.])   # bins of envelope() and corr()
+
+
+def env_bins(P, d, idx, no, key, new=None):
+    """Bins for the band: those of the test, joined at the ends so that each holds at least half a percent of the events. Returns the
+    columns of the test's bins, the matrix that turns them into fractions of events in the joined bins, the edges and the axis label."""
+    ii = np.array(idx[key]); e, xl = P.edges_of(d, key); e = np.asarray(e, float); new = EBINS[key] if new is None else np.asarray(new, float)
+    k = np.searchsorted(e, new - 1e-9); assert np.allclose(e[k], new) and len(e) == len(ii) + 1
+    M = np.add.reduceat(np.diag(np.diff(e) if key == 'thrust' else np.ones(len(ii))), k[:-1], axis=0)      # thrust is stored per unit of thrust
+    y = M@d['y_central'][:no][ii]; assert abs(y.sum() - 1) < .01, y.sum(); assert len(new) == len(e) or y.min() > .005, y
+    return ii, M, new, xl
+
+
+def env_numbers():
+    """The numbers quoted with envelope() and corr(), in the joined bins, and with OLD=1 in the bins of the test."""
+    cor = lambda A: A/np.sqrt(np.outer(np.diag(A), np.diag(A)))
+    for old in (1, 0):
+        for box in ('tune', 'full', 'tune_sherpa', 'tune_herwig', 'tune_pythia'):
+            if not os.path.exists(f'{ENV}/envelope_test_{TAG}_{box}_lin.npz'): print('missing', box); continue
+            P, d, no, idx = env_load(box); yc = d['y_central'][:no]; Cj = P.model_cov(d, 'lin_flat', 'before', no); Cw = d['C_learn_mid' if 'C_learn_mid' in d.files else 'C_learn'][:no, :no]; res = {}
+            mi = [[str(l) for l in d['labels']].index(k) for k in ('thrust', 'B_total', 'rho_heavy', 'nch', 'nbaryon')]; sets = [('means', np.array(mi), np.eye(5))]
+            for key in ('thrust', 'nch'):
+                ii, M = env_bins(P, d, idx, no, key, P.edges_of(d, key)[0] if old else None)[:2]; sets.append((key, ii, M))
+            for nm, Y, C in (('joint', d['Y_joint'][:, :no], Cj), ('omega', d['Y_omega'][:, :no], Cw)):
+                R, S, D = [], [], []
+                for key, ii, M in sets:
+                    y = Y[:, ii]@M.T; ce, cl = np.cov(y, rowvar=False), M@C[np.ix_(ii, ii)]@M.T; ok = np.diag(ce) > 0
+                    r = np.sqrt(np.diag(cl)[ok]/np.diag(ce)[ok]); R.append(r); S.append(np.abs(y.mean(0) - M@yc[ii])[ok]/np.sqrt(np.diag(ce)[ok]))
+                    D.append(np.abs(cor(ce[np.ix_(ok, ok)]) - cor(cl[np.ix_(ok, ok)])).max())
+                res[nm] = f'{nm}: largest |ratio-1| {np.abs(np.concatenate(R) - 1).max():.4f}, means {R[0].min():.3f}..{R[0].max():.3f}, thrust {R[1].min():.3f}..{R[1].max():.3f}, nch {R[2].min():.3f}..{R[2].max():.3f}, shift {np.concatenate(S).max():.3f}, corr thrust {D[1]:.3f} nch {D[2]:.3f}'
+            print('test bins  ' if old else 'joined bins', box, '|', res['joint'], '|', res['omega'], flush=True)
+
+
 def envelope():
     fig, axs = plt.subplots(2, 2, figsize=(F.TW, 3.9), sharex='col', gridspec_kw=dict(height_ratios=[1.7, 1]))
     fig.subplots_adjust(left=.115, right=.985, top=.87, bottom=.115, hspace=.1, wspace=.2)
     rec = {}
     for box, ls in (('tune', (0, (3, 1.6))), ('full', '-')):
         P, d, no, idx = env_load(box); Y = d['Y_joint'][:, :no]; yc = d['y_central'][:no]
-        sd = Y.std(0, ddof=1); lin = np.sqrt(np.maximum(np.diag(P.model_cov(d, 'lin_flat', 'before', no)), 0))
+        Cm = P.model_cov(d, 'lin_flat', 'before', no)
         for c, key in enumerate(('thrust', 'nch')):
-            ii = idx[key]; e, xl = P.edges_of(d, key); a, b = axs[:, c]
-            s, l = 100*sd[ii]/yc[ii], 100*lin[ii]/yc[ii]; rec[box, key] = (e, s, l)
+            ii, M, e, xl = env_bins(P, d, idx, no, key); a, b = axs[:, c]; y = M@yc[ii]
+            if key == 'nch': e = np.r_[4, e[1:-1], 40]      # the end bins collect all events below 8 and from 36 on
+            s, l = 100*(Y[:, ii]@M.T).std(0, ddof=1)/y, 100*np.sqrt(np.maximum(np.diag(M@Cm[np.ix_(ii, ii)]@M.T), 0))/y; rec[box, key] = (e, s, l)
             a.stairs(s, e, baseline=None, color=F.GEN, lw=3.2, alpha=.42, zorder=2)
             a.stairs(l, e, baseline=None, color=F.METHOD, lw=1.1, ls=ls, zorder=3)
             b.stairs(l/s, e, baseline=None, color=F.METHOD, lw=1.1, ls=ls, zorder=3)
@@ -93,7 +127,7 @@ def envelope():
         v = np.concatenate([np.r_[rec[x, k][1], rec[x, k][2]] for x in ('tune', 'full') for k in ('thrust', 'nch')])
         a.set_ylim(v.min()/1.35, v.max()*1.35); log_ticks(a.yaxis, [t_ for t_ in (.5, 1, 2, 5, 10, 20, 50, 100, 200) if v.min()/1.35 < t_ < v.max()*1.35])
         F.unit_line(b); r = np.concatenate([rec[x, k][2]/rec[x, k][1] for x in ('tune', 'full') for k in ('thrust', 'nch')])
-        b.set_ylim(min(.35, r.min() - .05), max(1.25, r.max() + .05)); b.set_yticks([.4, .6, .8, 1, 1.2] if b.get_ylim()[0] > .2 else [.25, .5, .75, 1])
+        b.set_ylim(min(.65, r.min() - .05), max(1.25, r.max() + .05)); b.set_yticks([.8, 1, 1.2])
         F.trim(a); F.trim(b)
         if c:
             a.tick_params(labelleft=False); b.tick_params(labelleft=False)
@@ -166,13 +200,13 @@ def corr():
         P, d, no, idx = env_load(box)
         Ce = np.cov(d['Y_joint'][:, :no], rowvar=False); Cm = P.model_cov(d, 'lin_flat', 'before', no)
         for c, (key, t) in enumerate((('thrust', 'Thrust'), ('nch', 'Multiplicity'))):
-            ax = axs[r, c]; ii = np.array([i for i in idx[key] if Ce[i, i] > 0]); n = len(ii)
-            A, B = cor(Ce[np.ix_(ii, ii)]), cor(Cm[np.ix_(ii, ii)])
+            ax = axs[r, c]; ii, J, e, xl = env_bins(P, d, idx, no, key); n = len(J)
+            A, B = cor(J@Ce[np.ix_(ii, ii)]@J.T), cor(J@Cm[np.ix_(ii, ii)]@J.T)
             up = np.triu(np.ones((n, n), bool), 1); M = np.where(up, A, np.where(up.T, B, 1.))   # origin lower: column > row lies below the diagonal
             im = ax.pcolormesh(np.arange(n + 1), np.arange(n + 1), M, cmap='RdBu_r', vmin=-1, vmax=1, edgecolors='face', linewidth=.1)
             ax.plot([0, n], [0, n], color='white', lw=.8); ax.set_aspect('equal')
-            e, xl = P.edges_of(d, key); lows = [e[list(idx[key]).index(i)] for i in ii]
-            want = [0, .05, .1, .2] if key == 'thrust' else [0, 10, 20, 30, 40]
+            lows = e[:-1]
+            want = [0, .05, .1, .2] if key == 'thrust' else [10, 20, 30]
             tk = [int(np.argmin(np.abs(np.asarray(lows) - w))) for w in want]; lab = [f'{lows[t]:g}' for t in tk]
             ax.set_xticks(tk, lab); ax.set_yticks(tk, lab); ax.tick_params(direction='out')
             ax.set_xlabel(xl, labelpad=1); F.title(ax, f'{t}, {bl}')
@@ -204,17 +238,19 @@ def before_after():
     for c, (key, pre, t) in enumerate((('thrust', 'thr_', 'Thrust'), ('nch', 'nch_', 'Charged multiplicity'))):
         ii = np.array([i for i, x in enumerate(lab) if x.startswith(pre)]); e = np.array(v[f'{key}_edges'], float)
         if key == 'nch': e[-1] = 48                                                              # the last bin holds every n_ch >= 46
-        y0, y1 = nom['y_central'][ii], nom['y_central'][n + ii]
-        s0, s1 = v['Y_theta'][:, ii].std(0, ddof=1), v['Y_theta'][:, n + ii].std(0, ddof=1)
+        new = EBINS[key]; k = np.searchsorted(e, new - 1e-9); assert np.allclose(e[k], new)      # the bins of envelope(), each with at least half a percent of the events
+        w = np.diff(e) if key == 'thrust' else np.ones(len(ii)); M = np.add.reduceat(np.diag(w), k[:-1], axis=0)/(np.diff(new)[:, None] if key == 'thrust' else 1)
+        y0, y1 = M@nom['y_central'][ii], M@nom['y_central'][n + ii]; assert ((y0*np.diff(new) if key == 'thrust' else y0) > .005).all()
+        s0, s1 = (v['Y_theta'][:, ii]@M.T).std(0, ddof=1), (v['Y_theta'][:, n + ii]@M.T).std(0, ddof=1); e = new if key == 'thrust' else np.r_[4, new[1:-1], 40]
         a, b = axs[:, c]
         if key == 'thrust':
-            a.set_yscale('log'); a.set_ylim(1e-4, 40); a.set_yticks([1e-3, 1e-1, 1e1]); a.yaxis.set_minor_locator(NullLocator())
+            a.set_yscale('log'); a.set_ylim(8e-3, 40); a.set_yticks([1e-2, 1e-1, 1, 1e1]); a.yaxis.set_minor_locator(NullLocator())
             a.set_ylabel(r'$(1/\sigma)\,d\sigma/d\tau$'); a.set_xlim(0, .5)
             for x in (a, b): F.window(x, .05, 1/3)
         else:
             a.stairs(y0 + s0, e, baseline=y0 - s0, fill=True, color=F.BASE, alpha=.35, lw=0)
             edge_band(a, y1 - s1, y1 + s1, e)
-            a.set_ylim(0, .165); a.set_yticks([0, .05, .1, .15]); a.set_ylabel('fraction of events'); a.set_xlim(0, 48)
+            a.set_ylim(0, .165); a.set_yticks([0, .05, .1, .15]); a.set_ylabel('fraction of events'); a.set_xlim(4, 40)
         a.stairs(y0, e, baseline=None, color=F.BASE_DARK, lw=1.1); a.stairs(y1, e, baseline=None, color=F.METHOD, lw=1.1)
         b.stairs((y0 + s0)/y0, e, baseline=(y0 - s0)/y0, fill=True, color=F.BASE, alpha=.35, lw=0)
         edge_band(b, (y1 - s1)/y0, (y1 + s1)/y0, e)
@@ -298,7 +334,7 @@ def obs():
     pc = lambda q: 100*np.array([q[k] for k in keys])/np.abs(p)
     b0 = 100*np.array([g['before'][k]['sd'] for k in keys])/np.abs(p0); b1 = 100*np.array([g['after'][k]['sd'] for k in keys])/np.abs(p)
     rows = ((b0, b0, F.BASE, 'Generator, before'), (b1, b1, F.GEN, 'Generator, after'),
-            (pc(c['theory_down']), pc(c['theory_up']), F.THEORY, 'Theory'), (pc(c['learning_band']),)*2 + (F.LEARN, 'Learning'))
+            (pc(c['theory_down']), pc(c['theory_up']), F.THEORY, 'Thrust calculation'), (pc(c['learning_band']),)*2 + (F.LEARN, 'Learning'))
     fig, ax = plt.subplots(figsize=(F.TW, 3.75)); fig.subplots_adjust(left=.1, right=.985, top=.9, bottom=.115)
     for i, (dn, up, col, l) in enumerate(rows):
         assert np.all(np.isfinite(dn) & np.isfinite(up) & (dn >= 0) & (up >= 0))
@@ -312,7 +348,7 @@ def obs():
     out(fig, 'r8_obs_lin')
 
 
-ALL = dict(kscan=kscan, envelope=envelope, generators=generators, corr=corr, before_after=before_after, bands=bands, window=window, obs=obs)
+ALL = dict(kscan=kscan, envelope=envelope, env_numbers=env_numbers, generators=generators, corr=corr, before_after=before_after, bands=bands, window=window, obs=obs)
 if __name__ == '__main__':
     todo = sys.argv[1:] or list(ALL); F.style(); os.makedirs(F.OUT, exist_ok=True)
     for k in todo: ALL[k]()

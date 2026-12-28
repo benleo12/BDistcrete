@@ -16,4 +16,4 @@ G3DIR=$T/rate_shape ENV_DIR=$T TAG=G3X9s0 R8_OUT=/tmp python figs_paper.py gener
 The shading uses 15 independent points of each generator inside the prior ranges, the first ones in the order of the design.
 
 To make the data again, run `mixture_vs_single.sbatch` on Symmetry as its header says. It needs the event samples and network
-exports of `docs/DATA.md`.
+exports of `docs/DATA.md`. The script reproduced the file of the repository to better than 1e-9 on December 27, 2026.

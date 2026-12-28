@@ -6,9 +6,9 @@
 #SBATCH --mem=100G
 #SBATCH -t 0:40:00
 #SBATCH --requeue
-#SBATCH -o /mnt/beegfs/bassi/reweighting/lmx_runs/figs_new/plan/mixture_vs_single/%x_%A_%a.log
-# The data of Fig. 4 (mixture_vs_single.py), a few minutes on nine nodes:
-#   mkdir -p $L/figs_new/plan/mixture_vs_single
+#SBATCH -o %x_%A_%a.log
+# The data of Fig. 4 (mixture_vs_single.py), about two minutes on nine nodes:
+#   export OUT=<folder for the results> SCRIPT=$PWD/mixture_vs_single.py
 #   a=$(sbatch --parsable --array=0-8 mixture_vs_single.sbatch); sbatch --dependency=afterok:$a --export=ALL,STEP=merge mixture_vs_single.sbatch
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
 PY=/mnt/beegfs/bassi/reweighting/env/torch/bin/python; S=${SCRIPT:-/mnt/beegfs/bassi/reweighting/lmx_runs/figs_new/plan/mixture_vs_single/mixture_vs_single.py}

@@ -21,6 +21,7 @@ Table 2's convention (runs k1..k4); `indep/results.json` stays as the record of 
 | `nconv3/` | `$S/nconv3` | the learning band against the number of members (Sec. 3.3, App. A.3) |
 | `indep/` | `$S/indep` | 24 new Pythia points, so that the independent-point test of Sec. 3.2 covers all three generators (all five runs; superseded by `indepall`, which reuses its points and scoring) |
 | `indepall/` | `$S/indepall` | independent points for every row of Table 1 (Stages A to E, P and the mixture), each scored with its own networks in Table 2's convention, the column of independent points of Table 2, Sec. 3.2 and Fig. 3 (Dec 19 to 23; own README) |
+| `indepcat/` | `$S/indepcat` | the DCTR column of Table 2 at the independent points, and the test of reweighting one generator's own sample (Sec. 2.3) |
 | `misc/` | `$S/misc` | the other rows and sentences: Tables 2 and 3 for Stage P and the mixture, responses, truncation, the particle cap |
 | `build/` | `$S/build` | the numbers and Figs. 5 and 7 from the four `results.json` (Fig. 3: `indepall/scripts/fig3.sbatch`) |
 | `MAPCACHE.md` | `$S/MAPCACHE.md` | the cache of staged training data that let preempted trainings restart in a minute |

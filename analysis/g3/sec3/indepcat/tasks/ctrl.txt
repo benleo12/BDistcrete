@@ -1,0 +1,8 @@
+# truncation at 1.6e5 events, and the control on Table 2's held-out DCTR scores (seed 0)
+KIND=ae OUT=trunc_A_cat_s0 STAGE=A SEED=0 MODEL=output/models/A_P2augfullcat0_concat.pt DATA=/mnt/beegfs/bassi/reweighting/lmx_runs/oos/data/abc_f320_nb ABC=1 TRUNCATE=1
+KIND=ae OUT=trunc_B_cat_s0 STAGE=B SEED=0 MODEL=output/models/B_P2augfullcat0_concat.pt DATA=/mnt/beegfs/bassi/reweighting/lmx_runs/oos/data/abc_f320_nb ABC=1 TRUNCATE=1
+KIND=ae OUT=trunc_C_cat_s0 STAGE=C SEED=0 MODEL=output/models/C_P2augfullcat0_concat.pt DATA=/mnt/beegfs/bassi/reweighting/lmx_runs/oos/data/abc_f320_nb ABC=1 TRUNCATE=1
+KIND=ae OUT=trunc_E_cat_s0 STAGE=E SEED=0 MODEL=output/models/E_P2v3fullcat0_concat.pt DATA=/mnt/beegfs/bassi/reweighting/lmx_runs/oos/data/v3_f320_nb E_CSV=stageE_design_v3all.csv F_CSV=stageF_design_v3all.csv TRUNCATE=1
+KIND=ae OUT=ctrl_F_cat_s0 STAGE=F SEED=0 MODEL=output/models/F_P2v3fullcat0_concat.pt DATA=/mnt/beegfs/bassi/reweighting/lmx_runs/oos/data/v3_f320_nb E_CSV=stageE_design_v3all.csv F_CSV=stageF_design_v3all.csv
+KIND=p OUT=ctrl_P_cat_s0 SEED=0 MODEL=/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/dctr/work/output/models/P_PCAT9s0_concat.pt DATA=/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/dctr/work/data_p_f320_nb
+KIND=mix OUT=ctrl_MIX_cat_s0 SEED=0 MODEL=/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/dctr/work/output/models/MIXG3CAT9s0_concat.pt DATA=/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3/dctr/work/data_g3_f320_nb

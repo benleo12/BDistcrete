@@ -233,8 +233,9 @@ with the fraction 0 for Sherpa or 1 for Herwig: `mixture.weights(head, A, theta,
 then gives the ratio weights of each generator against your sample, with `A` from `MIX17`'s own
 trunk. A head can take the vectors of another stage's trunk with no error, and the weights are
 then wrong. On a sample of one generator, the other generator's prediction comes from reweighting
-its events across the generators, which costs effective sample size; `mixture.n_eff(w)` gives it
-for each generator.
+its events across the generators, and in our tests only 1 to 5 percent of the events then stay effective
+(`mixture.n_eff(w)` gives the number). Use your own sample for other parameter points of its own
+generator, and the combined reference sample for a mixture.
 
 The head at an interior xi has a value of its own. `head.logit(A, theta)` there is the network's
 interpolation `(1 - xi) l_S + xi l_H` between the log ratios `l_S` and `l_H` of the two generators,

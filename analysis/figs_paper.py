@@ -41,29 +41,20 @@ def log_ticks(axis, ticks):
 
 
 def kscan():
+    """Closure width against the number of terms, one curve per model, darker with more parameters. The ring is K = d + 1."""
     rs = json.load(open(os.environ.get('RANK_IN', os.path.join(HERE, 'output/rank_scan_final.json'))))
-    fig, axs = plt.subplots(1, 4, figsize=(F.TW, 2.25), sharex=True, sharey=True)
-    fig.subplots_adjust(left=.085, right=.99, top=.88, bottom=.2, wspace=.09)
-    vals = []
-    for ax, (st, d, lab) in zip(axs, (('A', 1, 'Stage A'), ('B', 2, 'Stage B'), ('C', 3, 'Stage C'), ('E', 8, 'Stage D'))):
-        sc = rs[st]['scan_strict']; K = sorted(map(int, sc))
-        y = np.array([sc[str(k)]['width'] for k in K]); e = np.array([sc[str(k)]['spread'] for k in K])
-        assert np.all(np.isfinite(y) & np.isfinite(e) & (y > 0)); vals += [y + e, y - e]
-        F.unit_line(ax)
-        for x, ls in ((d + 1, '-'), (1 + d + d*(d + 1)//2, (0, (2, 2)))):
-            ax.axvline(x, color=F.REF, lw=.7, ls=ls, zorder=1, ymax=.8)
-        ax.errorbar(K, y, yerr=e, fmt='o', ms=3, color=F.METHOD, ecolor=F.METHOD, elinewidth=.7, lw=0, zorder=4)
-        ax.plot(K, y, color=F.METHOD, lw=1, alpha=.55, zorder=3)
-        F.title(ax, f'{lab}, $d={d}$'); F.trim(ax)
-    y0, y1 = F.widen(.85, 9, vals, log=True, clear=.02)
-    axs[0].set_xscale('log', base=2); axs[0].set_yscale('log'); axs[0].set_ylim(y0, y1); axs[0].set_xlim(.8, 62)
-    log_ticks(axs[0].yaxis, [1, 1.5, 2, 3, 5, 8]); log_ticks(axs[0].xaxis, [1, 2, 4, 8, 16, 48])
-    for ax, d in zip(axs, (1, 2, 3, 8)):
-        K2 = 1 + d + d*(d + 1)//2; ytop = np.exp(np.log(y0) + .82*np.log(y1/y0))
-        if d == 8:
-            ax.text(d + 1, ytop, '$d+1$', ha='center', va='bottom', fontsize=9, color=F.REF)
-            ax.text(K2, ytop, '$K_2$', ha='center', va='bottom', fontsize=9, color=F.REF)
-    axs[0].set_ylabel('closure width'); fig.supxlabel('number of terms per member $K$', fontsize=10, y=.02, x=.54)
+    fig, ax = plt.subplots(figsize=(F.TW*.66, 2.6)); fig.subplots_adjust(left=.13, right=.985, top=.97, bottom=.175); vals = []
+    shade = lambda t: tuple(1 - t*(1 - c) for c in to_rgb(F.METHOD)) if t <= 1 else tuple(c*(2 - t) for c in to_rgb(F.METHOD))
+    F.unit_line(ax)
+    for st, d, t, m in (('A', 1, .45, 's'), ('B', 2, .72, '^'), ('C', 3, 1., 'D'), ('E', 8, 1.5, 'o')):
+        sc = rs[st]['scan_strict']; K = [k for k in sorted(map(int, sc)) if k != 45]; y = np.array([sc[str(k)]['width'] for k in K])     # 45 lies on top of 48
+        assert np.all(np.isfinite(y) & (y > 0)) and K[-1] == 48 and d + 1 in K; vals.append(y); col = shade(t)
+        ax.plot(K, y, color=col, lw=1.2, marker=m, ms=3.8, mew=0, zorder=3, label=f'{d} parameter' + 's'*(d > 1))
+        ax.plot(d + 1, y[K.index(d + 1)], 'o', ms=9, mfc='none', mec=F.INK, mew=.8, zorder=5, label='parameters + 1' if d == 8 else None)
+        print(d, dict(zip(K, np.round(y, 2).tolist())))
+    v = np.concatenate(vals); ax.set_xscale('log', base=2); ax.set_yscale('log'); ax.set_xlim(.88, 56); ax.legend(loc='upper right', handlelength=1.8); ax.set_ylim(.9, v.max()*1.15)
+    log_ticks(ax.yaxis, [1, 1.5, 2, 3, 5]); log_ticks(ax.xaxis, [1, 2, 4, 8, 16, 48]); F.trim(ax)
+    ax.set_ylabel('closure width'); ax.set_xlabel('number of terms $K$')
     out(fig, 'r8_kscan')
 
 
@@ -108,8 +99,8 @@ def env_numbers():
 
 
 def envelope():
-    fig, axs = plt.subplots(2, 2, figsize=(F.TW, 3.9), sharex='col', gridspec_kw=dict(height_ratios=[1.7, 1]))
-    fig.subplots_adjust(left=.115, right=.985, top=.87, bottom=.115, hspace=.1, wspace=.2)
+    fig, axs = plt.subplots(2, 2, figsize=(F.TW, 3.7), sharex='col', gridspec_kw=dict(height_ratios=[2.5, 1]))
+    fig.subplots_adjust(left=.115, right=.985, top=.865, bottom=.12, hspace=.1, wspace=.2)
     rec = {}
     for box, ls in (('tune', (0, (3, 1.6))), ('full', '-')):
         P, d, no, idx = env_load(box); Y = d['Y_joint'][:, :no]; yc = d['y_central'][:no]
@@ -127,11 +118,11 @@ def envelope():
         v = np.concatenate([np.r_[rec[x, k][1], rec[x, k][2]] for x in ('tune', 'full') for k in ('thrust', 'nch')])
         a.set_ylim(v.min()/1.35, v.max()*1.35); log_ticks(a.yaxis, [t_ for t_ in (.5, 1, 2, 5, 10, 20, 50, 100, 200) if v.min()/1.35 < t_ < v.max()*1.35])
         F.unit_line(b); r = np.concatenate([rec[x, k][2]/rec[x, k][1] for x in ('tune', 'full') for k in ('thrust', 'nch')])
-        b.set_ylim(min(.65, r.min() - .05), max(1.25, r.max() + .05)); b.set_yticks([.8, 1, 1.2])
+        assert r.min() > .5 and r.max() < 1.5; b.set_ylim(.45, 1.55); b.set_yticks([.5, 1, 1.5])
         F.trim(a); F.trim(b)
         if c:
             a.tick_params(labelleft=False); b.tick_params(labelleft=False)
-    axs[0, 0].set_ylabel(r'band [\% of prediction]'); axs[1, 0].set_ylabel('linear / sampled')
+    axs[0, 0].set_ylabel(r'band [\% of prediction]'); axs[1, 0].set_ylabel('ratio')
     fig.align_ylabels(axs[:, 0])
     fig.legend([Line2D([], [], color=F.GEN, lw=3.2, alpha=.42), Line2D([], [], color=F.METHOD, lw=1.1),
                 Line2D([], [], color=F.METHOD, lw=1.1, ls=(0, (3, 1.6)))],

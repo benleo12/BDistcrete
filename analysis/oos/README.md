@@ -1,6 +1,6 @@
 # The strict test on fresh events only
 
-Tables 1 and 2, the rank scan of Fig. 5 and the learning-band comparison of Fig. 4 compare the
+Tables 2 and 3, the rank scan of Fig. 6 and the learning-band comparison of Fig. 5 compare the
 reweighted reference with independent runs at the held-out points. In the published run, each
 held-out run of this strict test pooled the original run with four extensions of new seeds, k1 to
 k4, into 400,000 events. Half of the original 80,000 events had chosen the network. This folder
@@ -40,7 +40,7 @@ them were replaced later by `analysis/resel` (the photon-free checkpoint selecti
   logit cache. `DRYRUN=1` runs every check without scoring.
 - **Learning band.** `cov_oos.sbatch` runs `wifi_coverage.py` again for `MIXGEOV3S9`,
   `MIXGEOV3S9s1`, `MIXGEOV3S9s2` and `MIXGEOV3M8S9` on `v3_f320_nb`, with the production fit, export
-  and reference, into `output/oos/wifi_coverage_<tag>.json` (`\Cov*`, `\CovEight*`, Fig. 4). It
+  and reference, into `output/oos/wifi_coverage_<tag>.json` (`\Cov*`, `\CovEight*`, Fig. 5). It
   uses all 320,000 events of each held-out run.
 - **Collection.** `collect_oos.py` runs on the login node. For each of the 69 results it lists the
   published width, the width on the same pooled events at calibration constant 1, and the

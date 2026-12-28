@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cost of the generator weights at a new parameter point (Sec. 3.6, Fig. 7) for the networks of the paper,
+"""Cost of the generator weights at a new parameter point (Sec. 3.5, Fig. 7) for the networks of the paper,
 on the 1.15M-event reference sample of the seventeen-parameter mixture.
 
 BENCH_MIX=linear (the default) times the linear mixture of the paper, (1 - xi) <O>_S + xi <O>_H: a point needs the

@@ -11,7 +11,7 @@ commands in order. The scripts keep the cluster paths of that run, as the two-ge
 |---|---|---|
 | `scripts/` | `pythia/scripts` | the Pythia runs, the data sets, the training and the scoring |
 | `designs/` | `pythia/designs` | the 384 Pythia parameter points (360 for training, 24 held out) |
-| `app/` | `pythia/app` | the application: inputs, learning uncertainty, the bands of Sec. 5, App. C |
+| `app/` | `pythia/app` | the application: inputs, learning uncertainty, the bands of Secs. 4 and 5 |
 | `release/` | `pythia/run`, `pythia/run/release_g3` | the release of `MIX26` |
 | `sec3/` | `g3sec3` | Sec. 3 and the appendices at three generators: DCTR, late fusion, the learning band against the number of members, the independent points, the cost (`sec3/README.md`) |
 
@@ -49,7 +49,7 @@ appendices come from the four `results.json` of `sec3/`, which `make_numbers_g3.
 
 ## app
 
-The thrust application of Secs. 4 and 5 and App. C at G = 3. `g3lib.py` holds what the scripts
+The thrust application of Secs. 4 and 5 at G = 3. `g3lib.py` holds what the scripts
 share: the mixture of G generators, each generator's head at its corner of the shares, the
 paper's Dirichlet prior on the shares, and the draws.
 
@@ -62,14 +62,14 @@ paper's Dirichlet prior on the shares, and the draws.
   (`wifi_embed_g3.py`, `wifi_fit_g3.py`, `wifi_diag_g3.py`). The fit of G3X9s0 ships as
   `analysis/release/models/MIX26_wifi.npz`.
 - `chain_rate.sbatch`: the rate-and-shape predictions of Sec. 5 at 2000 points (`rate_shape_g.py`)
-  and the moment checks (`review_g.py`). `chain_env.sbatch`: one box of App. C (`envelope_g.py`).
+  and the moment checks (`review_g.py`). `chain_env.sbatch`: one box of Sec. 4.3 (`envelope_g.py`).
   Both end the prior of Herwig's shower coupling at 0.119 (`G3_PRIOR`, read by `g3lib.py`).
   `export_ref.sbatch` (`export_ref_g3.py`) builds a larger reference for an export trained on a
   smaller one; G3X9s0 was trained on its own 1597 events per run and needs none.
 - `g3_closure.py`: the closure of the three trainings in the conventions of Table 2, written to
   `inputs/g3_closure.json`; its check on the published two-generator mixture reproduces
   `numbers.tex`. `cov_g3.sbatch` (`wifi_coverage_g3.py`): the learning band of the three trainings
-  against the held-out runs, the test of Sec. 3.5, written to `output/wifi_coverage_<TAG>.json`, with
+  against the held-out runs, the test of Sec. 3.3, written to `output/wifi_coverage_<TAG>.json`, with
   a check that reproduces the published two-generator test. `check_g3.py`: checks of a finished chain (the 2000 points are the draws of the
   full box, the mixture at the centre of the triangle is the average of the generators, the
   moments of the prior). `val_g2.sbatch` and `compare_g2.py` run

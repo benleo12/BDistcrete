@@ -215,7 +215,7 @@ def ratios(boxes, key='thrust'):
 
 
 def paper_panels(ax, bx, Y, yc, sl, e, sb, mask=None):
-    """One distribution of the paper figures (Figs. 8 and 10, redrawn Nov 9 for legibility): in the upper panel the
+    """One distribution of the paper figures (redrawn Nov 9 for legibility): in the upper panel the
     spread of the variations, their mean -+ one SD as an orange band, against the linear band, the prediction at the center
     -+ its linear SD as blue lines, both relative to that prediction; in the lower panel the ratio of the two SDs, with
     the bootstrap uncertainty of the variations' SD in light gray. The individual draws and the slopes in z are left out

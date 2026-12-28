@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Figs. 5 and 7 to 12 of the paper in the layout of Dec 23, 2026. Same inputs, colors and file names as
+"""Figs. 4, 6 and 8 to 13 of the paper. Same inputs, colors and file names as
 figs_r8.py, figs_g3.py, plot_envelope.py, plot_before_after_distributions.py and polish_paper_figures.draw_budget,
 which drew the earlier layouts and whose input checks are kept there.
   kscan         r8_kscan.pdf                    one small panel per model, d+1 and K_2 marked
   envelope      r8_envelope_lin.pdf             size of the band, linear against sampled, for both parameter ranges
+  generators    r8_generators.pdf               the mixture set to one generator, against the model trained on that generator
   corr          r8_envelope_corr_lin.pdf        correlations, linear above and sampled below the diagonal
   before_after  before_after_distributions.pdf  thrust and multiplicity, before and after in one pair of panels
   bands         r8_bands_lin.pdf                thrust over DELPHI and the size of each band
@@ -27,6 +28,7 @@ NPZ, JSN = f'{G3}/three_bands_{TAG}_lin.npz', f'{G3}/three_bands_{TAG}_lin.json'
 VARS = f'{G3}/theory_variations_MIX_lin.json'
 LS = dict(sherpa=(0, (4, 2)), herwig=(0, (1, 1.2)), pythia=(0, (5, 1.5, 1, 1.5)))
 NAME = dict(sherpa='Sherpa', herwig='Herwig', pythia='Pythia')
+RLIM = (.85, 1.15); NPT = 15      # generators(): ratio range, and independent points per generator
 
 
 def out(fig, name):
@@ -101,6 +103,59 @@ def envelope():
                 Line2D([], [], color=F.METHOD, lw=1.1, ls=(0, (3, 1.6)))],
                ['Sampled', 'Linear, full ranges', 'Linear, tune-sized ranges'], loc='upper center', bbox_to_anchor=(.55, 1), ncol=3)
     out(fig, 'r8_envelope_lin')
+
+
+TBINS = np.array([0, .01, .02, .03, .04, .06, .08, .1, .14, .2, .25, .3, .5])              # thrust bins of generators(), each with at least half a percent of the events
+
+
+def merge(y, v, old, new):
+    """Fractions y of the events per bin (last column: outside the bins) and their variances v = q(1 - 2y) + y^2 W, with q the sum of the
+    squared weights in the bin and W their total, in the wider bins new. W follows from the sum of q over all columns."""
+    W = (v/(1 - 2*y)).sum(1)/(1 + (y*y/(1 - 2*y)).sum(1)); q = (v - y*y*W[:, None])/(1 - 2*y); assert q.min() > -1e-12
+    k = np.searchsorted(old, new - 1e-9); assert np.allclose(old[k], new); Y, Q = (np.add.reduceat(a[:, :-1], k[:-1], axis=1) for a in (y, q))
+    return Y, Q*(1 - 2*Y) + Y*Y*W[:, None]
+
+
+def generators():
+    """One mixture model with the fraction of one generator set to one (METHOD), against the model trained on that generator alone (BASE_DARK,
+    line styles LS as in bands() and window()): distributions and ratios at the default tunes, and the range of the ratio over the
+    first NPT independent points of each generator inside the prior ranges, in the order of their design. SINGLE_IN: fractions of
+    events per bin and their variances, the three defaults first."""
+    z = np.load(os.environ.get('SINGLE_IN', f'{G3}/mixture_vs_single.npz')); names = [str(s) for s in z['name']]; gen = np.array([str(s) for s in z['gen']]); inside = z['inside'] & ~np.char.startswith(names, 'default_')
+    pts = {g: np.flatnonzero((gen == g) & inside)[:NPT] for g in LS}; assert all(len(k) == NPT for k in pts.values())
+    off = np.r_[0, np.cumsum(z['NE'])]; et = np.r_[z['thr_lo'], z['thr_hi'][-1]]; assert np.allclose(z['thr_lo'][1:], z['thr_hi'][:-1]); D = {}
+    for m in ('single', 'mix'): Y, V = merge(z[m + '_y'][:, :off[1]].astype(float), z[m + '_v'][:, :off[1]].astype(float), et, TBINS); D[m + '_y'], D[m + '_v'] = (np.c_[A, z[f'{m}_{k}'][:, off[1]:]] for A, k in ((Y, 'y'), (V, 'v')))
+    n = len(TBINS) - 1; off = off - off[1] + n; off[0] = 0
+    sets = ((slice(0, n), TBINS, np.diff(TBINS), 'Thrust', r'$\tau=1-T$'), (slice(off[1], off[2]), np.arange(5) - .5, .01, 'Baryon count', r'$n_{\rm b}$'),
+            (slice(off[2], off[3]), np.linspace(0, 1, 11), .01, 'Mass ratio', r'$\rho_L/\rho_H$'))
+    fig = plt.figure(figsize=(F.TW, 4.45)); gs = GridSpec(2, 3, figure=fig, height_ratios=[1.32, 1], width_ratios=[1.6, .85, 1.05], left=.098, right=.99, top=.885, bottom=.093, hspace=.075, wspace=.3)
+    top, low = [], []
+    for c, (s, e, w, t, xl) in enumerate(sets):
+        a = fig.add_subplot(gs[0, c]); sub = gs[1, c].subgridspec(3, 1, hspace=.08); x = (e[1:] + e[:-1])/2; d = np.diff(e); top.append(a); low.append([])
+        for r, g in enumerate(('sherpa', 'herwig', 'pythia')):
+            i = names.index('default_' + g); one, v1, mix, vm = (D[k][i][s] for k in ('single_y', 'single_v', 'mix_y', 'mix_v'))
+            k = pts[g]; R = D['mix_y'][k][:, s]/D['single_y'][k][:, s]; q = mix/one; dq = q*np.sqrt(v1/one**2 + vm/mix**2); b = fig.add_subplot(sub[r], sharex=a); low[c].append(b)
+            a.stairs(one/w, e, baseline=None, color=F.BASE, lw=.5, alpha=.55, zorder=2); a.hlines(one/w, e[:-1], e[1:], color=F.BASE_DARK, lw=1.15, ls=LS[g], zorder=3)      # faint risers, the line style on the bins
+            a.plot(x + (r - 1)*.25*d*(d > .04), mix/w, 'o', ms=3.3, color=F.METHOD, mec='white', mew=.5, zorder=4)      # side by side where the bin is wide enough
+            b.stairs(R.max(0), e, baseline=R.min(0), fill=True, color=F.METHOD, alpha=F.BAND_ALPHA, lw=0, zorder=1)
+            b.axhline(1, color=F.BASE_DARK, lw=.6, zorder=2); b.errorbar(x, q, yerr=dq, fmt='o', ms=3.3, color=F.METHOD, mec='white', mew=.4, elinewidth=.9, zorder=4)
+            b.set_ylim(*RLIM); b.set_yticks([.9, 1, 1.1], ['0.9', '1', '1.1']); F.trim(b); assert q.min() > RLIM[0] and q.max() < RLIM[1] and R.min() > RLIM[0] and R.max() < RLIM[1]
+            if c: b.tick_params(labelleft=False)
+            else: b.text(.05, 1.03, NAME[g], transform=b.transAxes, ha='left', va='top')
+            if r < 2: b.spines['bottom'].set_visible(False); b.tick_params(bottom=False, labelbottom=False)
+            print(t, g, len(k), 'points; default ratios %s +- %s | lowest %s highest %s' % (q.round(3).tolist(), dq.round(3).tolist(), R.min(0).round(3).tolist(), R.max(0).round(3).tolist()))
+        k = np.concatenate(list(pts.values())); R = np.abs(D['mix_y'][k][:, s]/D['single_y'][k][:, s] - 1); print('SUMMARY', t, len(k), 'points: median %.4f, 95%% within %.4f, largest %.4f, beyond 5%% %d of %d' % (np.median(R), np.quantile(R, .95), R.max(), (R > .05).sum(), R.size))
+        F.trim(a); F.title(a, t); a.tick_params(labelbottom=False); low[c][2].set_xlabel(xl, labelpad=1.5)
+    a, b, m = top
+    a.set_yscale('log'); a.set_ylim(1e-2, 40); a.set_yticks([.01, .1, 1, 10], ['0.01', '0.1', '1', '10']); a.yaxis.set_minor_locator(NullLocator()); a.set_ylabel(r'$(1/\sigma)\,d\sigma/d\tau$')
+    a.set_xlim(0, .5); tau_ticks(low[0][2], True); b.set_ylim(0, 50); b.set_yticks([0, 20, 40]); b.set_xlim(-.5, 3.5); low[1][2].set_xticks(range(4), ['0', '2', '4', r'$\ge6$'])
+    m.set_ylim(0, 15); m.set_yticks([0, 5, 10, 15]); m.set_xlim(0, 1); low[2][2].set_xticks([0, .5, 1], ['0', '0.5', '1'])
+    for v in (b, m): v.set_ylabel(r'events per bin [\%]')
+    low[0][1].set_ylabel('mixture / separate model'); fig.align_ylabels([a, low[0][1]])
+    a.legend([Line2D([], [], color=F.BASE_DARK, lw=1.1, ls=LS[g]) for g in LS], [NAME[g] for g in LS], loc='upper right', handlelength=2.1)
+    fig.legend([Line2D([], [], color=F.METHOD, marker='o', ls='', ms=3.8), Line2D([], [], color=F.BASE_DARK, lw=1.1), Patch(color=F.METHOD, alpha=F.BAND_ALPHA, lw=0)],
+               ['One mixture', 'Three separate models', 'Other parameter points'], loc='upper center', bbox_to_anchor=(.545, 1), ncol=3, handlelength=1.4, columnspacing=1.8)
+    out(fig, 'r8_generators')
 
 
 def corr():
@@ -213,7 +268,7 @@ def bands():
 
 
 def window():
-    """Fig. 11: the prediction over DELPHI in the twelve bins from 0.05 to 0.30, before and after."""
+    """Fig. 12: the prediction over DELPHI in the twelve bins from 0.05 to 0.30, before and after."""
     z, V = np.load(NPZ), json.load(open(VARS)); F.linear_inputs((NPZ, z), (VARS, V)); gs = V['generators']
     cat = lambda k: np.r_[z[k + '_low'], z[k]]; lo, hi, y, err = cat('lo'), cat('hi'), cat('data'), cat('err')
     m = (lo >= .05 - 1e-12) & (hi <= .3 + 1e-12); e = np.r_[lo[m], hi[m][-1]]; assert m.sum() == 12
@@ -257,7 +312,7 @@ def obs():
     out(fig, 'r8_obs_lin')
 
 
-ALL = dict(kscan=kscan, envelope=envelope, corr=corr, before_after=before_after, bands=bands, window=window, obs=obs)
+ALL = dict(kscan=kscan, envelope=envelope, generators=generators, corr=corr, before_after=before_after, bands=bands, window=window, obs=obs)
 if __name__ == '__main__':
     todo = sys.argv[1:] or list(ALL); F.style(); os.makedirs(F.OUT, exist_ok=True)
     for k in todo: ALL[k]()

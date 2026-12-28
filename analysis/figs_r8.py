@@ -3,9 +3,9 @@
 
     python figs_r8.py coverage window obs   # replot existing result files
 
-Current manuscript mapping: map (Fig. 3), coverage (4), kscan (5), cost (6) and
-toy (10, App. A.5.1). The paper's Figs. 7 to 9 and 11 to 14 are the three-generator
-versions that figs_g3.py draws with these renderers (docs/REPRODUCE.md, Three
+Figures of the paper: map (Fig. 3), coverage (5), cost (7) and toy (14, App. A.4).
+figs_paper.py draws Figs. 4, 6 and 8 to 13, and figs_g3.py the three-generator Figs. 5
+and 15 with these renderers (docs/REPRODUCE.md, Three
 generators). aleph, bands and obs here, rate_matching_outputs.py,
 plot_before_after_distributions.py and plot_envelope.py draw the two-generator
 versions of the same figures.
@@ -448,7 +448,7 @@ def cost():
     for s in ('top', 'right', 'left'):
         ax.spines[s].set_visible(False)
     ax.tick_params(which='both', top=False)
-    ax.set_xlabel('Time per point [s]')
+    ax.set_xlabel('Time per point after training [s]')
     from matplotlib.lines import Line2D
     # Above the axes, clear of the vertical line marking the remaining fit work.
     fig.legend(handles=[Line2D([0], [0], marker='o', lw=0, ms=5, color=REF, label='CPU (4 threads)'),

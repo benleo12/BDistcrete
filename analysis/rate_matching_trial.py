@@ -180,7 +180,7 @@ def draw_plots(out, d, lo, hi, data, err, cb, summary):
                loc='lower center', bbox_to_anchor=(.55, .015), ncol=3)
     save_plot(fig, out, 'window_comparison')
 
-    # Same fraction and final-state definition as the current paper's Fig. 9.
+    # Same fraction and final-state definition as the paper's Fig. 11.
     fig, axes = plt.subplots(1, 2, figsize=(F.TW, 2.95), sharex=True, sharey=True)
     fig.subplots_adjust(left=.17, right=.97, bottom=.30, top=.88, wspace=.13)
     for ax, phase, title in zip(axes, ('before', 'after'), ('(a) Shape only', '(b) Shape + rate')):

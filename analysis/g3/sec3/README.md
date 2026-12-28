@@ -1,7 +1,7 @@
 # Sec. 3 and the appendices at three generators
 
 Since December 2026 the paper's mixture is the one of Sherpa, Herwig and Pythia everywhere: the
-mixture rows of Tables 2, 3 and 7, Stage P (Pythia alone) next to Stages D and E, Figs. 4 and 6,
+mixture rows of Tables 2 and 3, Stage P (Pythia alone) next to Stages D and E, Figs. 5 and 7,
 and every mixture number of Sec. 3 and the appendices. This folder holds the code of the runs that
 made those numbers, as it ran on the Symmetry cluster at Perimeter on December 10 to 13, 2026, in
 `/mnt/beegfs/bassi/reweighting/lmx_runs/g3sec3` (`$S` below). The networks are the paper's
@@ -17,12 +17,12 @@ Table 2's convention (runs k1..k4); `indep/results.json` stays as the record of 
 
 | here | on the cluster | what |
 |---|---|---|
-| `dctr/` | `$S/dctr` | conventional DCTR and late fusion on the mixture, DCTR on Stage P, the reference-size test, the cost (Sec. 3.7, Fig. 6) |
-| `nconv3/` | `$S/nconv3` | the learning band against the number of members (Sec. 3.5, App. wifi, Table 8) |
-| `indep/` | `$S/indep` | 24 new Pythia points, so that the independent-point test of Sec. 3.4 covers all three generators (all five runs; superseded by `indepall`, which reuses its points and scoring) |
-| `indepall/` | `$S/indepall` | independent points for every row of Table 1 (Stages A to E, P and the mixture), each scored with its own networks in Table 2's convention, the column of independent points of Table 2, Sec. 3.4 and Fig. 3 (Dec 19 to 23; own README) |
+| `dctr/` | `$S/dctr` | conventional DCTR and late fusion on the mixture, DCTR on Stage P, the reference-size test, the cost (Sec. 3.5, Fig. 7) |
+| `nconv3/` | `$S/nconv3` | the learning band against the number of members (Sec. 3.3, App. A.3) |
+| `indep/` | `$S/indep` | 24 new Pythia points, so that the independent-point test of Sec. 3.2 covers all three generators (all five runs; superseded by `indepall`, which reuses its points and scoring) |
+| `indepall/` | `$S/indepall` | independent points for every row of Table 1 (Stages A to E, P and the mixture), each scored with its own networks in Table 2's convention, the column of independent points of Table 2, Sec. 3.2 and Fig. 3 (Dec 19 to 23; own README) |
 | `misc/` | `$S/misc` | the other rows and sentences: Tables 2 and 3 for Stage P and the mixture, responses, truncation, the particle cap |
-| `build/` | `$S/build` | the numbers and Figs. 4 and 6 from the four `results.json` (Fig. 3: `indepall/scripts/fig3.sbatch`) |
+| `build/` | `$S/build` | the numbers and Figs. 5 and 7 from the four `results.json` (Fig. 3: `indepall/scripts/fig3.sbatch`) |
 | `MAPCACHE.md` | `$S/MAPCACHE.md` | the cache of staged training data that let preempted trainings restart in a minute |
 
 ## dctr
@@ -51,7 +51,7 @@ The last line is the reference-size test: DCTR on Stage P with the mixture's 159
 per training run instead of 12,000. Each job trains, exports and scores on the standard and the
 strict test. `jobs/submit_next.sh` submitted these from a queue file while fewer than six were
 waiting; `JOBS.tsv` records every submission. The cost: `jobs/g3cost.sbatch` runs
-`code/bench_cost_g3.py` on one H200 (the GPU points of Fig. 6, and the time per training step and
+`code/bench_cost_g3.py` on one H200 (the GPU points of Fig. 7, and the time per training step and
 per closure check), and `jobs/bench_cpu.sbatch` on one CPU process with four threads (the CPU
 points); both write `bench/bench_final_{cuda_12,cpu_4}_lin.json`. Then `jobs/summarize.sbatch`
 (`code/summarize.py`, a second of numpy) writes `results.json`.
@@ -81,7 +81,7 @@ sbatch --export=ALL,SPECS=specs/wave2b.jsonl,OUTD=out/an code/analyze.sbatch
 `indep/`, `code/joint.sh` (`code/wifi_joint_cov.py`, `code/joint_app.py`) checks the joint
 covariance of numerator and denominator, and `code/collect3.py` writes `results.json`. The
 `code/diag_*.py` scripts look for the cause of the one Pythia event behind the mean loss of
-Table 8, which is why the table quotes the median over points.
+App. A.3, which is why the paper quotes the median over points.
 
 ## indep
 
@@ -117,5 +117,5 @@ INDIR=$T/rate_shape ENV_DIR=$T OUTDIR=/tmp/g3 THREE_TAG=G3X9s0 ENV_TAG=G3X9s0 \
 writes `/tmp/g3/numbers_g3.tex`, the paper's file of that name (it needs only numpy and takes about a
 second). It refuses an input it does not find, a value that two parts give differently, and any
 macro of the text it did not write. `build/build.sbatch` runs the same on the cluster and then
-`figs_g3.py coverage`, Fig. 4; `build/costfig.sbatch` runs `figs_r8.py cost` on the two benchmark
-files, Fig. 6. Both take the analysis folder as `AN`.
+`figs_g3.py coverage`, Fig. 5; `build/costfig.sbatch` runs `figs_r8.py cost` on the two benchmark
+files, Fig. 7. Both take the analysis folder as `AN`.

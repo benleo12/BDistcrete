@@ -30,32 +30,29 @@ generators, and to any probabilistic mixture of them.
   prediction are covariances over the same events (Eq. (2.6)).
 - **Mixture of G generators** (Sec. 2.3). q = Σ_g ξ_g q_g(θ_g) with ξ_g ≥ 0 and Σ_g ξ_g = 1
   (Eq. (2.9)). The generators share a(Φ) and each has its own parameter network b_g. Each
-  generator's weights are normalized over the reference events before mixing (Eq. (2.11)), so
-  every average over all events is exactly linear in the fractions. For two generators,
-  q = (1 − ξ) q_S + ξ q_H (Eq. (2.12)).
-- **Learning band** (Sec. 2.5). The covariance C of a coefficient fit of the members' products on
+  generator's weights are normalized over the reference events before mixing (Eq. (2.12)), so
+  every average over all events is exactly linear in the fractions. For the paper's three
+  generators q = ξ_S q_S + ξ_H q_H + ξ_P q_P (Eq. (2.13)).
+- **Learning band** (Sec. 2.4). The covariance C of a coefficient fit of the members' products on
   reserved events (the w_i f_i ensembles of Benevedes and Thaler, arXiv:2506.00113), propagated
   around the ensemble average, which stays the prediction.
 - **Generator band** (Sec. 4). The standard deviation of a prediction under an explicit prior:
   each parameter uniform over its range, the fractions from a Dirichlet prior with total
   concentration two. The paper samples the prior directly. Linear propagation (Eqs. (4.4) to
-  (4.6), (A.8)) is checked against the samples in App. C.1 and used for the learning band.
+  (4.7)) is checked against the samples in Sec. 4.3 and used for the learning band.
 - **Application** (Sec. 5). Maximum-entropy weights impose fourteen moments of an NNLL+NLO thrust
   calculation in the window 0.05 ≤ τ < 1/3 on each generator, and a second step matches the
   calculated fraction of events in the window. The generator, theory, learning and statistical
-  components are combined in quadrature (Eq. (5.8), Table 4). No band needs a new generator run or
+  components are combined in quadrature (Eq. (5.7), Fig. 13). No band needs a new generator run or
   a new pass of the event network.
 
-Sec. 2 builds the method for any G. Sec. 3 tests the weights against independent generator runs
-with Sherpa and Herwig alone and in their seventeen-parameter mixture, and compares them with
-conventional DCTR. From Sec. 4 on, Pythia is added: Sec. 4 (priors and propagation), Sec. 5 (the
-thrust application), Apps. B and C and the conclusions use the twenty-six-parameter mixture of
-Sherpa, Herwig and Pythia. App. A gives the samples, final states, observables, network and
-training, the expansion of the log density ratio with a Gaussian toy, and the properties of
-generator mixtures (the arithmetic mixture, the prior on the fractions). App. B gives the thrust
-calculation and the propagation with the rate and shape constraints; App. C the propagation
-checks, the checks of rate matching, the details of the thrust comparison and the budget of seven
-integrated observables.
+Sec. 2 builds the method for any G. Sec. 3 tests the weights against independent generator runs,
+compares the twenty-six-parameter mixture of Sherpa, Herwig and Pythia with models trained on one
+generator each (Fig. 4), and compares the network with conventional DCTR. Sec. 4 gives the priors and
+the propagation, Sec. 5 the thrust application. App. A gives the samples, final states, observables,
+networks and the Gaussian toy, App. B the thrust calculation and the response of the matched
+prediction. The two-generator, seventeen-parameter mixture of earlier versions is no longer in the
+paper; where this file quotes it, it says so.
 
 **There is no α_s fit in the paper.** α_s(M_Z) = 0.1137 (`\CalcAlphas`, g3) and α_0 = 0.524
 (`\CalcAlphaZero`, g3) are fixed inputs of the calculation and are not varied. They are the fit
@@ -64,7 +61,7 @@ Eq. (43)), which `output/calc_point.json` holds. Refitting both to DELPHI betwee
 with the paper's calculation gives 0.1145 and 0.507 (`\CalcRefitAlphas`, `\CalcRefitAlphaZero`,
 g3), quoted as a check only. Their fitted uncertainties are not in the bands. The generator
 defaults were tuned to LEP data, so the comparison with DELPHI is not a blind test of the
-generators (App. C.3).
+generators.
 
 **Every number of the paper is at calibration constant 1.** The paper has no calibration constant
 κ: the weight is e^f, normalized over the reference events. The training code still fits a
@@ -82,13 +79,13 @@ density ratio (Eq. (2.4)), and the weight is e^f normalized to sum to one over t
 events. This is DCTR (Andreassen and Nachman, 2019). The paper uses its classifier with its
 training objective unchanged and does not claim a new estimator.
 
-**Factorized network** (`CondPFN` in `r2_ladder.py`, Sec. 3.1, App. A.4). f(Φ, θ) = Σ_k a_k(Φ) b_k(θ).
+**Factorized network** (`CondPFN` in `r2_ladder.py`, Sec. 3.1, App. A.3). f(Φ, θ) = Σ_k a_k(Φ) b_k(θ).
 - a(Φ) is a particle flow network: a per-particle map (100, 100, 256), a sum over particles divided
   by a constant fixed on the first 4096 reference events, and an event map of three hidden layers
   of 100 nodes with K outputs. b(θ) has three hidden layers of 100 nodes with K outputs.
 - Every hidden node applies SiLU, x/(1 + e^-x), so the weights and their derivatives in θ are
   smooth. The derivatives are ⟨a(Φ), ∂b/∂θ_p⟩, inner products with the stored a(Φ).
-- Inputs (App. A.4): at most the 100 most energetic particles, neutrinos excluded and the ISR
+- Inputs (App. A.3): at most the 100 most energetic particles, neutrinos excluded and the ISR
   photons kept, each with cos ϑ, φ, log(E/E_vis) and log sin²ϑ about an iterative thrust axis, plus
   log10 m, the baryon number and a particle-antiparticle tag where hadronization parameters vary.
   The cut to 100 particles affects at most 0.046 percent of events (`\TruncMaxPercent`).
@@ -97,7 +94,7 @@ training objective unchanged and does not claim a new estimator.
   train 324000 Adam steps (`docs/REPRODUCE.md`), with a cosine step size from 10^-3 to 10^-5
   (`eta_min=LR/100` in `r2_ladder.py`); the three-generator mixture trains 648000
   (`docs/REPRODUCE.md`, Three generators) and the wide scan 1.8 × 10^4 (typed).
-- Selection (App. A.4): the saved network whose mean closure width on the selection events, 4 × 10^4
+- Selection (App. A.3): the saved network whose mean closure width on the selection events, 4 × 10^4
   of each original held-out run (typed), is closest to one, with the width divided by B − 1, at
   T = 1 and since December 2026 on the photon-free observables (`analysis/resel`). The paper
   states that selecting with the expected no-difference width instead leaves the mixture's choice
@@ -110,17 +107,16 @@ training objective unchanged and does not claim a new estimator.
   so pass `K=48 STEPS=324000`. `g3/scripts/train_p.sbatch` sets the same recipe for the
   three-generator mixture.
 
-**Mixture heads** (Sec. 2.3, App. A.6). The code's mixture networks are `GeoMixturePFN`
+**Mixture heads** (Sec. 2.3). The code's mixture networks are `GeoMixturePFN`
 (`LADDER_HEAD_KIND=geometric`, two generators, trained by `stage_mixture.py`) and `Geo3MixturePFN`
 (`LADDER_HEAD_KIND=geometric3`, three generators, in the copy `g3/scripts/r2_ladder.py`). They
 share a(Φ) and give each generator its own parameter network.
 - At an interior fraction the head is the network's geometric interpolation of the log ratios,
   (1 − ξ) ℓ_S + ξ ℓ_H. **The paper does not use it.** It evaluates each head only at its corners,
   where it is exactly one generator's log ratio, normalizes each generator's weights over the
-  reference events, and mixes the predictions linearly, as in Eq. (2.11). The scripts take this as
+  reference events, and mixes the predictions linearly, as in Eq. (2.12). The scripts take this as
   `MIX=linear` and write outputs ending in `_lin`; `gentune.mixture` does it in the release, and
-  `head.weights` warns at an interior fraction (`GeometricFractionWarning`). App. A.6.1 gives the
-  reasons for the arithmetic mixture.
+  `head.weights` warns at an interior fraction (`GeometricFractionWarning`).
 - No generator produces an interior fraction, so the mixtures train on pure runs only
   (`LADDER_TARGET_PURE=1`): 352 Sherpa and 368 Herwig runs, 720 in all, and with the 360 Pythia runs
   1080 (App. A.1, typed). `LADDER_MIX_SPLIT` and `LADDER_MIX_SPLIT3` set the parameter blocks.
@@ -129,7 +125,7 @@ share a(Φ) and give each generator its own parameter network.
 - `MixturePFN` (`LADDER_HEAD_KIND=mixture`) is the additive head log[(1 − ξ)e^{ℓ_S} + ξe^{ℓ_H}] of an
   earlier draft.
 
-**Reference sample** (Sec. 2.4). The reference is the union of all training runs with equal
+**Reference sample** (Sec. 2.3). The reference is the union of all training runs with equal
 weight, which bounds the weight by the number of runs M at every training point. Stages A to E
 pool 12 000 events of every training run, and the mixtures 1597, 1 149 840 events for two
 generators and 1 724 760 for three (App. A.1, typed). Over the wide coupling scan the mean closure
@@ -138,7 +134,7 @@ of the 7 runs nearest each target (`\WideSingleMean`, `\WidePoolMean`, `\WideLoc
 run gives 2.13 at α_s^sh = 0.083 (`\WideSingleWorst`), where its effective number of events is 182
 of 63 000 (`\WideSingleESS`, `\WideRefEvents`, review). With the calculation imposed at the default
 tunes, the largest weight is 18, 10 and 3.9 times the mean for Sherpa, Herwig and Pythia alone and
-6 for the mixture at equal fractions (`\RateMaxWeight{Sherpa,Herwig,Pythia,Mid}`, g3, App. C.2).
+6 for the mixture at equal fractions (`\RateMaxWeight{Sherpa,Herwig,Pythia,Mid}`, g3, not quoted).
 
 **The DCTR network** (`cat` in the code) is trained through `symmetry/train_p2.sbatch` with `cat` as
 the network in `SPECS` (`STAGE:NET:SEED`), by `r2_ladder.py`, and by `stage_mixture.py` for the
@@ -146,14 +142,14 @@ mixture, on the same runs, members, reference, selection and closure test as the
 network.
 - `ConcatPFN` appends θ to every particle and uses the same layer sizes, with one output
   (`LADDER_HEAD_KIND=concat`).
-- `ConcatGeoMixture` is the mixture of Sec. 3.7: one network sees each generator's own parameters,
+- `ConcatGeoMixture` is the mixture of Sec. 3.5: one network sees each generator's own parameters,
   zero-padded, with a one-hot generator label (`LADDER_HEAD_KIND=concat_geometric`).
-- Late fusion (Sec. 3.7, Fig. 6) appends θ after the sum over particles: `LatePFN` in
+- Late fusion (Sec. 3.5, Fig. 7) appends θ after the sum over particles: `LatePFN` in
   `concat_baseline.py`, which `bench_cost_final.py` times, and `LateGeoMixture`
   (`concat_late_geometric`) in `resel/code/r2_ladder.py`, added for the runs of `lmx_runs/arch`,
   whose scripts are not in the repository.
 
-**The expansion of the log density ratio** (Sec. 2.2, App. A.5). Expanded about a point, the log
+**The expansion of the log density ratio** (Sec. 2.2). Expanded about a point, the log
 ratio is a sum of products of a function of the event and a function of θ. With the offset of the
 pooled reference there are at most K₂ = 1 + d + d(d+1)/2 functions of the event through second
 order (Eq. (2.8)): 45 for eight parameters and at most 90 for the two-generator mixture (typed).
@@ -163,15 +159,15 @@ The first d + 1, the offset and the scores, should carry most of the accuracy.
   d = 1, 2, 3 and 8, keep their closure width within 0.02 (`\SvdRankA`, `\SvdRankB`, `\SvdRankC`,
   `\SvdRankSherpa`; 0.02 typed), with 4 × 10^4 comparison events (`symmetry/rerun/specs/svd.txt`,
   `LADDER_TRUNCATE=1`).
-- For the factorized network the expansion says how large K must be, which is the scan of Fig. 5:
+- For the factorized network the expansion says how large K must be, which is the scan of Fig. 6:
   the width falls steeply up to K = d + 1, and for Stage D it flattens near K = 12 (typed).
-- The Gaussian toy (App. A.5.1, Fig. 10, `toy_final.py`) has an exact log ratio with two terms. At
+- The Gaussian toy (App. A.4, Fig. 14, `toy_final.py`) has an exact log ratio with two terms. At
   K = 48 its closure width is 1.006 ± 0.006 (`\ToyWidthMean`, `\ToyWidthSd`) against 17.7 for
   uniform weights (`\ToyUniform`); at K = 1 it is 1.74 (`\ToyWidthKOne`), and from K = 2 to 48
   0.99 to 1.02 (`\ToyWidthScanMin`, `\ToyWidthScanMax`).
 
-**What the factorized form gives** (Sec. 3.7).
-- **Cost** (Fig. 6, `bench_cost_final.py`). For both generators of the two-generator mixture and
+**What the factorized form gives** (Sec. 3.5).
+- **Cost** (Fig. 7, `bench_cost_final.py`). For both generators of the two-generator mixture and
   all its reference events, the log ratios at one point take 0.064 s with the factorized network
   and 7 minutes with the DCTR network on one CPU process with four threads (`\CostWFacCpu`,
   `\CostWCatCpuMin`), a factor of about 6 × 10^3 (`\CostSpeedupCpu`, review). On one H200 the DCTR
@@ -197,7 +193,7 @@ In short: the estimator is DCTR's. What the paper adds is the lower cost of the 
 after training, the derivatives in closed form, and the mixture of any number of generators with
 a prior on the fractions. Each training step costs about the same as for DCTR.
 
-## The closure test (Sec. 3.2) and Tables 2 and 3
+## The closure test (Sec. 3.1) and Tables 2 and 3
 
 For each observable and held-out point, the reweighted reference and an independent generator run
 are histogrammed over the same binned range, both normalized, and each bin's difference z_b is
@@ -216,7 +212,7 @@ five-bin baryon count (typed).
 - **Division by B.** The scorer (`width_of` in `r2_ladder.py`) divides by B − 1.
   `stats/make_farm_freshB.py` multiplies every stored width by sqrt((B − 1)/B), observable by
   observable, with B the result's `nbins_used`, and the macros are made from the rescaled files.
-  The `\Gauss*` macros keep B − 1 and are not quoted. Selection still uses B − 1 (App. A.4).
+  The `\Gauss*` macros keep B − 1 and are not quoted. Selection still uses B − 1 (App. A.3).
 - **Photon-free observables.** The observables leave out the ISR photons (App. A.2), which the
   network inputs keep. The nine factorized networks whose photon-free selection chose another
   checkpoint were scored again (`analysis/resel`).
@@ -249,7 +245,7 @@ count is reproduced least accurately (Table 3): 1.18, 1.26 and 1.23 for Stages D
 mixture (`\ObsDense{Sherpa,Herwig,Mix}NbStrict`). In the mixture the Sherpa points give 1.03 and the
 Herwig points 1.16 (`\MixSherpaPointsStrict`, `\MixHerwigPointsStrict`).
 
-Sec. 3.4 adds checks at points that played no part in selection. Twelve further Stage C runs give
+Sec. 3.2 adds checks at points that played no part in selection. Twelve further Stage C runs give
 0.84 to 1.06 for all observables but the baryon count and 1.17 for it, with 4 × 10^4 events per
 point (`\MapNonbMeanMin`, `\MapNonbMeanMax`, `\MapBaryonMean`, Fig. 3). Forty-eight independent
 mixture points, 24 per generator, give 1.21 against 1.13 at the held-out points, with 2 × 10^5
@@ -257,7 +253,7 @@ events per point (`\IndepMixFac`, `\IndepHeldMixFac`, review); the uniformly spr
 give 1.18 and the inner ones 1.02 (`\IndepSpreadMixFac`, `\IndepInnerMixFac`, review). The code of
 those 48 points (`lmx_runs/fresh`) is not in the repository.
 
-## The learning band (Secs. 2.5 and 3.5, App. A.4)
+## The learning band (Secs. 2.4 and 3.3, App. A.3)
 
 - **Basis.** A constant and the N² = 16 products f_ij = ⟨a_i(Φ), b_j(θ)⟩ of the event function of
   member i with the parameter function of member j for the generator of the run, so 17 coefficients
@@ -270,52 +266,49 @@ those 48 points (`lmx_runs/fresh`) is not in the repository.
   1080 runs.
 - **The fit is not the prediction.** The fitted combination reproduces the independent runs much
   worse than the ensemble average, closure widths 3.57 to 3.91 against 1.02 to 1.04 with 4 × 10^4
-  events per point (Table 8, `\WifiWidthFit*`, `\WifiWidthMean*`). The cause is the loss itself,
+  events per point (App. A.3, `\WifiWidthFit*`, `\WifiWidthMean*`). The cause is the loss itself,
   not the reference events of the other generator: pairing each run with reference events of its
   own generator still gives 2.6 to 2.9 (`\WifiOwnGenMin`, `\WifiOwnGenMax`, review). Fitted with the
   cross entropy, the coefficients close as well as the average but their covariance is far too
   small. The prediction is therefore the ensemble average, and the fit gives only C.
 - **Band.** With the calculation imposed, the derivative of each generator's prediction in the
-  coefficients includes the response of the shape fit and of the rate correction (Eqs. (B.13),
-  (B.14)), and the mixture's variance is Σ_gg' E_ξ[ξ_g ξ_g'] g_gᵀ C g_g' (Eq. (B.17)).
-- **Coverage** (Fig. 4, `wifi_coverage.py` through `oos/scripts/cov_oos.sbatch`). At the 48
+  coefficients includes the response of the shape fit and of the rate correction (Eq. (B.13)), and the mixture's variance is Σ_gg' E_ξ[ξ_g ξ_g'] g_gᵀ C g_g' (Eq. (B.15)).
+- **Coverage** (Fig. 5, `wifi_coverage.py` through `oos/scripts/cov_oos.sbatch`). At the 48
   held-out points, with all 3.2 × 10^5 fresh events of each, the reweighted means of five
   observables differ from the independent runs by 0.2 to 0.7 percent (`\CovErrMin`, `\CovErrMax`).
   The root mean square of the pulls is 1.6 to 2.7 without the band and 0.42 to 0.79 with it
   (`\CovZWithout*`, `\CovZWith*`). All pulls beyond two standard deviations are at Herwig points.
   With eight members it is 1.6 to 2.3 and 0.27 to 0.42 (`\CovEight*`).
-- **Number of members** (App. A.4). The thrust band is 0.35 percent of the mean for one member,
+- **Number of members** (App. A.3). The thrust band is 0.35 percent of the mean for one member,
   0.86 for four and 1.2 to 1.3 from eight to thirty-two, while the error of the ensemble average
   stays near 0.3 percent (`\BandThrustOne`, `\BandThrustFour`, `\BandThrustBig*`, `\LearnErrThrust`,
   review). At the 48 independent points the pulls with the band of four members have root mean
   squares 0.38 (Sherpa) and 1.11 (Herwig), and with eight 0.21 and 0.52 (`\CovFresh*`, review). The
   code of this study (`lmx_runs/nconv`) is not in the repository.
 - **Code.** `wifi_embed.py` (the basis, run at the end of `symmetry/train_mixgeo.sbatch`),
-  `wifi_fit.py` (Newton and the sandwich covariance), `wifi_diag.py` (Table 8), `wifi_coverage.py`,
+  `wifi_fit.py` (Newton and the sandwich covariance), `wifi_diag.py` (the closure of the fit), `wifi_coverage.py`,
   and for three generators `g3/app/wifi_{embed,fit,diag}_g3.py` (`g3/app/wifi.sbatch`).
   `release/models/MIX17_wifi.npz` is a copy of `output/wifi_MIXGEOV3S9_fit.npz`, and
   `release/models/MIX26_wifi.npz` of the cluster's `app/output/wifi_G3X9s0_fit.npz`.
 
-## The prior and the comparison with variations (Sec. 4, Apps. A.6 and C.1)
+## The prior and the comparison with variations (Sec. 4)
 
-- **Prior** (Sec. 4.1). Each generator parameter is uniform over its range (Tables 6 and 7). The
-  fractions follow a Dirichlet distribution with parameters 2ξ̄_g (Eq. (A.5)), with ξ̄_g = 1/3 for
+- **Prior** (Sec. 4.1). Each generator parameter is uniform over its range (Table 5). The
+  fractions follow a Dirichlet distribution with parameters 2ξ̄_g (Eq. (4.1)), with ξ̄_g = 1/3 for
   the three generators: two equally weighted generators then get ξ uniform on [0, 1], and splitting
-  a generator into identical copies leaves the predictions unchanged. Eq. (4.1) writes the uniform
-  priors in Gaussian coordinates. The code is `g3/app/g3lib.py` (`dirichlet`, `draws`) and
+  a generator into identical copies leaves the predictions unchanged. The code is `g3/app/g3lib.py` (`dirichlet`, `draws`) and
   `gentune.bands.lhs_nodes`, `gentune.mixture.share_moments` in the release.
-- **Linear propagation** (Sec. 4.3). Eq. (4.4) is the covariance of one generator's predictions and
-  Eq. (4.5) its average over any prior on the fractions; Eq. (4.6) is the two-generator case and
-  Eq. (A.8) the Dirichlet prior, with E[ξ_g ξ_g] = 5/27 and E[ξ_g ξ_h] = 2/27 at G = 3
+- **Linear propagation** (Sec. 4.2). Eq. (4.4) is the covariance of one generator's predictions,
+  Eq. (4.5) its average over any prior on the fractions and Eq. (4.7) that of the Dirichlet prior, with E[ξ_g ξ_g] = 5/27 and E[ξ_g ξ_h] = 2/27 at G = 3
   (`g3lib.py` docstring).
-- **Sampled variations** (Sec. 4.2, App. C.1). The generator band of Sec. 4 is the standard
-  deviation over 6000 draws on a Latin hypercube (`\EnvNdraw`, g3), and App. C.1 compares it with
+- **Sampled variations** (Sec. 4.3). The generator band of Sec. 4 is the standard
+  deviation over 6000 draws on a Latin hypercube (`\EnvNdraw`, g3), and Sec. 4.3 compares it with
   the linear covariance for the boxes `full`, `tune` (each range a third of its width around the
   default tunes, narrowed symmetrically where it would leave the box, the fractions keeping their
   prior), and each generator alone. A further 1000
   draws on the full box (`\EnvNref`, g3) differ from the first by up to 11 percent in standard
   deviation and 0.05 in correlation (`\EnvNoiseSd`, `\EnvNoiseCorr`, g3).
-- **Results** (App. C.1). Near the default tunes the linear bands agree with the sampled ones to
+- **Results** (Sec. 4.3). Near the default tunes the linear bands agree with the sampled ones to
   within 6 percent for the mixture (`\EnvTuneSd`, g3) and 6, 4 and 15 percent for Herwig, Pythia
   and Sherpa alone (`\EnvHerwigSd`, `\EnvPythiaSd`, `\EnvSherpaSd`, g3), and the correlations to
   within 0.04 (`\EnvTuneCorr`, g3). Over the full box the linear bands range from 7 percent too wide
@@ -326,23 +319,23 @@ those 48 points (`lmx_runs/fresh`) is not in the repository.
   `\EnvLearnFull`, g3). Linearizing the Gaussian coordinates instead would widen the combined
   bands by 29 to 40 percent (`\EnvZMin`, `\EnvZMax`, g3).
 - **Code.** `g3/app/envelope_g.py` (`g3/app/chain_env.sbatch`, one box per job, seed 11) writes
-  `envelope_test_G3X9s0_<box>_lin.{json,npz}`, and `figs_g3.py envelope` draws Figs. 12 and 13.
+  `envelope_test_G3X9s0_<box>_lin.{json,npz}`, and `figs_g3.py envelope` draws Figs. 8 and 9.
   `envelope_test.py` and `plot_envelope.py` are the two-generator version, with 2000 draws, which
   the paper no longer shows.
 
 ## The maximum-entropy weights and the bands (Sec. 5, App. B)
 
 - **Maximum-entropy weight** (Sec. 5.1). p = q e^{λ·m}/Z (Eq. (5.2)) solves the penalized problem
-  of Eq. (5.4). The multipliers minimize the convex function of Eq. (B.11), whose penalty carries
+  of Eq. (5.3). The multipliers minimize the convex function of Eq. (B.10), whose penalty carries
   P_0² Σ_c with P_0 the generator's window fraction before the fit, by Newton's method.
   `gentune.maxent.impose` does this in numpy and reproduces `Model.tilt_on` of `directlib.py` to
   float64 rounding (its docstring); `gentune.mixture.impose` applies it to each generator alone.
 - **Constraints** (Sec. 5.2). Fourteen functions h_ab = (τ^a ln^b τ − c_ab) I_W(Φ) with
-  1 ≤ a + b ≤ 4 (Eq. (5.5)) in the window W: 0.05 ≤ τ < 1/3. With five to twenty-seven moments
+  1 ≤ a + b ≤ 4 (Eq. (5.4)) in the window W: 0.05 ≤ τ < 1/3. With five to twenty-seven moments
   instead, the window bins change by at most 0.3 percent (`\MomSetChangeMax`, g3).
 - **Rate matching** (Sec. 5.2). The calculation also gives the fraction of all events in the window
-  (Eq. (5.6)), about 45 percent at the nominal input (`\RateWindowFraction` = 44.86, g3). After the
-  moment fit the weights inside and outside the window are rescaled to that fraction (Eq. (5.7);
+  (Eq. (5.5)), about 45 percent at the nominal input (`\RateWindowFraction` = 44.86, g3). After the
+  moment fit the weights inside and outside the window are rescaled to that fraction (Eq. (5.6);
   `gentune.maxent.match_rate`), which keeps the conditional shapes on both sides. Both steps run on
   each generator before mixing. Each theory variation changes the moments and the rate together.
   The targets are `deposit/targets_thrust_rate_shape.npz`, written by
@@ -359,15 +352,15 @@ those 48 points (`lmx_runs/fresh`) is not in the repository.
   variations of the dispersive model (the Milan factor up and down by twenty percent, and dropping
   the subtraction term of order α_s³), and Σ_c of Eq. (B.9) with ε = 2 × 10^-3 (typed;
   `FLOOR_REL` in `gentune/maxent.py`). `calc_bins.py` bins the calculation in the ALEPH and DELPHI
-  bins (Fig. 11), and `calc_vs_delphi.py` compares it with the data.
-- **The four components** (Table 4). Generator: the standard deviation over 2000 points of a
+  bins (Fig. 15), and `calc_vs_delphi.py` compares it with the data.
+- **The four components** (Sec. 5.2, Fig. 13). Generator: the standard deviation over 2000 points of a
   Latin hypercube over the full priors, seed 11, with both matching steps repeated at each point
   (`\TbNodes`, g3). Theory: at the default tunes, each variation imposed on each generator, the
-  signed displacements combined with Eq. (B.15), and the variance averaged over the prior on the
+  signed displacements combined with Eq. (B.14), and the variance averaged over the prior on the
   fractions on a grid of the triangle (`gentune.bands.theory_band_mix`). Learning: linear, at the
-  default tunes, averaged over the fractions (Eq. (B.17)). Statistical: at the default tunes and
-  equal fractions, from the influence of each reference event (Eq. (B.19)). The combined band adds
-  the four in quadrature (Eq. (5.8)).
+  default tunes, averaged over the fractions (Eq. (B.15)). Statistical: at the default tunes and
+  equal fractions, from the influence of each reference event (Eq. (B.17)). The combined band adds
+  the four in quadrature (Eq. (5.7)).
 - **Code.** At three generators, `g3/app/rate_shape_g.py` (`g3/app/chain_rate.sbatch`) computes
   the predictions and the four components, `g3/app/rate_shape_outputs_g.py` writes the result files
   and the `\Rate*` macros, and `g3/app/review_g.py` the `\Mom*` checks. Their two-generator
@@ -390,7 +383,7 @@ those 48 points (`lmx_runs/fresh`) is not in the repository.
   0.30 lies 5.3 percent below, 1.5 combined standard deviations (`\RateLastInternalDeficit`,
   `\RateLastInternalPull`), as the calculation, 1 to 6 percent below DELPHI between τ = 0.2 and 0.3
   (`\TbCalcBelowTopMin`, `\TbCalcBelowTopMax`).
-- **Means** (Sec. 5.3, App. C.4, all g3). The mean of 1 − T in OPAL's final state is 0.06611
+- **Means** (Sec. 5.3, all g3). The mean of 1 − T in OPAL's final state is 0.06611
   +0.00134 −0.00383 (`\RateThrust`, `\RateThrustUp`, `\RateThrustDown`) against 0.0667 ± 0.0007
   (typed). The charged multiplicity is 18.17 with a generator band of 0.56 (`\RateNch`,
   `\RateNchGen`) against L3's 18.6 ± 0.1 (typed), 0.79 combined standard deviations apart
@@ -399,9 +392,9 @@ those 48 points (`lmx_runs/fresh`) is not in the repository.
   fixed thrust stays a generator prediction. The window fraction has a theory band of +4 and −7.2
   percent (`\RateTheoryRateUp`, `\RateTheoryRateDown`) and no other component.
 
-## Three generators (Secs. 4 and 5, Apps. A.1, B and C)
+## Three generators (Secs. 3 to 5, Apps. A and B)
 
-- **Pythia** (App. A.1, Table 6). Stage P is Pythia 8.317 with its pT-ordered shower and Lund
+- **Pythia** (App. A.1, Table 5). Stage P is Pythia 8.317 with its pT-ordered shower and Lund
   strings, eight parameters around the Monash 2013 tune, 360 training points and 24 held-out
   points from an independent design (typed). The design is `g3/designs/stageP_design.csv`, run ids
   40000 to 40359 and 40400 to 40423 (`docs/REPRODUCE.md`). The seven built-in e+e- tunes, run with
@@ -411,7 +404,7 @@ those 48 points (`lmx_runs/fresh`) is not in the repository.
   network for Pythia; 1080 pure training runs; 1597 reference events per run, 1 724 760 in all
   (typed). Three trainings, `G3X9s0`, `G3X9s1` and `G3X9s2` (`g3/scripts/train_p.sbatch` with
   `MODE=g3`, `STEPS=648000`, `REF_TOTAL=1725000`), export `MIXG3X9s<k>_*`.
-- **Closure** (Sec. 4). At the 72 held-out points, with fresh events and widths divided by B, the
+- **Closure** (Sec. 3.2). At the 72 held-out points, with fresh events and widths divided by B, the
   three trainings give 1.120 ± 0.020 against 11.5 for uniform weights (`\AccThreeMixFacStrict`,
   `\AccThreeMixFacStrictSd`, `\AccThreeMixUniStrict`, g3); 1.124 at the Sherpa and Herwig points
   and 1.11 at the Pythia points (`\ThreeMixSherpaHerwigPointsStrict`,
@@ -419,7 +412,7 @@ those 48 points (`lmx_runs/fresh`) is not in the repository.
   check on the two-generator files reproduces `numbers.tex`.
 - **The application** uses `G3X9s0`. The cluster chain is `g3/app/submit_g3x.sh`: `prep.sbatch`
   (reference bundles, replay checks, convention factors), `wifi.sbatch`, `chain_rate.sbatch` (the
-  2000 points of Sec. 5) and `chain_env.sbatch` (6000 draws per box, App. C), all into
+  2000 points of Sec. 5) and `chain_env.sbatch` (6000 draws per box, Sec. 4.3), all into
   `app/output/G3X9s0N6000`. The prior of Herwig's shower coupling ends at 0.119 (`G3_PRIOR` in the
   two chain scripts); the paper's run with it is `lmx_runs/cap119/run`, and the cluster's
   `G3X9s0N6000` is the earlier run over the trained box. On a laptop with the VPN,
@@ -449,15 +442,16 @@ those 48 points (`lmx_runs/fresh`) is not in the repository.
 | `rate_matching_paper.py`, `rate_matching_outputs.py`, `rate_matching_targets.py`, `check_rate_matching.py`, `plot_before_after_distributions.py` | the rate-and-shape application at two generators, and the rate targets of the release |
 | `envelope_test.py`, `plot_envelope.py`, `check_linear_mix.py` | the comparison with 2000 variations at two generators, and its independent check |
 | `three_bands.py`, `theory_variations.py`, `band_checks.py` | the shape-only bands of an earlier draft |
-| `toy_final.py` | the Gaussian toy (App. A.5.1, Fig. 10) |
-| `kscan_submit.sh`, `kscan_collect.py`, `widebox_submit.sh`, `widebox_collect.py` | the number-of-terms scan (Fig. 5) and the wide coupling scan |
-| `bench_cost_final.py`, `fig_cost.py` | the cost at one parameter point (Fig. 6) |
+| `toy_final.py` | the Gaussian toy (App. A.4, Fig. 14) |
+| `kscan_submit.sh`, `kscan_collect.py`, `widebox_submit.sh`, `widebox_collect.py` | the number-of-terms scan (Fig. 6) and the wide coupling scan |
+| `bench_cost_final.py`, `fig_cost.py` | the cost at one parameter point (Fig. 7) |
 | `trunc_frac.py`, `param_count.py`, `single_members.py`, `run_crosscheck_seeds.sh`, `gauss_ref.py` | `\TruncMaxPercent`, and checks the paper no longer quotes |
 | `phase2tools/make_numbers.py` | every macro of `numbers.tex` |
-| `phase2tools/make_numbers_g3.py` | every macro of `numbers_g3.tex`: a G = 3 copy of `make_numbers.py` for Sec. 5 and Apps. B and C, with the same macro names where the quantity is the same |
-| `figs_r8.py` | the data figures of the two-generator part, Figs. 3 to 6 and 10 (`map`, `coverage`, `kscan`, `cost`, `toy`) |
-| `figs_g3.py` | the figures of the three-generator chapter, Figs. 7, 8, 9, 11, 12, 13 and 14, a G = 3 copy of the `figs_r8.py` figures drawn from the G = 3 result files |
-| `g3/` | the three-generator chapter as it ran on Symmetry (`g3/README.md`): `scripts/` (Pythia runs, data sets, training, scoring), `designs/` (the 384 Pythia points), `app/` (the application of Secs. 4 and 5 and App. C), `release/` (the release of `MIX26`) |
+| `phase2tools/make_numbers_g3.py` | every macro of `numbers_g3.tex`: a G = 3 copy of `make_numbers.py` for Secs. 3 to 5 and the appendices, with the same macro names where the quantity is the same |
+| `figs_r8.py` | the renderers of the data figures; draws Figs. 3, 7 and 14 of the paper (`map`, `cost`, `toy`) |
+| `figs_g3.py` | Figs. 5 and 15 (`coverage`, `aleph`), and the earlier layouts of the other three-generator figures |
+| `figs_paper.py` | Figs. 4, 6 and 8 to 13 in the paper's layout |
+| `g3/` | the three-generator chapter as it ran on Symmetry (`g3/README.md`): `scripts/` (Pythia runs, data sets, training, scoring), `designs/` (the 384 Pythia points), `app/` (the application of Secs. 4 and 5), `release/` (the release of `MIX26`) |
 | `g3/release/make_paper_numbers_g3.py` | `release/examples/paper_numbers_MIX26.json`, the paper's numbers that `reproduce_paper.py --stage MIX26` compares with, from `three_bands_G3X9s0_lin.npz` |
 | `output_g3_G3X9s0N6000/` | what `finish_g3.sh` wrote for the paper: `numbers_g3.tex`, the figures of `figs/g3/` and the chain's outputs in `G3X9s0N6000/` |
 | `oos/` | the strict test on fresh events only: the data folders, the scoring at calibration constant 1, the learning-band comparison and the collection (`oos/README.md`) |
@@ -497,15 +491,14 @@ those 48 points (`lmx_runs/fresh`) is not in the repository.
 
 The macro sets `Grid`, `Orig`, `Lc` (the learning curve), `Calib`, `Kappa`, `Gauss`, `Pfn`,
 `Single`, the `Std` widths and the `\Tb*` that `numbers_g3.tex` does not replace are written by
-`make_numbers.py`, but the paper quotes none of them. App. A.4 says only that the tested extensions with more training
+`make_numbers.py`, but the paper quotes none of them. App. A.3 says only that the tested extensions with more training
 resources also leave residual errors.
 
 ## Re-running
 
 - `docs/REPRODUCE.md` maps every figure, table and number to its command and inputs, and its
   section "Three generators" and the READMEs of `g3/`, `oos/`, `stats/` and `resel/` give the later
-  steps. Its two-generator figure and table maps use an older numbering; this file follows
-  `main.aux`.
+  steps. Both use the numbering of the paper of December 27, 2026.
 - From the repository alone, `numbers_g3.tex` comes out identical to the paper's, 163 macros:
   `T=output_g3_G3X9s0N6000/G3X9s0N6000; INDIR=$T/rate_shape ENV_DIR=$T OUTDIR=<dir> THREE_TAG=G3X9s0
   ENV_TAG=G3X9s0 REVIEW_TEX=g3/app/inputs/review_numbers_published.tex python phase2tools/make_numbers_g3.py`.
@@ -517,7 +510,7 @@ resources also leave residual errors.
   `$L/stats/farm_reselB/output` with `L=/mnt/beegfs/bassi/reweighting/lmx_runs`
   (`stats/numbers_test_reselB_k1.tex`), and only its comment lines differ from that file.
   `output/numbers/numbers_lin.tex` is the paper's `numbers.tex` before the fresh-event test, the
-  photon-free selection and the division by B. How Figs. 3 to 5 were drawn from the rescaled files
+  photon-free selection and the division by B. How the map, coverage and rank scan (now Figs. 3, 5 and 6) were drawn from the rescaled files
   is not recorded.
 - With the deposit joined in `analysis/release` (`deposit/README.md`),
   `python examples/reproduce_paper.py --reference reference_MIX26.npz --targets targets_thrust_rate_shape.npz`
@@ -525,7 +518,7 @@ resources also leave residual errors.
   with the stored outputs at a relative tolerance of 10^-6; `--points 0` checks the central point
   alone. `python -m gentune.selftest models` is the release self-test.
 - From the repository alone you can also redo the thrust calculation (`targets_nlo_point.py`,
-  `calc_bins.py`, `calc_vs_delphi.py`), from which `figs_g3.py aleph` draws Fig. 11. The scripts
+  `calc_bins.py`, `calc_vs_delphi.py`), from which `figs_g3.py aleph` draws Fig. 15. The scripts
   that read the LEP measurements need `RIVET_REF=rivet_ref`, otherwise they look for a local Rivet
   installation.
 - Everything else needs the network exports and event samples of `docs/DATA.md`, which are not in
@@ -540,12 +533,12 @@ resources also leave residual errors.
 
 ## Things to know
 
-- Every event shape is computed with the exact thrust axis (`compute_efps.py`, App. A.3). The
+- Every event shape is computed with the exact thrust axis (`compute_efps.py`, App. A.2). The
   network inputs use the axis of an iterative search (`extract_particles_full_flavor.py`). Every
   sample of the paper was extracted this way.
 - The ISR photons are removed from every observable and kept in the network inputs. The event
   shapes are corrected by the difference of two reconstructions from the stored features, with and
-  without the identified photons (App. A.3). A script with `BEAM_PHOTONS=remove` stops on a
+  without the identified photons (App. A.2). A script with `BEAM_PHOTONS=remove` stops on a
   reference bundle that `output/bundle_rule.json` does not list.
 - Every distribution is the fraction of all events in each bin over its width, and every mean is
   over all events.
@@ -565,7 +558,7 @@ resources also leave residual errors.
 - `python figs_r8.py map` takes the dotted tick of Fig. 3 from the `mean` of `output/xp_null.json`.
   `XP_NULL` overrides it.
 - Hadron rates are where the accuracy runs out. The baryon count closes worst in the larger models
-  (Table 3, Fig. 3(b)), and Herwig closes worse than Sherpa.
+  (Table 3, Fig. 3), and Herwig closes worse than Sherpa.
 - The run number is the generator seed, except run 32077 (seed 5032077,
   `gen/designs/seed_overrides.csv`). The extensions of a held-out run use run + k × 10^6.
 - External codes are not included: Sherpa 3.0.4, Herwig 7.3.0, Pythia 8.317 (from CVMFS,

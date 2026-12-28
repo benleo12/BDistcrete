@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The cost of the three networks at one parameter point (Sec. 3.6, Fig. 7), from bench_cost_final.py on the
+"""The cost of the three networks at one parameter point (Sec. 3.5, Fig. 7), from bench_cost_final.py on the
 1.15M reference events of the seventeen-parameter mixture, with the memory each design keeps between points.
 
 (a) Time of the network part at one point: the weights of every reference event and the derivatives of one

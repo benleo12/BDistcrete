@@ -896,6 +896,19 @@ the paper's file of that name) and the figures (`figs_g3.py`), which are the pap
 | 8, 9 | `r8_envelope_lin.pdf`, `r8_envelope_corr_lin.pdf` | propagation before imposing QCD, and its correlations |
 | 13 | `r8_obs_lin.pdf` | the uncertainty components of seven integrated observables |
 
+The covariance of the matched predictions, Eqs. (5.8) and (B.15), is in
+`analysis/output_g3_G3X9s0N6000/covariance_G3X9s0.npz`. It holds the predictions `y`, their names
+`labels` (seven means and twenty thrust bins), the matrix `total` and its four parts `generator`,
+`theory`, `learning` and `statistical`. The keys ending in `_conv` are the same at the final state
+of the DELPHI and OPAL measurements. `app/total_covariance.py` writes it from the outputs above, with
+`analysis/release` on the `PYTHONPATH`:
+
+```bash
+T=analysis/output_g3_G3X9s0N6000/G3X9s0N6000
+PYTHONPATH=analysis/release python analysis/g3/app/total_covariance.py $T/rate_shape/rate_shape.npz \
+  $T/inputs/factors_g3.json $T/inputs/wifi_G3X9s0_fit.npz analysis/output_g3_G3X9s0N6000/covariance_G3X9s0.npz
+```
+
 `make_numbers_g3.py` writes the macros of Secs. 4 and 5 and App. B under the names
 `make_numbers.py` uses for the same quantities (`\Rate*`, `\Env*`, `\Tb*`, `\Calc*`, `\Mom*`), so
 `numbers_g3.tex`, which `main.tex` reads after `numbers.tex` with `\newcommand` turned into `\def`,

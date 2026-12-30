@@ -73,9 +73,9 @@ reference sample.
 The reference samples of the two mixtures and the paper's thrust calculation are in `deposit/`,
 with the records of the builds and their sha256. GitHub refuses files over 100 MB, so the reference
 samples, 865 MB for Sherpa and Herwig and 1.4 GB with Pythia, are stored there in 19 and 30 parts. [`docs/DATA.md`](docs/DATA.md) says how to join and check
-them, and lists the event samples, the network exports and the large npz files of the paper's run,
-which are too large for git. Those will be archived at Zenodo with the paper, and until then they
-are available on request.
+them, and lists the event samples, the trained networks and the large npz files of the paper's run,
+which are too large for git. The event samples and the networks will be archived at Zenodo with the
+paper, and until then all of them are available on request.
 
 ## External codes
 

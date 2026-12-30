@@ -46,10 +46,13 @@ python examples/reproduce_paper.py --reference reference_MIX26.npz --targets tar
 python examples/reproduce_paper.py --stage MIX17 --reference reference_MIX17.npz --targets targets_thrust_rate_shape.npz
 ```
 
-## On request: the network exports and event samples
+## At Zenodo: the event samples and trained networks
 
-The files below are not public yet. They will be archived at Zenodo with the paper, and until then
-they are available on request from the authors. They are needed to redo the result files of the
+The files below are not public yet. The event samples, the trained networks, their parameter tables and
+the stored outputs of the three-generator mixture will be archived at Zenodo with the paper, in three
+records of under 50 GB with a guide, and until then they are available on request from the authors.
+The stored outputs of the other networks are not archived. The archive's `load_network.py` gives them
+from the events and the network. They are needed to redo the result files of the
 paper's scripts (`docs/REPRODUCE.md`).
 
 The run behind the paper's numbers read them on the Symmetry cluster at Perimeter, with two changes
@@ -109,8 +112,7 @@ Each run is two files, `particles_full_<run>.npz` (the particles the networks re
 
 `conventions/factors.json` carries a prediction from the hadron level of these samples to that of a
 measurement. `conventions/make_factors.py` measured it on four samples of each generator at its
-default tune, kept as per-event tables (`conventions/README.md`). They are available on request
-like the files above.
+default tune, kept as per-event tables (`conventions/README.md`). They are in the first Zenodo record.
 
 ### The npz files of the paper's run
 
@@ -131,11 +133,11 @@ They are available on request like the files above.
 
 ### Other trainings and samples
 
-The second and third ensembles of Stages A to E, every DCTR network, the baseline of the paper
-that appends the parameters to every particle (`<S>_P2<tag>cat<k>_concat.pt`,
-`MIXP2v3fullcat<k>_concat.pt`), the trainings of the scan of the
-number of terms, of the wide coupling scan and of the learning curve, and their data sets, are kept
-as well and are available on request.
+The second and third ensembles of Stages A to E, the DCTR networks, the baseline of the paper
+that appends the parameters to every particle (`<S>_P2<tag>cat<k>_concat.pt`), the trainings of the scan of the
+number of terms and of the wide coupling scan, and their data sets, belong to the archive as well.
+The further training runs of the learning curve are not kept. Their designs,
+`gen/designs/stage{E,F}_design_v4.csv`, and the seeds regenerate them (below).
 
 ### Regenerating the samples
 

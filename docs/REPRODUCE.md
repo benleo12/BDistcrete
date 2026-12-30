@@ -909,6 +909,21 @@ PYTHONPATH=analysis/release python analysis/g3/app/total_covariance.py $T/rate_s
   $T/inputs/factors_g3.json $T/inputs/wifi_G3X9s0_fit.npz analysis/output_g3_G3X9s0N6000/covariance_G3X9s0.npz
 ```
 
+`app/linear_after.py` propagates the generator parameters and fractions linearly through both matching steps
+and compares the covariance with the sampled predictions, for the full and the tune-sized ranges. Its results are
+`linear_after_full.npz` and `linear_after_tune.npz` in the same folder: the predictions at the centre `y_centre`,
+the slopes `J_<generator>` and the covariances `linear` and `sampled` of the 51 predictions in `labels`. It
+takes the released network and the joined reference sample `reference_MIX26.npz` ([`DATA.md`](DATA.md)),
+and runs in `analysis/g3/app` on 56 cores in one minute (full) and ten minutes (tune):
+
+```bash
+export PYTHONPATH=../../release OMP_NUM_THREADS=1 G3_PRIOR='{"8": [0.1005, 0.119]}'
+for box in full tune; do
+  python linear_after.py $box ../../release/models/MIX26_head.npz ../../release/reference_MIX26.npz ../../../deposit/targets_thrust_rate_shape.npz \
+    ../../output_g3_G3X9s0N6000/G3X9s0N6000/rate_shape/rate_shape.npz ../../output_g3_G3X9s0N6000/linear_after_$box.npz 56
+done
+```
+
 `make_numbers_g3.py` writes the macros of Secs. 4 and 5 and App. B under the names
 `make_numbers.py` uses for the same quantities (`\Rate*`, `\Env*`, `\Tb*`, `\Calc*`, `\Mom*`), so
 `numbers_g3.tex`, which `main.tex` reads after `numbers.tex` with `\newcommand` turned into `\def`,
